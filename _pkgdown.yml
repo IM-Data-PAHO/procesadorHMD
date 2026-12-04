@@ -1,0 +1,67 @@
+template:
+  bootstrap: 5
+
+navbar:
+  structure:
+    left:  [reference, articles]
+    right: [search]
+  components:
+    articles:
+      text: Guías
+      menu:
+      - text: Archivos de la herramienta
+      - text: Referencia del layout del libro
+        href: articles/es/layout_libro_es.html
+      - text: Archivos de definiciones
+        href: articles/es/definiciones_es.html
+      - text: -------
+      - text: English
+      - text: Answer workbook layout reference
+        href: articles/en/layout_libro_en.html
+      - text: Definition files
+        href: articles/en/definiciones_en.html
+
+reference:
+  - title: File formats
+    desc: Reference for the YAML files that define the tool and the answer workbook.
+    contents:
+      - esquema_layout
+      - esquema_diccionario
+      - formato_definiciones
+      - validar_layout
+      - diccionario_datos
+
+  - title: Definitions
+    desc: Reading, writing and checking a tool version.
+    contents:
+      - nueva_definicion
+      - leer_definiciones
+      - escribir_definiciones
+      - validar_definiciones
+      - resumen_validacion
+      - print.hmd_definicion
+
+  - title: Catalog
+    desc: The Excel catalog used to review and edit a version.
+    contents:
+      - generar_catalogo
+      - leer_catalogo
+
+  - title: Answer workbooks
+    desc: Workbooks that Monitoreo teams fill in.
+    contents:
+      - nueva_adaptacion
+      - generar_libro_respuestas
+      - leer_libro_respuestas
+
+  - title: V3 conversion
+    desc: One-time conversion of the V3 workbook.
+    contents:
+      - convertir_v3
+
+  - title: Text helpers
+    contents:
+      - normalizar_texto
+      - huella
+      - marcado_a_segmentos
+      - quitar_marcas

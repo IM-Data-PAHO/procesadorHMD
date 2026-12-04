@@ -1,0 +1,23 @@
+nivel,fila_v3,campo,buscar,reemplazar,motivo
+nacional,7,pregunta,llega a la niñez,llegar a la niñez,Errata de la V3.
+nacional,65,nivel_1,Ministerio de Sanidad,Ministerio de Salud,"Errata de la V3 («Sanidad» por «Salud»)."
+nacional,65,nivel_2,Ministerio de Sanidad,Ministerio de Salud,"Errata de la V3 («Sanidad» por «Salud»)."
+nacional,65,nivel_3,Ministerio de Sanidad,Ministerio de Salud,"Errata de la V3 («Sanidad» por «Salud»)."
+nacional,65,nivel_4,Ministerio de Sanidad,Ministerio de Salud,"Errata de la V3 («Sanidad» por «Salud»)."
+nacional,87,pregunta,esta integrado,está integrado,Errata de la V3 (tilde).
+nacional,101,pregunta,10.Ccuando,10. Cuando,Errata de la V3.
+nacional,125,pregunta,programa de regular,programa regular,Errata de la V3.
+nacional,128,pregunta,Ministerio de Sanidad,Ministerio de Salud,"Errata de la V3 («Sanidad» por «Salud»)."
+nacional,129,pregunta,Ministerio de Sanidad,Ministerio de Salud,"Errata de la V3 («Sanidad» por «Salud»)."
+nacional,30,nombre,plan nacional,Plan nacional,Mayúscula inicial del nombre del subcomponente.
+nacional,41,nombre,Vigilancia Epidemiológica,Vigilancia epidemiológica,Mayúscula innecesaria; coincide con el nombre del nivel subnacional.
+subnacional,13,pregunta,retuina,rutina,Errata de la V3.
+subnacional,17,nivel_3,"salud.**, pero","salud**, pero",Errata de la V3 (puntuación).
+subnacional,23,nivel_3,OPS/OMS.**.,OPS/OMS.**,Errata de la V3 (puntuación).
+subnacional,29,pregunta,probabñe,probable,Errata de la V3.
+subnacional,82,pregunta,de el calendario,del calendario,Errata de la V3.
+glosario,2,termino,Programa Esencial de Inmunización,Programa Ampliado de Inmunización,"Nombre del programa en la Región de las Américas, como en las preguntas."
+glosario,2,definicion,Programa Esencial de Inmunización,Programa Ampliado de Inmunización,"Nombre del programa en la Región de las Américas, como en las preguntas."
+glosario,4,termino,ciclo de vida.,ciclo de vida,Se quitó el punto final del término.
+glosario,20,termino,Caso confirmado,Caso confirmado (sarampión y rubéola),"El término aparece dos veces en la V3 con definiciones distintas; se distingue por enfermedad."
+glosario,33,termino,Caso confirmado,Caso confirmado (polio),"El término aparece dos veces en la V3 con definiciones distintas; se distingue por enfermedad."

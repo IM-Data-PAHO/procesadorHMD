@@ -1,0 +1,292 @@
+- id: T-001
+  termino: Programa Ampliado de Inmunización (PAI)
+  definicion: El Programa Ampliado de Inmunización (PAI) tiene como objetivo fortalecer
+    los programas, el suministro y la entrega de vacunas, y garantizar el acceso universal
+    a todas las vacunas relevantes para todas las poblaciones a lo largo del ciclo
+    de vida.
+  fuente: 'OMS: Programa Esencial de Inmunizaciónhttps://www.who.int/teams/immunization-vaccines-and-biologicals/essential-programme-on-immunization'
+- id: T-002
+  termino: Inmunización de rutina
+  definicion: 'La vacunación de rutina es una de las tres estrategias para ofrecer
+    vacunas del PAI a lo largo de la vida: 1. Inmunización de rutina (que se realiza
+    todos los días del año para ofrecer todas las vacunas del calendario nacional;
+    2. Vacunación intensiva (campañas intensivas, en un corto período de tiempo con
+    un objetivo específico y alta movilización de recursos y población) 3. Vacunación
+    emergente (contra brotes)'
+  fuente: 'Curso de Gestión de la Organización Panamericana de la Salud para la gestión
+    efectiva del Programa Ampliado de Inmunizaciones (PAI). Módulo V: Programación
+    de actividades de inmunización. Washington, DC: OPS, © 2006.'
+- id: T-003
+  termino: Vacunación durante el ciclo de vida
+  definicion: Inmunizaciones recomendadas para enfermedades prevenibles mediante vacunación
+    integradas de manera efectiva en los servicios de salud esenciales durante todo
+    el ciclo de vida de personas de todas las edades (desde la niñez, la adolescencia,
+    la edad adulta, durante el embarazo y en la vejez).
+  fuente: Organización Mundial de la Salud, Agenda de Inmunización 2030 (AI2030) https://www.who.int/docs/default-source/immunization/strategy/ia2030/ia2030-document---spanish.pdf
+- id: T-004
+  termino: Sistemático
+  definicion: Abordar tareas o actividades de manera organizada, metódica y estructurada
+    de acuerdo con pautas y procedimientos.
+  fuente: Definición desarrollada para efectos de la metodología de monitoreo del
+    PAI OPS
+- id: T-005
+  termino: Implementación parcial
+  definicion: Ejecución incompleta de planes, intervenciones y objetivos en comparación
+    con lo esperado
+  fuente: Definición desarrollada para efectos de la metodología de monitoreo del
+    PAI OPS
+- id: T-006
+  termino: Plena aplicación
+  definicion: Ejecución completa de planes, intervenciones y metas, de acuerdo con
+    lo esperado.
+  fuente: Definición desarrollada para efectos de la metodología de monitoreo del
+    PAI OPS
+- id: T-007
+  termino: Reglamento Sanitario Internacional (RSI)
+  definicion: Un acuerdo legalmente vinculante de 196 países para desarrollar la capacidad
+    de detectar e informar posibles emergencias de salud pública en todo el mundo.
+    El RSI exige que todos los países tengan la capacidad de detectar, evaluar, informar
+    y responder a eventos de salud pública.
+  fuente: El RSI, aprobado por la 58.ª Asamblea Mundial de la Salud en 2005 mediante
+    la resolución WHA58.3,1 https://apps.who.int/gb/ebwha/pdf_files/WHA58/WHA58_3-sp.pdf
+- id: T-008
+  termino: Regularmente
+  definicion: Repetición frecuente y programada de acciones.
+  fuente: Definición desarrollada para efectos de la metodología de monitoreo del
+    PAI OPS
+- id: T-009
+  termino: últimos 3 años
+  definicion: Se refiere al período que corresponde al año en curso y a los dos años
+    anteriores. Cuente el año en curso sólo si la evaluación se realiza en la segunda
+    mitad del año (julio-diciembre). Si la evaluación se realiza durante el primer
+    semestre del año en curso, se computarán los tres años anteriores.
+  fuente: Definición desarrollada para efectos de la metodología de monitoreo del
+    PAI OPS
+- id: T-010
+  termino: últimos 12 meses
+  definicion: Se refiere al período transcurrido en los últimos 12 meses (contando
+    desde el mes anterior del año en curso).
+  fuente: Definición desarrollada para efectos de la metodología de monitoreo del
+    PAI OPS
+- id: T-011
+  termino: Año corriente
+  definicion: Se refiere al año calendario actual.
+  fuente: Definición desarrollada para efectos de la metodología de monitoreo del
+    PAI OPS
+- id: T-012
+  termino: Diseminación
+  definicion: Distribuir información a un público objetivo, por ejemplo, equipos de
+    salud y personal de diferentes niveles de gestión a través de comunicación en
+    persona, correos electrónicos, llamadas, cartas, etc.
+  fuente: Definición desarrollada para efectos de la metodología de monitoreo del
+    PAI OPS
+- id: T-013
+  termino: Herramienta estandarizada
+  definicion: 'Las herramientas para analizar la cobertura de vacunación son recursos
+    para el seguimiento y evaluación de la cobertura de vacunación, entre las que
+    se encuentran: - seguimiento rápido de la cobertura de vacunación - encuestas
+    poblacionales - análisis de la calidad de los datos.'
+  fuente: 'Organización Panamericana de la Salud. Herramientas para el monitoreo de
+    coberturas de intervenciones integradas de salud pública. Vacunación y desparasitación
+    para las geohelmintiasis. Washington, DC: OPS; 2017. Catalogación en la Fuente:
+    Puede consultarse en http://iris.paho.org.'
+- id: T-014
+  termino: error programático
+  definicion: El manual de vigilancia no incluye el reporte de errores programáticos
+    que no causen síntomas, signos, anormalidades en los resultados de laboratorio,
+    enfermedades o trastornos de salud. Sin embargo, se recomienda registrar este
+    tipo de episodios en un sistema de información paralelo sobre la calidad del programa
+    de inmunización. La información de dicho sistema puede complementar la vigilancia
+    de ESAVI y servir para la toma de decisiones importantes por parte del PAI y del
+    organismo regulador nacional.
+  fuente: 'Manual de vigilancia de eventos supuestamente atribuibles a la vacunación
+    o inmunización en la Región de las Américas. Washington, DC: Organización Panamericana
+    de la Salud; 2021. Licencia: CC BY-NC-SA 3.0 IGO. https://doi.org/10.37774/9789275323861.'
+- id: T-015
+  termino: Definición sensible
+  grupo: Sarampión y rubéola
+  definicion: fiebre y erupción maculopapular cuando un profesional de la salud sospecha
+    sarampión o rubéola.
+  fuente: 'Tercera Reunión Anual de la Comisión Regional para el Monitoreo y Reverificación
+    de la Eliminación del Sarampión, la Rubéola y el SRC en las Américas. Brasilia,
+    Brasil, 14 al 16 de noviembre de 2023. Presentación: Avances y desafíos para cerrar
+    brechas y sostener la eliminación del sarampión y la rubéola en las Américas'
+- id: T-016
+  termino: Definición específica
+  grupo: Sarampión y rubéola
+  definicion: fiebre y erupción maculopapular al menos un síntoma clínico compatible
+    con sarampión (tos, coriza o conjuntivitis) o rubéola (artritis/artralgia o linfadenopatía).
+  fuente: 'Tercera Reunión Anual de la Comisión Regional para el Monitoreo y Reverificación
+    de la Eliminación del Sarampión, la Rubéola y el SRC en las Américas. Brasilia,
+    Brasil, 14 al 16 de noviembre de 2023. Presentación: Avances y desafíos para cerrar
+    brechas y sostener la eliminación del sarampión y la rubéola en las Américas'
+- id: T-017
+  termino: Caso sospechoso
+  grupo: Sarampión y rubéola
+  definicion: Paciente en quien un trabajador de salud sospecha sarampión o rubéola,
+    o paciente que presenta fiebre y erupción maculopapular.
+  fuente: 'Marco regional para el seguimiento y reverificación de la eliminación del
+    sarampión, la rubéola y el síndrome de rubéola congénita en la Región de las Américas.
+    Washington DC; 2022. Organización Panamericana de la Salud. Licencia: CC BY-NC-SA
+    3.0 IGO. https://doi. org/10.37774/9789275324066. http://iris.paho.org.'
+- id: T-018
+  termino: Caso confirmado (sarampión y rubéola)
+  grupo: Sarampión y rubéola
+  definicion: 'por laboratorio o por nexo epidemiológico: Caso sospechoso de sarampión
+    o rubéola con resultados positivos en pruebas de laboratorio o que tenga vínculo
+    epidemiológico con un caso confirmado por laboratorio.'
+  fuente: 'Marco regional para el seguimiento y reverificación de la eliminación del
+    sarampión, la rubéola y el síndrome de rubéola congénita en la Región de las Américas.
+    Washington DC; 2022. Organización Panamericana de la Salud. Licencia: CC BY-NC-SA
+    3.0 IGO. https://doi. org/10.37774/9789275324066. http://iris.paho.org.'
+- id: T-019
+  termino: Caso de sarampión confirmado por criterios clínicos
+  grupo: Sarampión y rubéola
+  definicion: 'Caso sospechoso con fiebre y erupción maculopapular (sin vesículas)
+    y al menos uno de los siguientes signos: tos, rinitis o conjuntivitis; pero sin
+    una muestra clínica adecuada o vínculos epidemiológicos con un caso confirmado
+    por laboratorio o con un caso confirmado por vínculo epidemiológico de sarampión
+    u otra enfermedad transmisible.'
+  fuente: 'Marco regional para el seguimiento y reverificación de la eliminación del
+    sarampión, la rubéola y el síndrome de rubéola congénita en la Región de las Américas.
+    Washington DC; 2022. Organización Panamericana de la Salud. Licencia: CC BY-NC-SA
+    3.0 IGO. https://doi. org/10.37774/9789275324066. http://iris.paho.org.'
+- id: T-020
+  termino: Caso de rubéola confirmado por criterios clínicos
+  grupo: Sarampión y rubéola
+  definicion: 'Caso sospechoso con fiebre y erupción maculopapular (sin vesículas)
+    y al menos uno de los siguientes signos: artritis, artralgia o linfadenopatía;
+    pero sin una muestra clínica adecuada ni vínculos epidemiológicos con un caso
+    confirmado por laboratorio o con un caso confirmado por vínculo epidemiológico
+    de rubéola u otra enfermedad transmisible.'
+  fuente: 'Marco regional para el seguimiento y reverificación de la eliminación del
+    sarampión, la rubéola y el síndrome de rubéola congénita en la Región de las Américas.
+    Washington DC; 2022. Organización Panamericana de la Salud. Licencia: CC BY-NC-SA
+    3.0 IGO. https://doi. org/10.37774/9789275324066. http://iris.paho.org.'
+- id: T-021
+  termino: Caso relacionado con la vacuna
+  grupo: Sarampión y rubéola
+  definicion: 'Caso sospechoso que cumple con los siguientes cinco criterios: 1. El
+    paciente tenía una erupción cutánea, pero no tenía tos ni otros síntomas respiratorios
+    relacionados con la erupción. 2. La erupción comenzó entre 7 y 14 días después
+    de recibir la vacuna contra el sarampión; En el caso de la vacuna contra la rubéola,
+    la erupción puede aparecer entre 7 y 23 días después de la vacunación. 3. La muestra
+    de sangre positiva para inmunoglobulina M (IgM) de sarampión y IgM de rubéola
+    se obtuvo entre 8 y 56 días después de la vacunación. 4. En una exhaustiva investigación
+    de campo no se detectaron casos secundarios. 5. Otras causas no pudieron detectarse
+    mediante investigaciones de campo y pruebas de laboratorio o se aisló el genotipo
+    A del caso sospechoso (el genotipo A es exclusivamente de origen vacunal y no
+    es un agente causal de una infección por virus salvaje).'
+  fuente: 'Marco regional para el seguimiento y reverificación de la eliminación del
+    sarampión, la rubéola y el síndrome de rubéola congénita en la Región de las Américas.
+    Washington DC; 2022. Organización Panamericana de la Salud. Licencia: CC BY-NC-SA
+    3.0 IGO. https://doi. org/10.37774/9789275324066. http://iris.paho.org.'
+- id: T-022
+  termino: Caso desestimado
+  grupo: Sarampión y rubéola
+  definicion: Caso sospechoso con investigación adecuada y en el que se descarta la
+    enfermedad cuando se cumple alguno de los siguientes criterios:1. Resultados de
+    laboratorio negativos obtenidos en un laboratorio competente, sobre una muestra
+    adecuada recolectada dentro del tiempo apropiado después del inicio de la erupción.
+    2. Vínculo epidemiológico con un brote confirmado por laboratorio de otra enfermedad
+    transmisible distinta del sarampión o la rubéola. 3. Confirmación de otra etiología.
+    4. Incumplimiento de las definiciones clínicas de casos de sarampión y rubéola.
+    5. El Comité Nacional de Sostenibilidad descartó el caso luego de examinar la
+    evidencia clínica y epidemiológica.
+  fuente: 'Marco regional para el seguimiento y reverificación de la eliminación del
+    sarampión, la rubéola y el síndrome de rubéola congénita en la Región de las Américas.
+    Washington DC; 2022. Organización Panamericana de la Salud. Licencia: CC BY-NC-SA
+    3.0 IGO. https://doi. org/10.37774/9789275324066. http://iris.paho.org.'
+- id: T-023
+  termino: Caso endémico
+  grupo: Sarampión y rubéola
+  definicion: Caso confirmado que, según evidencia epidemiológica y virológica, forma
+    parte de una cadena de transmisión endémica, lo que significa que el virus detectado
+    (con el mismo genotipo y linaje) ha estado circulando en un país por un período
+    de 12 meses o más.
+  fuente: 'Marco regional para el seguimiento y reverificación de la eliminación del
+    sarampión, la rubéola y el síndrome de rubéola congénita en la Región de las Américas.
+    Washington DC; 2022. Organización Panamericana de la Salud. Licencia: CC BY-NC-SA
+    3.0 IGO. https://doi. org/10.37774/9789275324066. http://iris.paho.org.'
+- id: T-024
+  termino: Caso importado
+  grupo: Sarampión y rubéola
+  definicion: Caso confirmado que, según evidencia epidemiológica o virológica, estuvo
+    expuesto fuera del país durante los 7 a 21 días anteriores al inicio del exantema,
+    en el caso de sarampión, o durante los 12 a 23 días anteriores en el caso de rubéola.
+  fuente: 'Marco regional para el seguimiento y reverificación de la eliminación del
+    sarampión, la rubéola y el síndrome de rubéola congénita en la Región de las Américas.
+    Washington DC; 2022. Organización Panamericana de la Salud. Licencia: CC BY-NC-SA
+    3.0 IGO. https://doi. org/10.37774/9789275324066. http://iris.paho.org.'
+- id: T-025
+  termino: Caso relacionado con la importación
+  grupo: Sarampión y rubéola
+  definicion: 'Infección adquirida localmente que forma parte de una cadena de transmisión
+    originada a partir de un caso importado, según evidencia epidemiológica o virológica,
+    o ambas. (Nota: si la transmisión del virus del sarampión o la rubéola relacionada
+    con la importación continúa durante 12 meses o más, ya no son casos relacionados
+    con la importación sino que son endémicos).'
+  fuente: 'Marco regional para el seguimiento y reverificación de la eliminación del
+    sarampión, la rubéola y el síndrome de rubéola congénita en la Región de las Américas.
+    Washington DC; 2022. Organización Panamericana de la Salud. Licencia: CC BY-NC-SA
+    3.0 IGO. https://doi. org/10.37774/9789275324066. http://iris.paho.org.'
+- id: T-026
+  termino: Caso de fuente desconocida
+  grupo: Sarampión y rubéola
+  definicion: Caso confirmado en el que no fue posible determinar el foco de infección.
+  fuente: 'Marco regional para el seguimiento y reverificación de la eliminación del
+    sarampión, la rubéola y el síndrome de rubéola congénita en la Región de las Américas.
+    Washington DC; 2022. Organización Panamericana de la Salud. Licencia: CC BY-NC-SA
+    3.0 IGO. https://doi. org/10.37774/9789275324066. http://iris.paho.org.'
+- id: T-027
+  termino: Restablecimiento de la transmisión endémica
+  grupo: Sarampión y rubéola
+  definicion: Ocurre cuando la evidencia epidemiológica y de laboratorio indica que
+    existe una cadena de transmisión de una cepa viral (genotipo y linaje idénticos)
+    que se mantiene ininterrumpida durante ≥ 12 meses en un área geográfica delimitada.
+  fuente: 'Marco regional para el seguimiento y reverificación de la eliminación del
+    sarampión, la rubéola y el síndrome de rubéola congénita en la Región de las Américas.
+    Washington DC; 2022. Organización Panamericana de la Salud. Licencia: CC BY-NC-SA
+    3.0 IGO. https://doi. org/10.37774/9789275324066. http://iris.paho.org.'
+- id: T-028
+  termino: Restauración de la transmisión endémica después de la verificación
+  grupo: Sarampión y rubéola
+  definicion: Países en los que hay evidencia que indica la presencia de una cadena
+    de transmisión de una cepa viral (genotipo y linaje idénticos) que continúa ininterrumpidamente
+    durante ≥ 12 meses en un área geográfica delimitada (región o país) después de
+    que se haya verificado la eliminación del virus. enfermedad.
+  fuente: 'Marco regional para el seguimiento y reverificación de la eliminación del
+    sarampión, la rubéola y el síndrome de rubéola congénita en la Región de las Américas.
+    Washington DC; 2022. Organización Panamericana de la Salud. Licencia: CC BY-NC-SA
+    3.0 IGO. https://doi. org/10.37774/9789275324066. http://iris.paho.org.'
+- id: T-029
+  termino: Caso de PFA
+  grupo: Polio
+  definicion: Cualquier persona menor de 15 años que desarrolle parálisis fláccida
+    aguda por cualquier motivo, excepto traumatismo grave, o cualquier persona de
+    cualquier edad en la que se sospeche poliomielitis.
+  fuente: 'Organización Panamericana de la Salud. Erradicación de la polio: una guía
+    práctica. Washington, DC: OPS, © 2005. (Publicación Científica y Técnica No. 607)'
+- id: T-030
+  termino: Caso confirmado (polio)
+  grupo: Polio
+  definicion: Enfermedad paralítica flácida aguda asociada al aislamiento de poliovirus
+    salvaje (o poliovirus derivado del VDPV), con o sin parálisis residual.
+  fuente: 'Organización Panamericana de la Salud. Erradicación de la polio: una guía
+    práctica. Washington, DC: OPS, © 2005. (Publicación Científica y Técnica No. 607)'
+- id: T-031
+  termino: Caso compatible
+  grupo: Polio
+  definicion: Enfermedad paralítica aguda con parálisis residual similar a la polio
+    después de 60 días, o falta de seguimiento o muerte, en la que no se obtuvo una
+    muestra de heces dentro de los 15 días posteriores a la parálisis.
+  fuente: 'Organización Panamericana de la Salud. Erradicación de la polio: una guía
+    práctica. Washington, DC: OPS, © 2005. (Publicación Científica y Técnica No. 607)'
+- id: T-032
+  termino: Caso descartado
+  grupo: Polio
+  definicion: Cualquier caso de enfermedad paralítica aguda en el que se haya obtenido
+    una muestra adecuada de heces dentro de los 14 días posteriores al inicio de la
+    parálisis y se haya encontrado que es negativa para poliovirus.
+  fuente: 'Organización Panamericana de la Salud. Erradicación de la polio: una guía
+    práctica. Washington, DC: OPS, © 2005. (Publicación Científica y Técnica No. 607)'

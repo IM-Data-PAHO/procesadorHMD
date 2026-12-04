@@ -1,0 +1,166 @@
+- codigo: N-C02-S01
+  nivel: nacional
+  componente: C02
+  nombre: Plan nacional
+  orden: 1
+- codigo: N-C02-S02
+  nivel: nacional
+  componente: C02
+  nombre: Monitoreo de implementación
+  orden: 2
+- codigo: N-C02-S03
+  nivel: nacional
+  componente: C02
+  nombre: ''
+  orden: 3
+- codigo: N-C03-S01
+  nivel: nacional
+  componente: C03
+  nombre: Plan nacional
+  orden: 4
+- codigo: N-C03-S02
+  nivel: nacional
+  componente: C03
+  nombre: Coordinación del programa
+  orden: 5
+- codigo: N-C04-S01
+  nivel: nacional
+  componente: C04
+  nombre: Directrices y formación
+  orden: 6
+- codigo: N-C04-S02
+  nivel: nacional
+  componente: C04
+  nombre: Laboratorios
+  orden: 7
+- codigo: N-C04-S03
+  nivel: nacional
+  componente: C04
+  nombre: Vigilancia
+  orden: 8
+- codigo: N-C05-S01
+  nivel: nacional
+  componente: C05
+  nombre: Gestión financiera
+  orden: 9
+- codigo: N-C05-S02
+  nivel: nacional
+  componente: C05
+  nombre: Recursos humanos
+  orden: 10
+- codigo: N-C06-S01
+  nivel: nacional
+  componente: C06
+  nombre: Capacitación
+  orden: 11
+- codigo: N-C06-S02
+  nivel: nacional
+  componente: C06
+  nombre: Supervisión
+  orden: 12
+- codigo: N-C07-S01
+  nivel: nacional
+  componente: C07
+  nombre: Sistemas e infraestructura de información
+  orden: 13
+- codigo: N-C07-S02
+  nivel: nacional
+  componente: C07
+  nombre: Análisis y envío de datos
+  orden: 14
+- codigo: N-C08-S01
+  nivel: nacional
+  componente: C08
+  nombre: Cadena de frío
+  orden: 15
+- codigo: N-C08-S02
+  nivel: nacional
+  componente: C08
+  nombre: Gestión y distribución de vacunas
+  orden: 16
+- codigo: N-C11-S01
+  nivel: nacional
+  componente: C11
+  nombre: Evaluaciones y generación de demanda
+  orden: 17
+- codigo: N-C11-S02
+  nivel: nacional
+  componente: C11
+  nombre: Gestión de la desinformación
+  orden: 18
+- codigo: N-C12-S01
+  nivel: nacional
+  componente: C12
+  nombre: Eventos Supuestamente Atribuibles a la Vacunación e Inmunización (ESAVI)
+  orden: 19
+- codigo: N-C12-S02
+  nivel: nacional
+  componente: C12
+  nombre: Inyección segura
+  orden: 20
+- codigo: S-C02-S01
+  nivel: subnacional
+  componente: C02
+  nombre: Plan Anual
+  orden: 1
+- codigo: S-C02-S02
+  nivel: subnacional
+  componente: C02
+  nombre: Estrategias del programa
+  orden: 2
+- codigo: S-C05-S01
+  nivel: subnacional
+  componente: C05
+  nombre: Gestión financiera
+  orden: 3
+- codigo: S-C05-S02
+  nivel: subnacional
+  componente: C05
+  nombre: Recursos humanos
+  orden: 4
+- codigo: S-C06-S01
+  nivel: subnacional
+  componente: C06
+  nombre: Capacitación
+  orden: 5
+- codigo: S-C12-S01
+  nivel: subnacional
+  componente: C12
+  nombre: Eventos Supuestamente Atribuibles a la Vacunación e Inmunización
+  orden: 6
+- codigo: S-C13-S01
+  nivel: subnacional
+  componente: C13
+  nombre: Normas y directrices
+  orden: 7
+- codigo: S-C13-S02
+  nivel: subnacional
+  componente: C13
+  nombre: Coordinación externa
+  orden: 8
+- codigo: S-C13-S03
+  nivel: subnacional
+  componente: C13
+  nombre: Estrategias
+  orden: 9
+- codigo: S-C13-S04
+  nivel: subnacional
+  componente: C13
+  nombre: Supervisión y evaluación
+  orden: 10
+- codigo: L-S01
+  nivel: local
+  nombre: Estrategia
+  orden: 1
+- codigo: L-S02
+  nivel: local
+  nombre: Supervisión y vigilancia
+  orden: 2
+- codigo: L-S03
+  nivel: local
+  nombre: Vacunación
+  orden: 3
+- codigo: L-S04
+  nivel: local
+  nombre: Almacenamiento y manipulación de vacunas
+  orden: 4

@@ -1,0 +1,489 @@
+- id: L-0001
+  subcomponente: L-S01
+  orden: 1
+  pregunta: |-
+    El establecimiento de salud cuenta con un manual de normas técnicas del PAI que ha sido actualizado en los últimos 5 años.
+
+    (Solicitar se presente el manual de normas técnicas del PAI actualizado)
+  descriptores:
+    - El centro de salud **no tiene un manual de normas técnicas del PAI.**
+    - El centro de salud **tiene un manual no oficial de normas técnicas del PAI.**
+    - El centro de salud **tiene un manual oficial** de normas técnicas del PAI, pero
+      N**o se ha actualizado en más de 5 años.**
+    - El establecimiento de salud cuenta con un manual **oficial de normas técnicas
+      del PAI, pero no es de fácil acceso.**
+    - El centro de salud **tiene un manual oficial y actualizado de normas técnicas
+      del PAI es de fácil acceso.**
+- id: L-0002
+  subcomponente: L-S01
+  orden: 2
+  pregunta: |-
+    El centro de salud utiliza datos de denominador actualizados para las poblaciones objetivo en su área de influencia, con estratificación por grupo de edad.
+
+    (Solicitar se presenten los datos de denominadores actualizados de su área de influencia)
+  descriptores:
+    - El centro de salud **no tiene acceso a los datos del denominador** para las
+      poblaciones objetivo en su zona de influencia.
+    - El centro de salud **está compilando los datos del denominador**para las poblaciones
+      objetivo en su zona de influencia.
+    - el centro de salud **tiene acceso a los datos del denominador** para las poblaciones
+      objetivo en su zona de influencia, pero **los datos no estan actualizados**
+      para el año en curso.
+    - El centro de salud **tiene acceso a datos actualizados del denominador** para
+      las poblaciones objetivo en su zona de influencia, **pero no existe una estratificación
+      por grupo de edad.**
+    - El centro de salud **tiene acceso a datos actualizados del denominador** para
+      las poblaciones objetivo en su zona de influencia, con **estratificación por
+      grupo de edad.**
+  documentos_referencia: https://iris.paho.org/handle/10665.2/34510 página 63
+- id: L-0003
+  subcomponente: L-S01
+  orden: 3
+  pregunta: |-
+    El centro de salud utiliza un microplan actualizado para las actividades de vacunación de rutina basado en las últimas orientaciones a nivel provincial/estatal/departamental.
+
+    (Solicitar se presente el microplan actualizado)
+  descriptores:
+    - El centro de salud **no utiliza un micro plan** para actividades de vacunación
+      de rutina.
+    - El centro de salud **utiliza un micro plan** para actividades de vacunación
+      de rutina **que no sigue las últimas directrices** desde el nivel Provincial/
+      Estatal/ Departamental.
+    - El centro de salud **está actualizando el microplan** siguiendo las últimas
+      directrices del nivel provincial/ estatal/ departamental.
+    - El centro de salud **ha implementado el microplan actualizado** siguiendo las
+      últimas directrices del nivel provincial/estatal/departamental para las actividades
+      de vacunación de rutina, **pero la implementación no es monitoreada.**
+    - El centro de salud **ha implementado el microplan actualizado** siguiendo las
+      últimas directrices del nivel provincial/ estatal/ departamental para actividades
+      de vacunación de rutina y se monitorea su implementación.
+  documentos_referencia: Microplanificación para la prestación de servicios de inmunización
+    utilizando la estrategia Reaching Every District (RED)https://cdn.who.int/media/docs/default-source/immunization/reaching-every-district-red/microplanning-for-immunization-service-delivery-using-the-reaching-every-district-(red)-estrategia.pdf?sfvrsn=6f8bee06_3
+- id: L-0004
+  subcomponente: L-S01
+  orden: 4
+  pregunta: |-
+    El centro de salud identificó grupos de población prioritarios en su área de influencia y desarrolló una estrategia para ofrecerles servicios de vacunación:
+    - Personas que viven en situaciones de vulnerabilidad (por ejemplo, vulnerabilidades económicas, sociales o políticas)
+    - Población de difícil acceso
+    - No vacunados o población insuficientemente vacunada.
+
+    (Solicitar se presenten los datos de grupos de población prioritarios de su área de influencia)
+  descriptores:
+    - El centro de salud **No ha identificado grupos de población prioritarios.**
+      en su zona de influencia.
+    - El centro de salud **identificado 1 o más** de estos grupos de población prioritarios
+      en su zona de influencia, pero **no ha desarrollado una estrategia para ofrecerles
+      servicios de vacunación.**
+    - El centro de salud **identificado todos los grupos de población prioritarios**
+      en su zona de influencia, y **está desarrollando una estrategia** para ofrecerles
+      servicios de vacunación.
+    - El centro de salud identificó todos los grupos de población prioritarios en
+      su zona de influencia, ha **desarrolló una estrategia** para ofrecerles servicios
+      de vacunación, **pero aún no ha implementado esta estrategia.**
+    - El centro de salud identificó todos los grupos de población prioritarios en
+      su zona de influencia, **ha desarrollado e implementado una estrategia para**
+      ofrecerles servicios de vacunación, **y está monitoreando el proceso de implementación.**
+- id: L-0005
+  subcomponente: L-S02
+  orden: 5
+  pregunta: |-
+    El nivel municipal/distrital ha realizado visitas de supervisión de apoyo del programa de vacunación de rutina al establecimiento de salud en los últimos 12 meses, proporcionando comentarios y recomendaciones prácticas.
+
+    (Solicitar se presenten los informes de supervisión recibida en los últimos 12 meses)
+  descriptores:
+    - El nivel municipal/distrito **no realizó ninguna visita de supervisión de apoyo**
+      al centro de salud en los últimos 12 meses.
+    - Se realizaron visitas de supervisión de apoyo, **realizado sobre una base ad
+      hoc** en los últimos 12 meses.
+    - Se realizaron visitas de supervisión de apoyo en los últimos 12 meses, pero
+      **no se realizaron todas las visitas planificadas.**
+    - Se realizaron visitas de supervisión de apoyo en los últimos 12 meses y **todas
+      las visitas planificadas se realizaron,** sin embargo, el **comentarios proporcionados**
+      de las visitas de supervisión de apoyo **no implementados.**
+    - Se realizaron visitas de supervisión de apoyo en los últimos 12 meses, se realizaron
+      todas las visitas planificadas y el centro de salud **Implementó todos los comentarios/
+      recomendaciones recibidos y son monitoreados**
+- id: L-0006
+  subcomponente: L-S02
+  orden: 6
+  pregunta: |-
+    El personal de salud del centro de salud puede proporcionar las definiciones correctas de un caso sospechoso de sarampión/rubéola.
+
+    (Solicitar al personal del establecimiento de salud - responsable de vigilancia, médico (s) de consulta, enfermera (s) de vacunatorio y servicios clínicos- propocione la definición correcta de caso de sarampión/rubéola)
+  descriptores:
+    - El personal sanitario **No conoce la definición de caso de sarampión/rubéola**
+      y no han recibido formación al respecto.
+    - El personal sanitario **ha sido entrenado** sobre la definición de caso de sarampión/rubéola
+      **pero no lo recuerdan.**
+    - El personal sanitario **fue entrenado** sobre la definición de caso sospechoso
+      de sarampión/rubéola, pero **no son capaces de proporcionar la información correcta.**
+    - El personal sanitario **ha sido entrenado** en la definición oficial de caso
+      de sarampión/rubéola y **son capaces de recitarlo correctamente**, pero **no
+      lo han aplicado para notificar un caso sospechoso en** su Municipio/ Distrito
+      dentro de los últimos 12 meses.
+    - El personal sanitario **han sido entrenado** en la definición oficial de caso
+      de sarampión/rubéola, son **capaces de recitarlo correctamente**, y **lo han
+      aplicado para notificar un caso sospechoso** en su Municipio/Distrito dentro
+      de los últimos 12 meses.
+- id: L-0007
+  subcomponente: L-S02
+  orden: 7
+  pregunta: |-
+    El personal de salud del centro de salud puede brindar las definiciones correctas de un caso probable de Parálisis Flácida Aguda (PFA).
+
+    (Solicitar al personal del establecimiento de salud - responsable de vigilancia, médico (s) de consulta, enfermera (s) de vacunatorio y servicios clínicos- propocione la definición correcta caso probable de PFA)
+  descriptores:
+    - El personal de salud **No conoce la definición de caso de Parálisis Flácida
+      Aguda** y no han recibido formación al respecto.
+    - el personal sanitario **ha sido entrenado** sobre la definición de caso de PFA,
+      **pero no lo recuerdan.**
+    - El personal sanitario **fue entrenado** sobre la definición de caso probable
+      de PFA, **pero no pueden proporcionar la información correcta.**
+    - El personal de salud **ha sido entrenado** en la definición oficial de caso
+      de PFA **y son capaces de recitarlo correctamente**, pero **lo han aplicado
+      para notificar un caso probable** en su Municipio/Distrito dentro de los últimos
+      12 meses.
+    - El personal sanitario **ha sido entrenado** en la definición oficial de caso
+      de PFA, y **son capaces de recitarlo correctamente**, **y lo he aplicado para
+      notificar un caso probable** en su Municipio/Distrito dentro de los últimos
+      12 meses.
+- id: L-0008
+  subcomponente: L-S02
+  orden: 8
+  pregunta: |-
+    El establecimiento de salud cuenta el formulario oficial de notificación de casos de sarampión/rubéola y polio del Ministerio de Salud.
+
+    (Solicitar al personal del establecimiento de salud mostrar el formulario (papel o electrónico) de notificación de casos de sarampión /rubéola y polio)
+  descriptores:
+    - El centro de salud **no tiene ningun formulario oficial de notificacion de caso
+      disponible.**
+    - El centro de salud **tiene un formulario de notificación de casos pero no es
+      el oficial** del Ministerio de Salud.
+    - El centro de salud **tiene un formulario oficial de notificación de casos en
+      papel**. Es **consolidado en papel tanto a nivel Municipal/Distrito como a nivel
+      Provincial/ Departamental/ Estatal** dentro del plazo establecido.
+    - El centro de salud **tiene el formulario oficial de notificación de casos en
+      papel.** Es **consolidado en papel a nivel Municipal/Distrito** de manera oportuna,
+      y **electrónicamente a nivel Provincial/ Departamental/ Estatal.**
+    - El centro de salud t**iene el formulario oficial de notificación electrónica
+      del caso.** **La información se consolida electrónicamente tanto a nivel Municipal/Distrito
+      como a nivel Provincial/ Departamental/ Estatal** de una manera oportuna.
+- id: L-0009
+  subcomponente: L-S02
+  orden: 9
+  pregunta: |-
+    El personal de salud del establecimiento de salud conoce los procedimientos y herramientas para la notificación e investigación de Eventos Supuestamente Atribuibles a Vacunación o Inmunización (ESAVI)
+
+    (Solicitar se presente herramientas para la notificación e investigación de ESAVI, y se expliquen los procedimientos)
+  descriptores:
+    - El establecimiento de salud no tiene **procedimientos** o herramientas para
+      la notificación e investigación de ESAVI
+    - El establecimiento de salud **tiene procedimientos y herramientas** para la
+      notificación e investigación de ESAVI, pero **no son conocidos por el personal
+      de salud.**
+    - El establecimiento de salud cuenta con procedimientos y herramientas para la
+      notificación e investigación de ESAVI. **El personal de salud los conoce pero
+      no ha sido capacitado para implementarlos.**
+    - El establecimiento de salud cuenta con procedimientos y herramientas para la
+      notificación e investigación de ESAVI. El personal de salud es consciente de
+      ellos y **ha sido capacitado para implementarlos, pero aún no los ha puesto
+      en práctica.**
+    - El establecimiento de salud cuenta con procedimientos y herramientas para la
+      notificación e investigación de ESAVI. El personal de salud los conoce y ha
+      sido capacitado para implementarlos, y **los ha puesto en práctica.** La **implementación
+      del procedimiento fue evaluada a nivel Provincial/Departamental/Estatal-Municipio/Distrito
+      y el personal recibió retroalimentación sobre la implementación.**
+- id: L-0010
+  subcomponente: L-S03
+  orden: 10
+  pregunta: |-
+    De acuerdo con los estándares nacionales del PAI, el personal del centro de salud registra los datos requeridos sobre el tipo y la cantidad de dosis de vacuna administradas en todos los registros (digitales y/o en papel).
+
+    (revisar todos los registros de datos digitales o en papel requeridos sobre tipo y cantidad de vacunas administradas)
+  descriptores:
+    - El personal del establecimiento de salud **no registrar datos** del tipo y número
+      de dosis de vacuna administradas.
+    - El personal del establecimiento de salud **registra aproximadamente el 50% de
+      los datos requeridos** sobre el tipo y número de vacunas y dosis administradas
+      en los registros.
+    - El personal del establecimiento de salud **registra entre el 51% y el 79% de
+      los datos requeridos** sobre el tipo y número de vacunas y dosis administradas
+      en los registros.
+    - El personal del establecimiento de salud **registra entre el 80% y el 99% de
+      los datos requeridos** sobre el tipo y número de vacunas y dosis administradas
+      en los registros.
+    - El personal del establecimiento de salud **registra el 100% de los datos requeridos**
+      sobre el tipo y número de vacunas y dosis administradas en los registros.
+- id: L-0011
+  subcomponente: L-S03
+  orden: 11
+  pregunta: |-
+    Durante los últimos 12 meses, el centro de salud retrasó la recepción de vacunas debido a la falta de espacio suficiente para almacenar todas las dosis de vacunas y materiales inyectables, incluido el stock de reserva.
+
+    (Solicitar se presenten los registros de recepción de vacunas de los ultimos 12 meses y analizar, frecuencia de recepción de vacunas, tipo y cantidad de vacunas para identificar brechas de recepción)
+  descriptores:
+    - Durante los últimos 12 meses, la recepción de vacunas ha sido **pospuestoa 4
+      o más veces** por falta de espacio.
+    - Durante los últimos 12 meses, la recepción de vacunas ha sido **pospuesto 3
+      veces** por falta de espacio.
+    - Durante los últimos 12 meses, la recepción de vacunas ha sido **pospuesto 2
+      veces** por falta de espacio.
+    - Durante los últimos 12 meses, la recepción de vacunas ha sido **pospuesto una
+      vez** por falta de espacio.
+    - Durante los últimos 12 meses, la recepción de vacunas **nunca ha sido pospuesto**
+      por falta de espacio.
+- id: L-0012
+  subcomponente: L-S03
+  orden: 12
+  pregunta: |-
+    El nivel local no experimentó escasez de vacunas y/o jeringas en los últimos 12 meses.
+
+    (Revisar los registros de recepción de vacunas de los ultimos 12 meses y analizar, frecuencia de recepción de vacunas, tipo y cantidad de vacunas para identificar brechas de escasez)
+  descriptores:
+    - El nivel local experimentó escasez de vacunas y/o jeringas **durante más de
+      6 meses** durante los últimos 12 meses.
+    - El nivel local experimentó escasez vacunas y/o jeringas **por un período entre
+      3 y 6 meses** durante los últimos 12 meses.
+    - El nivel local experimentó escasez de vacunas y/o jeringas **por un período
+      de entre 1 y 3 meses** durante los últimos 12 meses.
+    - El nivel local experimentó escasez de vacunas y/o jeringas **durante 4 semanas
+      o menos** durante los últimos 12 meses.
+    - El nivel local **no experimentó escasez de vacunas y/o jeringas** durante los
+      últimos 12 meses.
+- id: L-0013
+  subcomponente: L-S03
+  orden: 13
+  pregunta: |-
+    El centro de salud ofrece todas las vacunas diariamente.
+
+    Observar:
+    1. la atención a la demanda de vacunas en el servicio durante la jornada
+    2.Mensajes publicados en el establecimiento sobre falta de vacunas o días específicos de vacunación
+  descriptores:
+    - El centro de salud **no ofrece servicios de vacunación.**
+    - El centro de salud ofrece algunas vacunas diariamente, mientras que **Otros
+      se ofrecen sólo una vez por semana.**
+    - El centro de salud ofrece algunas vacunas diariamente, mientras que otras **se
+      ofrecen cada 2-3 días por semana**.
+    - El centro de salud ofrece algunas vacunas diariamente, **mientras que otros
+      se ofrecen cada 4 o 5 días a la semana.**
+    - El centro de salud oferta **todas las vacunas diariamente.**
+- id: L-0014
+  subcomponente: L-S04
+  orden: 14
+  pregunta: |-
+    El equipo de refrigeración de la cadena de frío no contiene dosis de vacunas caducadas.
+
+    (Verificar en el momento de revisar el refrigerador)
+  descriptores:
+    - El equipo de refrigeración de la cadena de frío contiene dosis de vacuna que
+      **expiró hace más de 12 meses.**
+    - El equipo de refrigeración de la cadena de frío contiene dosis de vacuna que
+      **expiró hace más de 6 meses.**
+    - El equipo de refrigeración de la cadena de frío contiene dosis de vacuna que
+      **caducó hace más de 3 meses.**
+    - El equipo de refrigeración de la cadena de frío contiene dosis de vacuna que
+      **caducado en los últimos 3 meses.**
+    - Los equipos de refrigeración de la cadena de frío **no contiene dosis de vacuna
+      caducadas.**
+  documentos_referencia: https://www.who.int/docs/default-source/searo/india/publications/immunization-handbook-107-198-part2.pdf
+- id: L-0015
+  subcomponente: L-S04
+  orden: 15
+  pregunta: |-
+    El establecimiento de salud almacena los registros de control de temperatura de los últimos 12 meses. Las hojas de control diario de temperatura están visibles y actualizadas.
+
+    (Solicitar se presenten los registros de control de temperatura de los últimos 12 meses)
+  descriptores:
+    - El centro de salud **no tiene registros de control de temperatura** durante
+      los últimos 12 meses.
+    - El establecimiento de salud tiene registros de control de temperatura de los
+      últimos 12 meses, pero **No se han registrado lecturas de temperatura los fines
+      de semana y festivos.**
+    - El establecimiento de salud tiene registros de control de temperatura de los
+      últimos 12 meses, pero las lecturas de temperatura **no se han registrado dos
+      veces al día todos los días.**
+    - El establecimiento de salud cuenta con registros de control de temperatura de
+      los últimos 12 meses, las lecturas de temperatura s**e han registrado dos veces
+      al día todos los días, pero no se registra el nombre de la persona que toma
+      la lectura.**
+    - El centro de salud cuenta con registros de control de temperatura de los últimos
+      12 meses, las lecturas de temperatura se han registrado dos veces al día todos
+      los días, **y se registra el nombre de la persona que toma la lectura.**
+  documentos_referencia: Presentación sobre cómo manejar correctamente las vacunas
+    y monitorear los datos de la cadena de fríohttps://www3.paho.org/disasters/dmdocuments/ColdChainManagement.pdfOrientación
+    sobre la cadena de frío y su gestión (página 102 para el formato del libro de
+    registro de temperaturas) https://www.who.int/docs/default-source/searo/india/publications/immunization-handbook-107-198-part2.pdf
+- id: L-0016
+  subcomponente: L-S04
+  orden: 16
+  pregunta: |-
+    Criterios Generales aplicables a todos los refrigeradores
+    El establecimiento de salud almacena las vacunas de acuerdo con los lineamientos técnicos de la OMS, que incluyen los siguientes requisitos:
+    1. Refrigeradores son utilizados exclusivamente para las vacunas
+    2. Hay suficientes paquetes fríos disponibles en el lugar de vacunación para su uso en las operaciones y para las actividades extramuro?
+    3. El moniotoreo y control de temperatura se realiza dos veces al dia y el registro está disponible y actualizado.
+    4. Plan de emergencia disponible, visible y actualizado
+    5. Hay una distancia entre la pared y el refrigerador de 15 a 20 cm.
+
+    **(Verificar cumplimiento de lineamientos técnicos de la OMS para almacenamiento de vacunas)**
+  descriptores:
+    - De acuerdo con los lineamientos técnicos de la OMS, en el establecimiento de
+      salud **no se cumplen los requisitos técnicos** para almacenar vacunas
+    - |-
+      De acuerdo con los lineamientos técnicos de la OMS, en elestablecimiento de salud **cumple con
+      1 a 2 /5 de los requisitos técnicos** para almacenar vacunas
+    - |-
+      De acuerdo con los lineamientos técnicos de la OMS, en el establecimiento de salud **se cumplen con
+      3 / 5 de los requisitos técnicos** para almacenar vacunas
+    - De acuerdo con los lineamientos técnicos de la OMS, el establecimiento de salud
+      **se con cumplen 4 /5 de los requisitos técnicos** para almacenar vacunas
+    - De acuerdo con los lineamientos técnicos de la OMS, en el establecimiento de
+      salud **se cumplen con 5/5 de los requisitos técnicos** para almacenar vacunas
+  documentos_referencia: https://www.who.int/docs/default-source/searo/india/publications/immunization-handbook-107-198-part2.pdf
+- id: L-0017
+  subcomponente: L-S04
+  orden: 17
+  pregunta: |-
+    **Si el establecimiento de salud cuenta con Refrigeradores domésticos,** las vacunas están debidamente dispuestas en:
+    1. Estante superior: Polio oral, sarampión, sarampión/rubéola, sarampión/ paperas/rubéola.
+    2. Estante del medio: IPV, BCG, DTP, TT, Td, vacuna Hib, vacuna contra la hepatitis B.
+    3. Estante inferior: Paquetes fríos. Las botellas llenas de agua ubicadas en el compartimento inferior del refrigerador y en la parte inferior de la puerta.
+    4. Los viales multidosis abiertos se marcan con la fecha y hora de apertura
+    5. Los viales multidosis abiertos se almacenan en el estante ubicados adelante y sean fácilmente identificables y sean los primeros en utilizar.
+
+    **(Verificar cumplimiento de criterios de almacenamiento refrigerador vertical)**
+  descriptores:
+    - En los refrigeradores domésticos, **no se cumple con la debida disposición de
+      almacenaje de las vacunas**
+    - |-
+      En los refrigeradores domésticos, **se cumple
+      con 1 a 2 /5 requisitos para la debida disposición de almacenaje de las vacunas**
+    - En los refrigeradores domésticos, **se cumple con 3/5 requisitos para la debida
+      disposición de almacenaje de las vacunas**
+    - En los refrigeradores domésticos, **se cumple con 4/5 requisitos para la debida
+      disposición de almacenaje de las vacunas**
+    - En los refrigeradores domésticos, **se cumple con 5/ 5 requisitos para la debida
+      disposición de almacenaje de las vacunas**
+- id: L-0018
+  subcomponente: L-S04
+  orden: 18
+  pregunta: |-
+    **Si el establecimiento de salud cuenta con Refrigeradores precalificados horizontales**: las vacunas están debidamente dispuestas en:
+    1. Canastillas situadas en la parte inferior: Polio oral, sarampión, sarampión/rubéola, sarampión/paperas/rubéola.
+    2. Canastillas situadas en la parte superior: IPV, BCG, DTP, TT, Td, vacuna Hib, vacuna contra la hepatitis B.
+    3.. Los viales multidosis abiertos se marcan con la fecha y hora de apertura
+    4. Los viales multidosis abiertos se almacenan en la canastilla superior, para que sean fácilmente identificables y sean los primeros en utilizar.
+
+    **(Verificar cumplimiento de criterios de almacenamiento refrigerador horizonatl precalificado)**
+  descriptores:
+    - En los refrigeradores precalificados horizontales, **no se cumple con la debida
+      disposición de almacenaje de las vacunas**
+    - |-
+      En los refrigeradores precalificados horizontales, **se cumple
+      con 1 /4 requisitos para la debida disposición de almacenaje de las vacunas**
+    - En los refrigeradores precalificados horizontales, **se cumple con 2/4 requisitos
+      para la debida disposición de almacenaje de las vacunas**
+    - En los refrigeradores precalificados horizontales, **se cumple con 3/4 requisitos
+      para la debida disposición de almacenaje de las vacunas**
+    - En los refrigeradores precalificados horizontales, **se cumple con 4/4 requisitos
+      para la debida disposición de almacenaje de las vacunas**
+- id: L-0019
+  subcomponente: L-S04
+  orden: 19
+  pregunta: |-
+    En el centro de salud, los trabajadores de salud son conscientes de la sensibilidad de las vacunas al calor y la congelación, y este conocimiento se documentó durante una visita de supervisión de apoyo. (Vacunas sensibles al calor y a la congelación: - Sensibles al calor (bOPV, Sarampión, rubéola y paperas Sarampión y rubéola, BCG, Fiebre amarilla, Hib, liofilizadas y Varicela). - Sensibles a la congelación (Meningococo, Hepatitis A, Hepatitis B DPT- hepatitis B, DPT - hepatitis B- Hib, líquido, Hib, DPT líquido, DT /Td, neumococo, rotavirus, VPH (virus del papiloma humano), influenza estacional, virus vivos atenuados, virus inactivado de la influenza estacional, polio inactivado por IPV, rabia humana, vero células))
+
+    (Solicitar al personal de salud que explique los efectos del calor y de la congelación en las vacunas y verificar en los registros de supervisión la presencia de estos eventos en el establecimiento de salud)
+  descriptores:
+    - Hay evidencia documentada de que **Ninguno de los trabajadores de la salud es
+      consciente** de la sensibilidad de las vacunas al calor y la congelación.
+    - Hay evidencia documentada de que **hasta el 25% de los trabajadores sanitarios
+      están conscientes** de la sensibilidad de las vacunas al calor y la congelación.
+    - Hay evidencia documentada de que **entre el 26% y el 50% de los trabajadores
+      sanitarios están conscientes** de la sensibilidad de las vacunas al calor y
+      la congelación.
+    - Hay evidencia documentada de que **entre el 51% y el 75% de los trabajadores
+      de la salud están conscientes** de la sensibilidad de las vacunas al calor y
+      la congelación.
+    - Hay evidencia documentada de que **Más del 75% de los trabajadores de la salud
+      son conscientes** de la sensibilidad de las vacunas al calor y la congelación.
+  documentos_referencia: 'Pautas de sensibilidad para vacunas powerpoint: https://cdn.who.int/media/docs/default-source/immunization/supply-chain/temperature-sensitivity-of-vaccines.pdf?sfvrsn=d1a6e207_7&download=true
+    documento de política: https://iris.who. int/bitstream/handle/10665/69387/WHO_IVB_06.10_eng.pdf?sequence=1&isAllowed=y
+    Página 95:https://www.who.int/docs/default-source/searo/india/publications/immunization-handbook-107-198-part2.pdf'
+- id: L-0020
+  subcomponente: L-S04
+  orden: 20
+  pregunta: |-
+    El personal de salud manipula los viales multidosis abiertos según las siguientes instrucciones: - Registrar la fecha y hora de apertura - Colocar correctamente el vial en el frigorífico - Cumplir con la política de viales abiertos de la OMS.
+
+    (Observar la aplicación de medidas de manipulación de viales multidosis durante la jornada de vacunación)
+  descriptores:
+    - Personal sanitario **no sigue ningun** de las 3 instrucciones al manipular viales
+      multidosis abiertos.
+    - Personal sanitario **sigue solo 1 de las 3 instrucciones** al manipular viales
+      multidosis abiertos.
+    - Personal sanitario **sigue solo 2 de las 3 instrucciones** al manipular viales
+      multidosis abiertos.
+    - Personal sanitario **sigue las 3 instrucciones** al manipular viales multidosis
+      abiertos, pero **No hay documentación de visitas de supervisión de apoyo anteriores.**
+    - Personal sanitario **sigue las 3 instrucciones** al manipular viales multidosis
+      abiertos, y **Este comportamiento está documentado en visitas de supervisión
+      de apoyo anteriores y es monitoreado**
+  documentos_referencia: Directrices sobre cómo manipular los viales multidosis después
+    de abrirlos https://iris.who.int/bitstream/handle/10665/135972/WHO_IVB_14.07_eng.pdf?sequence=1
+- id: L-0021
+  subcomponente: L-S04
+  orden: 21
+  pregunta: |-
+    Los trabajadores sanitarios del centro de salud almacenan los viales de vacuna según los requisitos del fabricante.
+
+    (Revise la disponibilidad de insertos de las vacunas y recomendaciones de fabricantes cumplidas)
+  descriptores:
+    - Los trabajadores de la salud **no tienen conocimiento de la existencia de guías
+      de referencia** que contiene los requisitos de almacenamiento de vacunas del
+      fabricante.
+    - Los trabajadores de la salud **son conscientes** de la existencia de una guía
+      de referencia que contenga los requisitos de almacenamiento de vacunas del fabricante,
+      **pero este material de referencia no está disponible.**
+    - Los trabajadores de la salud **son conscientes** de la existencia de una guía
+      de referencia que contenga los requisitos de almacenamiento de vacunas del fabricante,
+      **este material de referencia está disponible, pero los trabajadores de salud
+      no están implementando los procedimientos.**
+    - Los trabajadores de la salud son conscientes de la existencia de una guía de
+      referencia que contiene los requisitos de almacenamiento de vacunas del fabricante,
+      este material de referencia está disponible, **pero los trabajadores de la salud
+      no están implementando los procedimientos de manera consistente.**
+    - Los trabajadores de la salud son conscientes de la existencia de una guía de
+      referencia que contiene los requisitos de almacenamiento de vacunas del fabricante,
+      este material de referencia está disponible y l**os trabajadores de la salud
+      están implementando los procedimientos de manera consistente.**
+  documentos_referencia: https://www.who.int/docs/default-source/searo/india/publications/immunization-handbook-107-198-part2.pdf
+- id: L-0022
+  subcomponente: L-S04
+  orden: 22
+  pregunta: |-
+    Las jeringas usadas se desechan adecuadamente de acuerdo con las normas de la OMS para la gestión de residuos:
+    - colocados en cajas o contenedores de seguridad
+    - sin volver a tapar las agujas
+    - sin separar la aguja de la jeringa
+    - la caja se llena hasta sólo 3/4 de su capacidad
+    - las cajas están selladas
+    - las cajas están debidamente identificadas
+    - las cajas están protegidas del sol y la humedad
+
+    (Verificar el cumplimiento de normas en la gestión de residuos durante la administración de vacunas con el consentimiento del usuario madre, padre, cuidador)
+  descriptores:
+    - El personal de salud **no está aplicarndo ninguno de los estándares de la OMS**
+      para la gestión de residuos al desechar jeringas usadas.
+    - El personal de salud está aplicando únicamente **1 o 2 de los estándares de
+      la OMS** para la gestión de residuos al desechar jeringas usadas.
+    - El personal de salud está aplicando únicamente **3 o 4 de los estándares de
+      la OMS** para la gestión de residuos al desechar jeringas usadas.
+    - El personal de salud está aplicando únicamente **5 o 6 de los estándares de
+      la OMS** para la gestión de residuos al desechar jeringas usadas.
+    - El personal de salud está aplicando los **7 estándares de la OMS** para la gestión
+      de residuos al desechar jeringas usadas.
+  documentos_referencia: Gestión de residuos procedentes de actividades de inyección
+    a nivel distrital. https://iris.who.int/bitstream/handle/10665/43476/9241594284_eng.pdf?sequence=1&isAllowed=y

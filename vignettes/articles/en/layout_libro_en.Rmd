@@ -1,0 +1,351 @@
+---
+title: "Answer workbook layout reference"
+subtitle: "layout.yaml and diccionario.yaml"
+author: "HMD-PAI technical team"
+date: "December 4, 2026"
+output:
+  html_document:
+    self_contained: true
+    theme: cosmo
+    highlight: tango
+    code_folding: show
+    code_download: true
+    toc: true
+    toc_depth: 2
+---
+
+```{=html}
+<div class="d-grid gap-2 d-sm-flex mb-3">
+  <a href="../es/layout_libro_es.html" class="btn btn-outline-primary" role="button">🌐 Lea esto en español</a>
+</div>
+```
+
+```{r setup, include = FALSE, message = FALSE, warning = FALSE}
+library(procesadorHMD)
+library(knitr)
+copia_layout <- function(cambiar) {
+  lay <- yaml::read_yaml(system.file("esquema", "layout.yaml", package = "procesadorHMD"))
+  lay <- cambiar(lay)
+  f <- tempfile(fileext = ".yaml")
+  yaml::write_yaml(lay, f)
+  f
+}
+```
+
+# Purpose
+
+The answer workbook is the Excel file that teams fill in during a Monitoreo. Its structure (which sheet, row and column holds each value, and with which label) is described in a single file: `inst/esquema/layout.yaml`.
+
+- `generar_libro_respuestas()` writes each value where the layout says.
+- `leer_libro_respuestas()` looks for each value in the same place and checks that its label is where it should be.
+
+Because both functions read the same file, changing a label, a width or a row in the layout changes the generated workbook and the reader together, without touching the code.
+
+A second file, `inst/esquema/diccionario.yaml`, describes what each field *means*. The layout says *where* a field goes; the dictionary says *what* it is. Every field used by the layout must be in the dictionary.
+
+The workbook itself is in Spanish, so labels, sheet names and the messages of `validar_layout()` are in Spanish.
+
+> **Note**
+>
+> The same reference is available in R with `?esquema_layout` and `?esquema_diccionario`.
+
+# Editing the layout
+
+1. Edit `inst/esquema/layout.yaml` in the package source.
+2. Check the file with `validar_layout("inst/esquema/layout.yaml")` and fix every problem it lists.
+3. Reload the package (`devtools::load_all()`) or reinstall it. The package does not generate workbooks while the layout has problems.
+4. Generate a template, open it in Excel, and run the package tests (`devtools::test()`).
+
+This is how the installed layout is checked:
+
+```{r validar-instalado}
+validar_layout()
+```
+
+> **Note**
+>
+> The reader checks every label at the position the layout gives. A workbook generated with one layout cannot be read with a layout that moved or renamed its fields. Change the layout between Monitoreos, never during one.
+
+# What can change
+
+## In the YAML alone
+
+- Labels (`etiqueta`), column widths (`ancho`) and every row and column position.
+- Names of the fixed sheets (`hojas_fijas`).
+- Texts of the dropdown lists and of the row types, keeping the numeric prefixes the reader relies on.
+- The order of the columns of any table.
+- Who fills each column of the territory sheets (`llena`), which columns are adaptable (`adaptable`) and which header fields are editable.
+- Metadata fields: they can be added, removed or moved, except `editor`.
+- Columns of "Preguntas nuevas" and "Registro de cargas", the glossary fields shown in "Glosario", and the columns of the territory list in "Metadatos".
+
+## With changes in the package code
+
+- Adding or removing columns of the territory sheets' table, header fields of those sheets, facility block fields, or columns of the answers table (`respuestas`). The reader fills those fields by name.
+- Colors, sheet titles and the text of "Instrucciones".
+- The number of maturity levels (five descriptors per question).
+
+`validar_layout()` reports these cases with the message "requiere cambios en el código".
+
+# Conventions
+
+| Type | What it is |
+|------|------------|
+| row | Whole number from 1: the Excel row number. |
+| column | Whole number from 1: 1 is column A, 2 is B, and so on. |
+| `ancho` | Excel column width, in characters. |
+| `etiqueta` | Text shown in the workbook. The reader compares it exactly (ignoring repeated spaces), so it cannot repeat within its table or header block. |
+| `campo` | Field name in the data dictionary. It does not appear in the workbook. |
+| logical | `true` or `false`. When absent, `false`. |
+
+Some texts need quotes because YAML would read them as something else:
+
+- `no`, `yes`, `on`, `off`, `true`, `false` and `null` are read as logical values. That is why the question-number field is written `campo: "no"`.
+- Text containing `: ` or starting with a symbol also needs quotes, for example `etiqueta: "Desafíos: PAI"`.
+
+Each element of a list starts with `- ` and each key goes on its own line:
+
+```yaml
+    - campo: editor
+      etiqueta: EDITOR
+      fila: 13
+      editable: true
+      obligatorio: true
+```
+
+# Key reference
+
+The file has ten top-level keys, all required. An unknown key is an error, not a silently ignored setting, so a misspelled key does not go unnoticed.
+
+| Key | Content |
+|-----|---------|
+| `version` | Layout format version. This package reads version `1`. |
+| `hojas_fijas` | Names of the sheets that every workbook has. |
+| `listas` | Values of the dropdown lists. |
+| `tipos_fila` | Texts of the "Tipo de fila" column. |
+| `metadatos` | The "Metadatos" sheet. |
+| `territorio` | The territory sheets (national, subnational and local). |
+| `preguntas_nuevas` | The "Preguntas nuevas" sheet. |
+| `glosario` | The "Glosario" sheet. |
+| `registro_cargas` | The "Registro de cargas" sheet. |
+| `respuestas` | Columns of the answers table returned by the reader. |
+
+## hojas_fijas
+
+<details class="params">
+<summary>Keys of hojas_fijas</summary>
+
+- `instrucciones`, `metadatos`, `preguntas_nuevas`, `glosario`, `registro_cargas`: name of each fixed sheet, at most 31 characters (the Excel limit). Names must be different.
+
+Every sheet that is not one of these is read as a territory sheet.
+
+</details>
+
+## listas
+
+<details class="params">
+<summary>Keys of listas</summary>
+
+- `puntaje`: six values starting with 0 to 5, in that order. The reader keeps the number.
+- `estado`: two values starting with 1 (included) and 2 (excluded).
+- `operacion`: two values starting with 1 (overwrite) and 2 (delete).
+- `riesgo`: any texts.
+- `nivel_territorio`: exactly `[subnacional, local]`.
+
+Values cannot contain commas, because Excel uses them to separate the items of a list. The number at the start of each value is what the reader keeps, so the texts can be reworded or translated without affecting earlier uploads.
+
+</details>
+
+## tipos_fila
+
+<details class="params">
+<summary>Keys of tipos_fila</summary>
+
+- `encabezado`: component and subcomponent title rows.
+- `pregunta`: question rows.
+- `adaptacion_vacia` and `adaptacion_con_contenido`: adaptation rows. A formula picks the text depending on whether the row has content, so the AutoFilter can hide empty adaptation rows.
+- `establecimiento`: rows of the facility blocks on local sheets.
+
+Texts must be different.
+
+</details>
+
+## metadatos
+
+<details class="params">
+<summary>Keys of metadatos</summary>
+
+- `col_etiqueta` (column): column of the labels.
+- `col_valor` (column): column of the values. The column to its right holds the note of the required fields, so `col_etiqueta` cannot be there.
+- `fila_titulo` (row): row of the sheet title.
+- `campos` (list): one element per metadata field, with:
+  - `campo` and `etiqueta` (required). The `editor` field must be present.
+  - `fila` (required): below `fila_titulo`, above the territory list, and different for each field.
+  - `editable`: `true` makes the value cell yellow and unlocked.
+  - `obligatorio`: `true` turns the empty cell red and adds the note "Obligatorio para cargar el libro."
+- `territorios` (group): the territory list, with:
+  - `fila_titulo`: row of its title.
+  - `fila_encabezado`: row of the table header, below the title.
+  - `filas_libres`: blank rows for territories added during the Monitoreo.
+  - `columnas`: list of columns with `campo`, `etiqueta` and `ancho`. The possible fields are `nivel`, `codigo`, `nombre`, `tipo` and `codigo_superior`; `nivel` and `codigo` are required.
+
+The generator fills `pais`, `nombre_pais`, `id_monitoreo` (suggested), `version`, `id_adaptacion`, `idioma` and `fecha_generacion`. Any other field starts empty. The reader returns every field.
+
+</details>
+
+## territorio
+
+Applies to every territory sheet.
+
+<details class="params">
+<summary>Keys of territorio</summary>
+
+- `fila_titulo` (row): row of the sheet title.
+- `col_etiqueta` and `col_valor` (columns): columns of the labels and values of the header and of the facility blocks. Since they are also positions in the table, they cannot be the columns of `id_pregunta` or `tipo_fila`, which the reader uses to recognize each row.
+- `encabezado` (list): header fields, each with `campo`, `etiqueta`, `fila`, optionally `editable` and optionally `niveles`, the levels whose sheets show the field (all levels when absent). The fields are `nivel`, `codigo_territorio`, `nombre_territorio`, `fecha_aplicacion`, `equipo` and `riesgo`.
+- `fila_aviso` (row): row of the warning about the sheet structure. Header fields go above it.
+- `fila_encabezado_tabla` (row): row of the table header, below `fila_aviso`.
+- `establecimiento` (list): fields of each facility block, with `campo` and `etiqueta`. The possible fields are `codigo_territorio`, `nombre_territorio`, `tipo_territorio` and `riesgo`. The first must be `codigo_territorio`, because the reader starts a new facility at that row.
+- `columnas` (list): columns of the table, each with:
+  - `campo`, `etiqueta` and `ancho` (required).
+  - `llena` (required): who fills the column. `generador` (gray and locked, written by the package), `equipo` (yellow and editable in question rows) or `autores` (locked, unshaded, for texts the authors maintain in the definition, such as the suggested evidence).
+  - `adaptable`: `true` makes the cell editable in adaptation rows. At least one column must be adaptable.
+  - `lista`: name of a list in `listas`, for a dropdown in question rows. `puntaje`, `estado` and `operacion` must use the list of the same name.
+
+The table must have exactly these columns, in any order: `id_pregunta`, `tipo_fila`, `no`, `componente`, `subcomponente`, `pregunta`, `nivel_1` to `nivel_5`, `puntaje`, `estado`, `motivo`, `desafio_pai`, `desafio_ms`, `desafio_otros_sectores`, `desafio_ops`, `recomendaciones`, `comentarios`, `evidencia_sugerida`, `documentos_referencia`, `evidencia_respaldo`, `estado_revision`, `ultima_modificacion`, `editor_fila` and `operacion`.
+
+</details>
+
+## preguntas_nuevas, glosario and registro_cargas
+
+<details class="params">
+<summary>Keys of the other sheets</summary>
+
+- `fila_encabezado` (row): row of the table header.
+- `columnas` (list): columns with `campo`, `etiqueta` and `ancho`.
+- `filas_libres` ("Preguntas nuevas" only): blank rows for proposing questions.
+
+In "Preguntas nuevas", the header cannot be in row 1, which holds the title, and the `nivel`, `componente` and `puntaje` columns get dropdowns when present. "Glosario" columns can be `termino`, `variantes`, `definicion`, `fuente`, `grupo` and `id`. "Registro de cargas" only has its header: the dashboard adds a row per consolidation.
+
+</details>
+
+## respuestas
+
+<details class="params">
+<summary>Keys of respuestas</summary>
+
+- `columnas`: columns of the answers table returned by `leer_libro_respuestas()`, in output order. The order can change; the set of columns cannot.
+
+</details>
+
+# Examples
+
+## Example 1: move a field and change its label
+
+To show EDITOR higher up in "Metadatos" with the label "Responsable del libro", change its row and label, and move the field that used row 3 to row 13:
+
+```yaml
+    - campo: pais
+      etiqueta: Código de país
+      fila: 13
+    ...
+    - campo: editor
+      etiqueta: Responsable del libro
+      fila: 3
+      editable: true
+      obligatorio: true
+```
+
+Moving a field to a used row without moving the other one is reported:
+
+```{r ejemplo-fila}
+f <- copia_layout(function(lay) {
+  lay$metadatos$campos[[11]]$fila <- 3
+  lay
+})
+validar_layout(f)
+```
+
+## Example 2: change the texts of a list
+
+The score texts can be reworded, as long as each value still starts with its number:
+
+```yaml
+  puntaje: ["0 - No aplica", "1 - Inicial", "2 - Gestionado", "3 - Definido",
+            "4 - Medido", "5 - Optimizado"]
+```
+
+If a value loses its number, the reader would not know which score it is:
+
+```{r ejemplo-lista}
+f <- copia_layout(function(lay) {
+  lay$listas$puntaje[5] <- "Gestionado cuantitativamente"
+  lay
+})
+validar_layout(f)
+```
+
+## Example 3: add a metadata field
+
+A new metadata field takes two steps:
+
+1. Add the field to the dictionary (`inst/esquema/diccionario.yaml`), with its type, where it appears and what it means.
+2. Add it to the layout, in a free row.
+
+```yaml
+    - campo: punto_focal
+      etiqueta: Punto focal del país
+      fila: 15
+      editable: true
+```
+
+Skipping the first step is reported:
+
+```{r ejemplo-campo}
+f <- copia_layout(function(lay) {
+  lay$metadatos$campos[[13]] <- list(campo = "punto_focal", etiqueta = "Punto focal del país", fila = 15L,
+                                     editable = TRUE)
+  lay
+})
+validar_layout(f)
+```
+
+## Example 4: common mistakes
+
+A misspelled key, a list that does not exist and an unquoted `no` field give these messages:
+
+```{r ejemplo-errores}
+f <- copia_layout(function(lay) {
+  lay$territorio$col_etiquta <- 6
+  lay$territorio$columnas[[12]]$lista <- "puntajes"
+  lay$territorio$columnas[[3]]$campo <- FALSE
+  lay
+})
+validar_layout(f)
+```
+
+# Data dictionary
+
+`inst/esquema/diccionario.yaml` has `version` and `campos`, a list with one element per field:
+
+| Key | Required | Content |
+|-----|----------|---------|
+| `campo` | yes | Field name, unique in the dictionary. |
+| `tipo` | yes | Kind of value: `código`, `texto`, `texto con negrita`, `entero`, `fecha`, `lista`, `lista de códigos` or `lista de textos`. |
+| `valores` | no | Allowed values, as a list, when the field takes values from a fixed set. |
+| `artefactos` | yes | Where the field appears: `catalogo` (Excel catalog), `yaml` (definition files), `libro` (answer workbook) and `respuestas` (answers table returned by the reader). |
+| `descripcion` | yes | What the field means, in plain language. |
+
+A field keeps the same name in every file. When a name means slightly different things in different tables (for example `estado`), the description says so. Add the field to the dictionary before using it in the layout.
+
+`diccionario_datos()` returns the dictionary as a table:
+
+```{r diccionario}
+dic <- diccionario_datos()
+dic$artefactos <- vapply(dic$artefactos, paste, character(1), collapse = ", ")
+dic$valores <- vapply(dic$valores, paste, character(1), collapse = ", ")
+kable(dic, caption = "Data dictionary")
+```
+
+# Summary
+
+The layout lets the technical team adjust the answer workbook (labels, positions, widths, lists and who fills which cells) without changing the code, and `validar_layout()` checks every change before a workbook is generated. Changes to which data is read, such as adding columns to the territory sheets, still require changes in the package.

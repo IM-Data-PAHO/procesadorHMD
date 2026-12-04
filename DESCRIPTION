@@ -1,0 +1,47 @@
+Package: procesadorHMD
+Type: Package
+Title: Procesador de la Herramienta de Monitoreo del Desempeño del PAI (HMD-PAI)
+Version: 0.1.0
+Authors@R: c(
+    person("Equipo técnico HMD-PAI", role = "aut"),
+    person("Pan American Health Organization", email = "immunization@paho.org", role = c("aut", "cph", "cre"))
+  )
+Description: Conversión de la V3 de la Herramienta de Monitoreo a definiciones
+    YAML de la V4, generación y lectura del catálogo de preguntas en Excel,
+    validación de definiciones y, en etapas posteriores, generación de libros
+    de respuestas, validación de cargas y consolidación.
+License: file LICENSE
+Encoding: UTF-8
+Language: es
+Depends: R (>= 4.2)
+Imports:
+    digest,
+    openxlsx2 (>= 1.10),
+    stats,
+    tibble,
+    utils,
+    xml2,
+    yaml
+Suggests:
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0),
+    withr
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+Collate: 
+    'adaptaciones.R'
+    'utils.R'
+    'catalogo_formato.R'
+    'catalogo_generar.R'
+    'catalogo_leer.R'
+    'definiciones.R'
+    'documentacion.R'
+    'esquema.R'
+    'libro_generar.R'
+    'libro_leer.R'
+    'texto_enriquecido.R'
+    'v3.R'
+    'validar.R'
+    'yaml_io.R'

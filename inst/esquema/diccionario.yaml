@@ -1,0 +1,340 @@
+# Data dictionary: the single reference for the fields of the catalog, the
+# YAML definitions, the answer workbook and the answers table.
+# Format of this file: ?procesadorHMD::esquema_diccionario
+version: 1
+campos:
+  # Definition
+  - campo: id
+    tipo: código
+    artefactos: [catalogo, yaml]
+    descripcion: ID permanente de una pregunta (N-0001, S-0001, L-0001) o de un término del glosario (T-001). Nunca se reutiliza.
+  - campo: codigo
+    tipo: código
+    artefactos: [catalogo, yaml, libro]
+    descripcion: Código de un componente (C01), un subcomponente (N-C02-S01, L-S01) o un territorio de la lista de territorios.
+  - campo: nivel
+    tipo: lista
+    valores: [nacional, subnacional, local]
+    artefactos: [catalogo, yaml, libro, respuestas]
+    descripcion: Nivel geográfico de una pregunta, un subcomponente, una hoja de territorio o una respuesta.
+  - campo: componente
+    tipo: código
+    artefactos: [catalogo, yaml, libro]
+    descripcion: Código del componente al que pertenece una pregunta o un subcomponente. Vacío en el nivel local.
+  - campo: subcomponente
+    tipo: código
+    artefactos: [catalogo, yaml, libro]
+    descripcion: Código del subcomponente de una pregunta; puede estar vacío.
+  - campo: nombre
+    tipo: texto
+    artefactos: [catalogo, yaml, libro]
+    descripcion: Nombre de un componente, un subcomponente o un territorio.
+  - campo: orden
+    tipo: entero
+    artefactos: [catalogo, yaml]
+    descripcion: Posición dentro de su nivel (preguntas, subcomponentes) o entre componentes.
+  - campo: pregunta
+    tipo: texto con negrita
+    artefactos: [catalogo, yaml, libro]
+    descripcion: "Texto de la pregunta. La negrita se guarda como **texto** en YAML y como formato de Excel en los libros."
+  - campo: nivel_1
+    tipo: texto con negrita
+    artefactos: [catalogo, yaml, libro]
+    descripcion: Descriptor del nivel de madurez 1.
+  - campo: nivel_2
+    tipo: texto con negrita
+    artefactos: [catalogo, yaml, libro]
+    descripcion: Descriptor del nivel de madurez 2.
+  - campo: nivel_3
+    tipo: texto con negrita
+    artefactos: [catalogo, yaml, libro]
+    descripcion: Descriptor del nivel de madurez 3.
+  - campo: nivel_4
+    tipo: texto con negrita
+    artefactos: [catalogo, yaml, libro]
+    descripcion: Descriptor del nivel de madurez 4.
+  - campo: nivel_5
+    tipo: texto con negrita
+    artefactos: [catalogo, yaml, libro]
+    descripcion: Descriptor del nivel de madurez 5.
+  - campo: evidencia_sugerida
+    tipo: texto
+    artefactos: [catalogo, yaml, libro]
+    descripcion: Qué verificar o qué evidencia solicitar. La escriben los autores.
+  - campo: documentos_referencia
+    tipo: texto
+    artefactos: [catalogo, yaml, libro]
+    descripcion: Enlaces y documentos de referencia de la copia dorada.
+  - campo: reemplaza_a
+    tipo: lista de códigos
+    artefactos: [catalogo, yaml, libro]
+    descripcion: IDs de las preguntas que esta pregunta reemplaza, separados por punto y coma.
+  - campo: nota_cambio
+    tipo: texto
+    artefactos: [catalogo, yaml]
+    descripcion: Explicación de un cambio respecto de la versión anterior.
+  - campo: termino
+    tipo: texto
+    artefactos: [catalogo, yaml, libro]
+    descripcion: Término del glosario.
+  - campo: variantes
+    tipo: lista de textos
+    artefactos: [catalogo, yaml, libro]
+    descripcion: Otras formas del término; todas muestran la misma definición.
+  - campo: grupo
+    tipo: texto
+    artefactos: [catalogo, yaml]
+    descripcion: Grupo temático del término (por ejemplo, «Polio»).
+  - campo: definicion
+    tipo: texto
+    artefactos: [catalogo, yaml, libro]
+    descripcion: Definición del término.
+  - campo: fuente
+    tipo: texto
+    artefactos: [catalogo, yaml, libro]
+    descripcion: Fuente de la definición.
+  - campo: tipo
+    tipo: texto
+    artefactos: [catalogo, yaml, libro]
+    descripcion: Tipo de ID en el registro, o tipo de territorio en la lista de territorios (por ejemplo, «Región», «Centro de salud»).
+  - campo: estado
+    tipo: lista
+    artefactos: [catalogo, yaml, libro, respuestas]
+    descripcion: "Según la tabla: estado de un ID (vigente, retirado), de una traducción (pendiente, borrador, revisada, desactualizada) o de una pregunta en el libro (1 - Incluida, 2 - Excluida)."
+  - campo: version_alta
+    tipo: texto
+    artefactos: [catalogo, yaml]
+    descripcion: Versión en la que se emitió un ID.
+  - campo: version_baja
+    tipo: texto
+    artefactos: [catalogo, yaml]
+    descripcion: Versión en la que se retiró un ID.
+  - campo: codigo_superior
+    tipo: código
+    artefactos: [libro, respuestas]
+    descripcion: Código del territorio subnacional al que pertenece un establecimiento.
+
+  # Workbook: metadata
+  - campo: pais
+    tipo: código
+    artefactos: [libro, respuestas]
+    descripcion: Código ISO de tres letras del país.
+  - campo: nombre_pais
+    tipo: texto
+    artefactos: libro
+    descripcion: Nombre del país.
+  - campo: id_monitoreo
+    tipo: código
+    artefactos: [libro, respuestas]
+    descripcion: ID del Monitoreo (por ejemplo, BOL-2026-01). Lo comparten todos los libros de un mismo Monitoreo.
+  - campo: version
+    tipo: código
+    artefactos: [libro, respuestas]
+    descripcion: ID de la versión de la herramienta con la que se generó el libro.
+  - campo: id_adaptacion
+    tipo: código
+    artefactos: [libro, respuestas]
+    descripcion: ID de la adaptación de país aplicada; vacío en la copia dorada.
+  - campo: idioma
+    tipo: código
+    artefactos: libro
+    descripcion: Idioma del libro.
+  - campo: fecha_generacion
+    tipo: fecha
+    artefactos: libro
+    descripcion: Fecha en que se generó o descargó el libro.
+  - campo: fecha_base
+    tipo: fecha
+    artefactos: libro
+    descripcion: Fecha de la consolidación de la que proviene el libro; vacía en un Monitoreo nuevo.
+  - campo: id_consolidacion
+    tipo: código
+    artefactos: libro
+    descripcion: ID de la consolidación que produjo el libro.
+  - campo: id_consolidacion_origen
+    tipo: código
+    artefactos: libro
+    descripcion: ID de la consolidación de la que se derivó el libro (linaje).
+  - campo: editor
+    tipo: texto
+    artefactos: libro
+    descripcion: Persona responsable de las respuestas del libro (EDITOR). Obligatorio para cargar.
+  - campo: unidades_visitadas
+    tipo: entero
+    artefactos: libro
+    descripcion: Número de unidades visitadas. Opcional.
+
+  # Workbook: territory sheets
+  - campo: hoja
+    tipo: texto
+    artefactos: respuestas
+    descripcion: Nombre de la hoja del libro de donde se leyó la respuesta.
+  - campo: codigo_territorio
+    tipo: código
+    artefactos: [libro, respuestas]
+    descripcion: Código del territorio de la hoja, o del establecimiento en el nivel local.
+  - campo: nombre_territorio
+    tipo: texto
+    artefactos: [libro, respuestas]
+    descripcion: Nombre del territorio de la hoja, o del establecimiento en el nivel local.
+  - campo: tipo_territorio
+    tipo: texto
+    artefactos: [libro, respuestas]
+    descripcion: Tipo de establecimiento, en el nivel local.
+  - campo: riesgo
+    tipo: lista
+    valores: ["1 - Alto", "2 - Medio", "3 - Bajo"]
+    artefactos: [libro, respuestas]
+    descripcion: Nivel de riesgo de un territorio subnacional o de un establecimiento. Opcional y provisional.
+  - campo: fecha_aplicacion
+    tipo: texto
+    artefactos: [libro, respuestas]
+    descripcion: Fecha de aplicación en el territorio.
+  - campo: equipo
+    tipo: texto
+    artefactos: [libro, respuestas]
+    descripcion: Equipo que aplicó la herramienta en el territorio.
+  - campo: id_pregunta
+    tipo: código
+    artefactos: [libro, respuestas]
+    descripcion: ID de la pregunta respondida. Gris y bloqueado en el libro.
+  - campo: tipo_fila
+    tipo: lista
+    valores: [Encabezado, Pregunta, Adaptación vacía, Adaptación con contenido, Establecimiento]
+    artefactos: libro
+    descripcion: Identifica la función de cada fila del libro. Base del Autofiltro.
+  - campo: "no"
+    tipo: entero
+    artefactos: libro
+    descripcion: Número visible de la pregunta dentro de su componente. Solo de presentación.
+  - campo: puntaje
+    tipo: entero
+    valores: [0, 1, 2, 3, 4, 5]
+    artefactos: [libro, respuestas]
+    descripcion: "Puntaje de madurez. En el libro se elige de una lista con prefijo numérico («3 - Definido»); 0 = No aplicable; vacío = sin respuesta."
+  - campo: puntaje_texto
+    tipo: texto
+    artefactos: respuestas
+    descripcion: Texto del puntaje tal como estaba en el libro, para revisar valores fuera de la lista.
+  - campo: motivo
+    tipo: texto
+    artefactos: [libro, catalogo, yaml]
+    descripcion: En una fila de pregunta, motivo de exclusión; en una fila de adaptación, motivo de la adaptación; en las notas de versión y preguntas nuevas, motivo del cambio.
+  - campo: desafio_pai
+    tipo: texto
+    artefactos: [libro, respuestas]
+    descripcion: Desafíos identificados para el PAI.
+  - campo: desafio_ms
+    tipo: texto
+    artefactos: [libro, respuestas]
+    descripcion: Desafíos identificados para el Ministerio de Salud.
+  - campo: desafio_otros_sectores
+    tipo: texto
+    artefactos: [libro, respuestas]
+    descripcion: Desafíos identificados para otros sectores gubernamentales.
+  - campo: desafio_ops
+    tipo: texto
+    artefactos: [libro, respuestas]
+    descripcion: Desafíos identificados para la OPS.
+  - campo: recomendaciones
+    tipo: texto
+    artefactos: [libro, respuestas]
+    descripcion: Recomendaciones.
+  - campo: comentarios
+    tipo: texto
+    artefactos: [libro, respuestas]
+    descripcion: Comentarios.
+  - campo: evidencia_respaldo
+    tipo: texto
+    artefactos: [libro, respuestas]
+    descripcion: Evidencia o documentos de respaldo que aporta el país (nombre de archivo o enlace).
+  - campo: estado_revision
+    tipo: lista
+    valores: [Pendiente, Aprobada, Rechazada]
+    artefactos: libro
+    descripcion: Estado de revisión de una adaptación. Informativo; el lector lo ignora.
+  - campo: ultima_modificacion
+    tipo: fecha
+    artefactos: [libro, respuestas]
+    descripcion: Fecha del último cambio aceptado de la fila. La escribe el dashboard.
+  - campo: editor_fila
+    tipo: texto
+    artefactos: [libro, respuestas]
+    descripcion: EDITOR del último cambio aceptado de la fila. Lo escribe el dashboard.
+  - campo: operacion
+    tipo: lista
+    valores: [sobrescribir, borrar]
+    artefactos: [libro, respuestas]
+    descripcion: "Operación de carga: vacía (normal), «1 - Sobrescribir» o «2 - Borrar». No es una respuesta."
+  - campo: fila
+    tipo: entero
+    artefactos: respuestas
+    descripcion: Fila de la hoja donde está la pregunta.
+
+  # Answers table: adaptation
+  - campo: pregunta_adaptada
+    tipo: texto
+    artefactos: respuestas
+    descripcion: Texto de la pregunta en la fila de adaptación.
+  - campo: nivel_1_adaptado
+    tipo: texto
+    artefactos: respuestas
+    descripcion: Descriptor 1 en la fila de adaptación.
+  - campo: nivel_2_adaptado
+    tipo: texto
+    artefactos: respuestas
+    descripcion: Descriptor 2 en la fila de adaptación.
+  - campo: nivel_3_adaptado
+    tipo: texto
+    artefactos: respuestas
+    descripcion: Descriptor 3 en la fila de adaptación.
+  - campo: nivel_4_adaptado
+    tipo: texto
+    artefactos: respuestas
+    descripcion: Descriptor 4 en la fila de adaptación.
+  - campo: nivel_5_adaptado
+    tipo: texto
+    artefactos: respuestas
+    descripcion: Descriptor 5 en la fila de adaptación.
+  - campo: motivo_adaptacion
+    tipo: texto
+    artefactos: respuestas
+    descripcion: Motivo escrito en la fila de adaptación.
+
+  # Workbook: other sheets
+  - campo: id_temporal
+    tipo: código
+    artefactos: libro
+    descripcion: ID provisional de una pregunta nueva propuesta en el libro.
+  - campo: territorio
+    tipo: código
+    artefactos: libro
+    descripcion: Territorio al que aplica una pregunta nueva, o «todos».
+  - campo: propuesta_por
+    tipo: texto
+    artefactos: libro
+    descripcion: Quién propone una pregunta nueva.
+  - campo: fecha
+    tipo: fecha
+    artefactos: libro
+    descripcion: Fecha de una consolidación en el registro de cargas.
+  - campo: territorios
+    tipo: texto
+    artefactos: libro
+    descripcion: Territorios incluidos en una consolidación.
+  - campo: nuevas
+    tipo: entero
+    artefactos: libro
+    descripcion: Respuestas nuevas en una consolidación.
+  - campo: sobrescritas
+    tipo: entero
+    artefactos: libro
+    descripcion: Respuestas sobrescritas en una consolidación.
+  - campo: borradas
+    tipo: entero
+    artefactos: libro
+    descripcion: Respuestas borradas en una consolidación.
+  - campo: en_conflicto
+    tipo: entero
+    artefactos: libro
+    descripcion: Respuestas en conflicto en una consolidación.

@@ -1,0 +1,356 @@
+# Layout of the answer workbook. The generator writes each field where this
+# file says, and the reader looks for it in the same place.
+# Reference for every key: ?procesadorHMD::esquema_layout
+# After editing, check the file with procesadorHMD::validar_layout("inst/esquema/layout.yaml").
+version: 1
+
+hojas_fijas:
+  instrucciones: Instrucciones
+  metadatos: Metadatos
+  preguntas_nuevas: Preguntas nuevas
+  glosario: Glosario
+  registro_cargas: Registro de cargas
+
+listas:
+  puntaje: ["0 - No aplicable", "1 - Inicial", "2 - Gestionado", "3 - Definido",
+            "4 - Gestionado cuantitativamente", "5 - Optimizado"]
+  estado: ["1 - Incluida", "2 - Excluida"]
+  operacion: ["1 - Sobrescribir", "2 - Borrar"]
+  riesgo: ["1 - Alto", "2 - Medio", "3 - Bajo"]
+  nivel_territorio: [subnacional, local]
+
+tipos_fila:
+  encabezado: Encabezado
+  pregunta: Pregunta
+  adaptacion_vacia: Adaptación vacía
+  adaptacion_con_contenido: Adaptación con contenido
+  establecimiento: Establecimiento
+
+metadatos:
+  col_etiqueta: 1
+  col_valor: 2
+  fila_titulo: 1
+  campos:
+    - campo: pais
+      etiqueta: Código de país
+      fila: 3
+    - campo: nombre_pais
+      etiqueta: País
+      fila: 4
+    - campo: id_monitoreo
+      etiqueta: ID de monitoreo
+      fila: 5
+      editable: true
+    - campo: version
+      etiqueta: Versión de la herramienta
+      fila: 6
+    - campo: id_adaptacion
+      etiqueta: ID de adaptación
+      fila: 7
+    - campo: idioma
+      etiqueta: Idioma
+      fila: 8
+    - campo: fecha_generacion
+      etiqueta: Fecha de generación
+      fila: 9
+    - campo: fecha_base
+      etiqueta: Fecha base
+      fila: 10
+    - campo: id_consolidacion
+      etiqueta: ID de consolidación
+      fila: 11
+    - campo: id_consolidacion_origen
+      etiqueta: Derivado de la consolidación
+      fila: 12
+    - campo: editor
+      etiqueta: EDITOR
+      fila: 13
+      editable: true
+      obligatorio: true
+    - campo: unidades_visitadas
+      etiqueta: Número de unidades visitadas
+      fila: 14
+      editable: true
+  territorios:
+    fila_titulo: 16
+    fila_encabezado: 17
+    filas_libres: 30
+    columnas:
+      - campo: nivel
+        etiqueta: Nivel
+        ancho: 14
+      - campo: codigo
+        etiqueta: Código
+        ancho: 16
+      - campo: nombre
+        etiqueta: Nombre
+        ancho: 40
+      - campo: tipo
+        etiqueta: Tipo
+        ancho: 24
+      - campo: codigo_superior
+        etiqueta: Código del territorio superior
+        ancho: 20
+
+territorio:
+  fila_titulo: 1
+  col_etiqueta: 6
+  col_valor: 7
+  encabezado:
+    - campo: nivel
+      etiqueta: Nivel
+      fila: 2
+    - campo: codigo_territorio
+      etiqueta: Código de territorio
+      fila: 3
+      editable: true
+    - campo: nombre_territorio
+      etiqueta: Nombre del territorio
+      fila: 4
+      editable: true
+    - campo: fecha_aplicacion
+      etiqueta: Fecha de aplicación
+      fila: 5
+      editable: true
+    - campo: equipo
+      etiqueta: Equipo
+      fila: 6
+      editable: true
+    - campo: riesgo
+      etiqueta: Nivel de riesgo
+      fila: 7
+      editable: true
+      niveles: [subnacional]
+  fila_aviso: 8
+  fila_encabezado_tabla: 10
+  establecimiento:
+    - campo: codigo_territorio
+      etiqueta: Código de establecimiento
+    - campo: nombre_territorio
+      etiqueta: Nombre del establecimiento
+    - campo: tipo_territorio
+      etiqueta: Tipo de establecimiento
+    - campo: riesgo
+      etiqueta: Nivel de riesgo
+  columnas:
+    - campo: id_pregunta
+      etiqueta: ID pregunta
+      ancho: 11
+      llena: generador
+    - campo: tipo_fila
+      etiqueta: Tipo de fila
+      ancho: 14
+      llena: generador
+    - campo: "no"
+      etiqueta: "No"
+      ancho: 5
+      llena: generador
+    - campo: componente
+      etiqueta: Componente
+      ancho: 11
+      llena: generador
+    - campo: subcomponente
+      etiqueta: Subcomponente
+      ancho: 14
+      llena: generador
+    - campo: pregunta
+      etiqueta: Pregunta
+      ancho: 55
+      llena: generador
+      adaptable: true
+    - campo: nivel_1
+      etiqueta: Nivel 1
+      ancho: 32
+      llena: generador
+      adaptable: true
+    - campo: nivel_2
+      etiqueta: Nivel 2
+      ancho: 32
+      llena: generador
+      adaptable: true
+    - campo: nivel_3
+      etiqueta: Nivel 3
+      ancho: 32
+      llena: generador
+      adaptable: true
+    - campo: nivel_4
+      etiqueta: Nivel 4
+      ancho: 32
+      llena: generador
+      adaptable: true
+    - campo: nivel_5
+      etiqueta: Nivel 5
+      ancho: 32
+      llena: generador
+      adaptable: true
+    - campo: puntaje
+      etiqueta: Puntaje
+      ancho: 22
+      llena: equipo
+      lista: puntaje
+    - campo: estado
+      etiqueta: Estado
+      ancho: 13
+      llena: equipo
+      lista: estado
+    - campo: motivo
+      etiqueta: Motivo
+      ancho: 28
+      llena: equipo
+      adaptable: true
+    - campo: desafio_pai
+      etiqueta: "Desafíos: PAI"
+      ancho: 28
+      llena: equipo
+    - campo: desafio_ms
+      etiqueta: "Desafíos: Ministerio de Salud"
+      ancho: 28
+      llena: equipo
+    - campo: desafio_otros_sectores
+      etiqueta: "Desafíos: otros sectores gubernamentales"
+      ancho: 28
+      llena: equipo
+    - campo: desafio_ops
+      etiqueta: "Desafíos: OPS"
+      ancho: 28
+      llena: equipo
+    - campo: recomendaciones
+      etiqueta: Recomendaciones
+      ancho: 30
+      llena: equipo
+    - campo: comentarios
+      etiqueta: Comentarios
+      ancho: 30
+      llena: equipo
+    - campo: evidencia_sugerida
+      etiqueta: Evidencia sugerida
+      ancho: 28
+      llena: autores
+    - campo: documentos_referencia
+      etiqueta: Documentos de referencia
+      ancho: 30
+      llena: autores
+    - campo: evidencia_respaldo
+      etiqueta: Evidencia de respaldo
+      ancho: 28
+      llena: equipo
+    - campo: estado_revision
+      etiqueta: Estado de revisión
+      ancho: 13
+      llena: generador
+    - campo: ultima_modificacion
+      etiqueta: Última modificación
+      ancho: 16
+      llena: generador
+    - campo: editor_fila
+      etiqueta: Editor
+      ancho: 22
+      llena: generador
+    - campo: operacion
+      etiqueta: Operación de carga
+      ancho: 16
+      llena: equipo
+      lista: operacion
+
+preguntas_nuevas:
+  fila_encabezado: 3
+  filas_libres: 50
+  columnas:
+    - campo: id_temporal
+      etiqueta: ID temporal
+      ancho: 12
+    - campo: nivel
+      etiqueta: Nivel
+      ancho: 13
+    - campo: territorio
+      etiqueta: Territorio (o «todos»)
+      ancho: 18
+    - campo: componente
+      etiqueta: Componente
+      ancho: 11
+    - campo: subcomponente
+      etiqueta: Subcomponente
+      ancho: 14
+    - campo: pregunta
+      etiqueta: Pregunta
+      ancho: 55
+    - campo: nivel_1
+      etiqueta: Nivel 1
+      ancho: 32
+    - campo: nivel_2
+      etiqueta: Nivel 2
+      ancho: 32
+    - campo: nivel_3
+      etiqueta: Nivel 3
+      ancho: 32
+    - campo: nivel_4
+      etiqueta: Nivel 4
+      ancho: 32
+    - campo: nivel_5
+      etiqueta: Nivel 5
+      ancho: 32
+    - campo: reemplaza_a
+      etiqueta: Reemplaza a
+      ancho: 13
+    - campo: motivo
+      etiqueta: Motivo
+      ancho: 30
+    - campo: propuesta_por
+      etiqueta: Propuesta por
+      ancho: 22
+    - campo: puntaje
+      etiqueta: Puntaje
+      ancho: 22
+
+glosario:
+  fila_encabezado: 1
+  columnas:
+    - campo: termino
+      etiqueta: Término
+      ancho: 34
+    - campo: variantes
+      etiqueta: Variantes
+      ancho: 34
+    - campo: definicion
+      etiqueta: Definición
+      ancho: 80
+    - campo: fuente
+      etiqueta: Fuente
+      ancho: 50
+
+registro_cargas:
+  fila_encabezado: 1
+  columnas:
+    - campo: fecha
+      etiqueta: Fecha
+      ancho: 18
+    - campo: editor
+      etiqueta: EDITOR
+      ancho: 24
+    - campo: territorios
+      etiqueta: Territorios
+      ancho: 40
+    - campo: nuevas
+      etiqueta: Respuestas nuevas
+      ancho: 12
+    - campo: sobrescritas
+      etiqueta: Sobrescritas
+      ancho: 12
+    - campo: borradas
+      etiqueta: Borradas
+      ancho: 12
+    - campo: en_conflicto
+      etiqueta: En conflicto
+      ancho: 12
+    - campo: id_consolidacion
+      etiqueta: ID de consolidación
+      ancho: 24
+
+respuestas:
+  columnas: [id_monitoreo, pais, version, id_adaptacion, hoja, nivel, codigo_territorio,
+             nombre_territorio, codigo_superior, tipo_territorio, riesgo, fecha_aplicacion,
+             equipo, id_pregunta, puntaje, puntaje_texto, estado, motivo, desafio_pai,
+             desafio_ms, desafio_otros_sectores, desafio_ops, recomendaciones, comentarios,
+             evidencia_respaldo, pregunta_adaptada, nivel_1_adaptado, nivel_2_adaptado,
+             nivel_3_adaptado, nivel_4_adaptado, nivel_5_adaptado, motivo_adaptacion,
+             operacion, ultima_modificacion, editor_fila, fila]

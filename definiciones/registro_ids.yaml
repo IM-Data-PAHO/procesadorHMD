@@ -1,0 +1,904 @@
+- id: L-0001
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: L-0002
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: L-0003
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: L-0004
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: L-0005
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: L-0006
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: L-0007
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: L-0008
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: L-0009
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: L-0010
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: L-0011
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: L-0012
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: L-0013
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: L-0014
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: L-0015
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: L-0016
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: L-0017
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: L-0018
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: L-0019
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: L-0020
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: L-0021
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: L-0022
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0001
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0002
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0003
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0004
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0005
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0006
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0007
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0008
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0009
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0010
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0011
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0012
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0013
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0014
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0015
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0016
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0017
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0018
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0019
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0020
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0021
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0022
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0023
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0024
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0025
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0026
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0027
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0028
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0029
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0030
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0031
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0032
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0033
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0034
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0035
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0036
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0037
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0038
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0039
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0040
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0041
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0042
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0043
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0044
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0045
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0046
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0047
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0048
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0049
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0050
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0051
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0052
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0053
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0054
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0055
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0056
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0057
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0058
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0059
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0060
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0061
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0062
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0063
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0064
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0065
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0066
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0067
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0068
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0069
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0070
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0071
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0072
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0073
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0074
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0075
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0076
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0077
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0078
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0079
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0080
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0081
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0082
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0083
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0084
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0085
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0086
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0087
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0088
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0089
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0090
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0091
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0092
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0093
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0094
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0095
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0096
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0097
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0098
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0099
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0100
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0101
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0102
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0103
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0104
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0105
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: N-0106
+  tipo: pregunta nacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0001
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0002
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0003
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0004
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0005
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0006
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0007
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0008
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0009
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0010
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0011
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0012
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0013
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0014
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0015
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0016
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0017
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0018
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0019
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0020
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0021
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0022
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0023
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0024
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0025
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0026
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0027
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0028
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0029
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0030
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0031
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0032
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0033
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0034
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0035
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0036
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0037
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0038
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0039
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0040
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0041
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0042
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0043
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0044
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0045
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0046
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0047
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0048
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0049
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0050
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0051
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0052
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0053
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0054
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0055
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0056
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0057
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0058
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0059
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0060
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0061
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0062
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0063
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0064
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0065
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: S-0066
+  tipo: pregunta subnacional
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-001
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-002
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-003
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-004
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-005
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-006
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-007
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-008
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-009
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-010
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-011
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-012
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-013
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-014
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-015
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-016
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-017
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-018
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-019
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-020
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-021
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-022
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-023
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-024
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-025
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-026
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-027
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-028
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-029
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-030
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-031
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+- id: T-032
+  tipo: término de glosario
+  estado: vigente
+  version_alta: HMD-PAI-v4.0

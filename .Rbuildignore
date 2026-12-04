@@ -1,0 +1,10 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^data-raw$
+^definiciones$
+^salidas$
+^LICENSE$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^vignettes/articles$

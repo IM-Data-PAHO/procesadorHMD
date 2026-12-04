@@ -1,0 +1,2265 @@
+- id: N-0001
+  componente: C01
+  orden: 1
+  pregunta: Existe un marco legal vigente para apoyar la planificación y operación
+    del Programa Ampliado de Inmunización por un período de 5 años.
+  descriptores:
+    - No hay marco legal para apoyar la planificación y operaciones del PAI.
+    - Existe un marco legal obsoleto para apoyar la planificación y las operaciones
+      del PAI.
+    - Está en desarrollo un marco legal para apoyar la planificación y las operaciones
+      del PAI.
+    - Existe un marco legal vigente a nivel central/nacional para apoyar la planificación
+      y operación de PAI por un período de 5 años.
+    - Existe un marco legal vigente en todos los niveles administrativos para apoyar
+      la planificación y operación del PAI por un período de 5 años.
+  documentos_referencia: https://iris.paho.org/handle/10665.2/51819 página 15 https://www.jstor.org/stable/43287947
+- id: N-0002
+  componente: C01
+  orden: 2
+  pregunta: El Ministerio de Salud (MS) proporciona retroalimentación formal a la
+    Asamblea Legislativa y otros órganos gubernamentales sobre los resultados alcanzados
+    por el PAI, de conformidad con las normas legales del país.
+  descriptores:
+    - '**El MS no da ninguna retroalimentación formal** a la Asamblea Legislativa
+      u otro organismo gubernamental sobre los resultados obtenidos por el PAI.'
+    - '**El MS da una retroalimentación formal** a la Asamblea Legislativa u otro
+      organismo gubernamental sobre los resultados obtenidos por el PAI, **pero sin
+      una periodicidad definida.**'
+    - '**El MS da una retroalimentación formal** a la Asamblea Legislativa u otro
+      organismo gubernamental sobre los resultados obtenidos por el PAI **sólo cuando
+      recibe una solicitud formal de los órganos gubernamentales.**'
+    - '**El MS da una retroalimentación formal** a la Asamblea Legislativa u otros
+      órganos gubernamentales sobre los resultados alcanzados por el PAI **una vez
+      al año sin excepción.**'
+    - '**El MS da una retroalimentación formal** a la Asamblea Legislativa u otros
+      órganos gubernamentales sobre los resultados alcanzados en el PAI **más de una
+      vez al año.**'
+- id: N-0003
+  componente: C01
+  orden: 3
+  pregunta: Existe una política que aplica el enfoque del curso de vida al PAI para
+    llegar a la niñez, la adolescencia, la edad adulta, durante el embarazo y en la
+    vejez
+  descriptores:
+    - '**No existe una política que** incluya el enfoque del curso de vida.'
+    - Existe una política que incluye el enfoque del curso de vida en los servicios
+      del PAI para **llegar únicamente a infantes y mujeres embarazadas**
+    - Existe una política que incluye el enfoque del curso de vida en los servicios
+      del PAI para **llegar únicamente a infantes, mujeres embarazadas y adultos mayores**
+    - Existe una política que incluye el enfoque del curso de vida en los servicios
+      del PAI para **llegar a infantes, adolescentes, mujeres embarazadas y adultos
+      mayores**
+    - Una política existente aplica el enfoque del curso de vida al PAI para alcanzar
+      **todas las personas más allá de la niñez.**
+  documentos_referencia: 'Desarrollar una mejor inmunidad: un enfoque a lo largo de
+    la vida para lograr una longevidad saludablehttps://iris.paho.org/handle/10665.2/58171
+    Agenda de Inmunización 2030:https://www.who.int/docs/default-source/immunization/strategy/ia2030/ia2030-document-en.pdf'
+- id: N-0004
+  componente: C01
+  orden: 4
+  pregunta: 'El PAI participa en el proceso de toma de decisiones clave del Ministerio
+    de Salud para: - vacunación de rutina - nuevas vacunas - vacunas introducidas
+    en el contexto de emergencias'
+  descriptores:
+    - El PAI **no está involucrado** en el proceso clave de toma de decisiones.
+    - El PAI **está involucrado** en el proceso de toma de decisiones para el programa
+      de vacunación de rutina,**pero no de manera sistemática.**
+    - El PAI **está involucrado** en el proceso de toma de decisiones para el programa
+      de vacunación de rutina **de manera sistemática, pero no participa en las decisiones
+      relativas a la introducción de nuevas vacunas o la introducción de vacunas en
+      situaciones de emergencia.**
+    - 'El PAI **participa** en el proceso de toma de decisiones para el programa de
+      vacunación de rutina de manera sistemática, y **participa parcialmente en las
+      decisiones relativas a la introducción de nuevas vacunas o la introducción de
+      vacunas en un entorno de emergencia. (parcialmente involucrado: es decir, involucrado
+      solo en operaciones técnicas, pero no en planificación financiera o decisiones
+      regulatorias)**'
+    - El PAI **participa en la toma de decisiones clave** sistemáticamente para el
+      programa de vacunación de rutina, para la introducción de nuevas vacunas y para
+      la introducción de vacunas en situaciones de emergencia.
+  documentos_referencia: 'Nuevas vacunas: https://iris.paho.org/bitstream/handle/10665.2/49176/9789275116326_eng.pdf?sequence=1&isAllowed=y'
+- id: N-0005
+  componente: C01
+  orden: 5
+  pregunta: El Gobierno participa activamente en debates sobre cuestiones relacionadas
+    con la inmunización y la vigilancia de las EPV en reuniones regionales y globales
+    con otros países y/u organizaciones (por ejemplo, CARICOM, RESSCAD, MERCOSUR,
+    UNASUR, ORAS, otros).
+  descriptores:
+    - El Gobierno **nunca ha propuesto** la discusión de temas relacionados con la
+      inmunización o la vigilancia de las EPV durante reuniones regionales o globales
+    - El Gobierno **ha propuesto** una discusión sobre temas relacionados con la inmunización
+      o la vigilancia de EPV **al menos una vez** en los últimos 5 años durante reuniones
+      regionales o globales
+    - El Gobierno **ha propuesto** una discusión sobre temas relacionados con la inmunización
+      o la vigilancia de EPV **al menos dos veces** en los últimos 5 años durante
+      reuniones regionales o globales
+    - El Gobierno **ha propuesto** una discusión sobre temas relacionados con la inmunización
+      o la vigilancia de EPV **al menos tres veces** en los últimos 5 años durante
+      reuniones regionales o globales
+    - El Gobierno **está activamente involucrado** en debates sobre cuestiones relacionadas
+      con la inmunización y la vigilancia de las EPV **en cada oportunidad** durante
+      reuniones regionales o globales
+  documentos_referencia: https://www.who.int/docs/default-source/immunization/strategy/ia2030/ia2030-document-en.pdf
+    página 34
+- id: N-0006
+  componente: C02
+  subcomponente: N-C02-S01
+  orden: 6
+  pregunta: Existe un plan de largo plazo (5 a 10 años) que describe la misión, visión
+    y estrategias del PAI nacional. Todas las partes interesadas están comprometidas
+    con la consecución de los objetivos establecidos.
+  descriptores:
+    - No existe un plan a largo plazo para el PAI nacional.
+    - '**Existe** un plan a largo plazo para el PAI nacional**, pero es no está vigente.**'
+    - Existe un plan a largo plazo vigente para el PAI nacional, **pero solo algunas
+      partes interesadas clave están comprometidos para lograr sus objetivos**
+    - Existe un plan a largo plazo en vigor para el PAI nacional, **todas las partes
+      interesadas clave están comprometidas para lograr sus objetivos, pero la implementación
+      no es monitoreada sistemáticamente**
+    - Existe un plan a largo plazo en vigor para el PAI nacional, **todas las partes
+      interesadas clave están comprometidas para lograr sus objetivos, y su implementación
+      es monitoreada sistemáticamente**
+  documentos_referencia: Cómo desarrollar una estrategia nacional de inmunizaciónhttps://www.who.int/teams/immunization-vaccines-and-biologicals/vaccine-access/planning-and-financing/nis
+- id: N-0007
+  componente: C02
+  subcomponente: N-C02-S01
+  orden: 7
+  pregunta: |-
+    El programa de inmunización de rutina utiliza estrategias adicionales para aumentar la cobertura de vacunación:
+    1. - Búsqueda activa de personas no vacunadas o con esquemas de vacunación incompletos
+    2. - Sesiones sistemáticas de vacunación casa por casa
+    3. - Visitas periódicas de extensión a áreas rurales, remotas o de difícil acceso (servicios médicos brigadas)
+    4. - Jornadas de vacunación escolar
+  descriptores:
+    - El programa de vacunación de rutina **no utiliza ninguna estrategia de vacunación
+      adicional**
+    - El programa de vacunación de rutina **utiliza solo 1 de las 4 estrategias**
+      de manera sistemática.
+    - El programa de vacunación de rutina utiliza **2 de las 4 estrategias** de manera
+      sistemática.
+    - El programa de vacunación de rutina utiliza **solo 3 de las 4 estrategias**
+      de manera sistemática.
+    - El programa de vacunación de rutina utiliza **las 4 estrategias** de manera
+      sistemática.
+  documentos_referencia: https://iris.paho.org/bitstream/handle/10665.2/58171/9789275127445_eng.pdf?sequence=1&isAllowed=y
+- id: N-0008
+  componente: C02
+  subcomponente: N-C02-S01
+  orden: 8
+  pregunta: |-
+    Excluyendo la vacuna COVID-19, el país introdujo al menos 1 vacuna en los últimos 5 años o amplió la población objetivo al menos una vez en los últimos 5 años de acuerdo con los siguientes criterios:
+    1. - La decisión se basó en recomendaciones de la Asesoría Técnica Nacional de Inmunizaciones. Grupo (NITAG)
+    2. - El PAI recopiló pruebas y analizó datos sobre la seguridad y eficacia/efectividad de la vacuna
+    3.- Se realizaron estudios de viabilidad operativa y financiera antes de tomar la decisión
+  descriptores:
+    - Excluyendo la vacuna COVID-19, el país **no introdujo nuevas vacunas** o **amplió
+      la población objetivo en los últimos 5 años.**
+    - En los últimos 5 años, el país **introdujo al menos 1 vacuna o amplió la población
+      objetivo y cumplió 1 de los 3 criterios de introducción**
+    - En los últimos 5 años, el país **introdujo al menos 1 vacuna o amplió la población
+      objetivo y cumplió 2 de los 3 criterios de introducción**
+    - En los últimos 5 años, el país **introdujo al menos 1 vacuna o amplió la población
+      objetivo y cumplió con los 3 criterios de introducción**
+    - En los últimos 5 años, el país **introdujo al menos 1 vacuna o amplió la población
+      objetivo, cumplió con los 3 criterios de introducción**, y l**a cobertura de
+      vacunación de la vacuna recién introducida o de la población ampliada es superior
+      al 90%.**
+  documentos_referencia: https://iris.paho.org/handle/10665.2/49176
+- id: N-0009
+  componente: C02
+  subcomponente: N-C02-S01
+  orden: 9
+  pregunta: El PAI nacional utiliza múltiples fuentes de datos de población en su
+    análisis para establecer una mejor estimación del denominador anual de la población
+    objetivo.
+  descriptores:
+    - El PAI nacional **no utiliza datos de población** estimar el denominador de
+      la población objetivo
+    - 'El PAI nacional utiliza datos de población para estimar el denominador de la
+      población objetivo, específicamente: - censo oficial - tasas de cobertura de
+      vacunación de años anteriores'
+    - 'El PAI nacional utiliza datos de población para estimar el denominador de la
+      población objetivo, específicamente: -**censo oficial - tasas de cobertura de
+      vacunación de años anteriores- otros datos operativos (uso de vacunas, datos
+      administrativos de otros programas, flujos migratorios).**'
+    - 'El PAI nacional utiliza datos de población para estimar el denominador de la
+      población objetivo, específicamente: -**censo oficial - tasas de cobertura de
+      vacunación de años anteriores - otros datos operativos (uso de vacunas, datos
+      administrativos de otros programas, flujos migratorios) con consulta a nivel
+      Provincial/Departamental/Estatal**'
+    - 'El PAI nacional utiliza datos de población para estimar el denominador de la
+      población objetivo, específicamente: **- censo oficial - tasas de cobertura
+      de vacunación de años anteriores - otros datos operativos (uso de vacunas, datos
+      administrativos de otros programas, flujos migratorios) con consulta a nivel
+      provincial/departamental/estatal y con otras autoridades fuera del Ministerio
+      de Salud (por ejemplo, oficina nacional de estadísticas)**'
+  documentos_referencia: https://iris.paho.org/handle/10665.2/34510 página 63
+- id: N-0010
+  componente: C02
+  subcomponente: N-C02-S01
+  orden: 10
+  pregunta: Existe un sistema que asigna áreas de responsabilidad con límites geográficos
+    específicos a cada establecimiento de salud para garantizar una cobertura de vacunación
+    integral para el país.
+  descriptores:
+    - No existe **ningún sistema que asigne áreas de responsabilidad** con límites
+      geográficos específicos para a cada centro de salud para garantizar una cobertura
+      de vacunación integral para el país.
+    - Un sistema que asigna áreas de responsabilidad con límites geográficos específicos
+      a cada establecimiento de salud para garantizar una cobertura de vacunación
+      integral para el país **está en desarrollo.**
+    - Un sistema que asigna áreas de responsabilidad con límites geográficos específicos
+      a cada establecimiento de salud para garantizar una cobertura de vacunación
+      integral para el país **está en fase de validación**
+    - Un sistema que asigna áreas de responsabilidad con límites geográficos específicos
+      a cada establecimiento de salud para garantizar una cobertura de vacunación
+      integral para el país **está en fase de implementación**
+    - Un sistema que asigna áreas de responsabilidad con límites geográficos específicos
+      a cada establecimiento de salud para garantizar una cobertura de vacunación
+      integral para el país **ha sido implementado y está siendo monitoreado.**
+- id: N-0011
+  componente: C02
+  subcomponente: N-C02-S02
+  orden: 11
+  pregunta: El nivel nacional monitorea la implementación del Plan de Acción anual
+    del PAI, que establece objetivos y metas para el año en curso. Hay informes mensuales,
+    trimestrales o semestrales que brindan evidencia de la implementación.
+  descriptores:
+    - '**No hay un plan de acción anual PAI**.'
+    - Existe un Plan de Acción anual del PAI, **pero su implementación no es monitoreada**
+    - Existe un Plan de Acción anual del PAI, se monitorea su implementación **y la
+      tasa de implementación es <50% en comparación con el cronograma establecido**
+    - Existe un Plan de Acción anual del PAI, se monitorea su implementación y **la
+      tasa de implementación está entre el 50% y el 75% en comparación con el cronograma
+      establecido.**
+    - Existe un Plan de Acción anual del PAI, se monitorea su implementación, **la
+      tasa de implementación es >75% en comparación con el cronograma establecido.**
+  documentos_referencia: Directrices sobre cómo desarrollar un plan de acciónhttps://www.paho.org/es/documentos/instrucciones-preparación-programa-ampliado-plan-de-acción-anual-de-inmunización
+- id: N-0012
+  componente: C02
+  subcomponente: N-C02-S02
+  orden: 12
+  pregunta: |-
+    El nivel nacional realiza un análisis de situación del PAI que incluye las siguientes características:
+    1.- El análisis considera datos del programa de inmunización y del sistema de vigilancia epidemiológica de las EPV
+    2.- El análisis se realiza al menos trimestralmente
+    3.- El análisis incorpora datos de los niveles Provincial/Departamental/Estatal y Municipal/ Niveles distritales
+    4.- El análisis incluye datos de todos los antígenos del programa de vacunación de rutina.
+  descriptores:
+    - El nivel nacional **no realiza un análisis de situación del PAI.**
+    - El nivel nacional realiza un análisis de situación del PAI, que incluye **1
+      de los 4 elementos.**
+    - El nivel nacional realiza un análisis de situación del PAI, que incluye **2
+      de los 4 elementos**
+    - El nivel nacional realiza un análisis de situación del PAI, que incluye **3
+      de los 4 elementos.**
+    - El nivel nacional realiza un análisis de situación del PAI, que incluye **los
+      4 elementos.**
+  documentos_referencia: Esta es una guía para realizar el análisis de la situación.https://cdn.who.int/media/docs/default-source/immunization/publication_annexes/
+    PAI_review/full-text-situation-analysis-feb-2023.pdf?sfvrsn=f5f83127_16&download=true
+- id: N-0013
+  componente: C02
+  subcomponente: N-C02-S03
+  orden: 13
+  pregunta: Las políticas/directrices del programa de vacunación de rutina incluyen
+    planes y recursos para llegar a las poblaciones no vacunadas y subvacunadas, incluidas
+    actividades que identificarán y llegarán a los grupos con las mayores brechas
+    de cobertura.
+  descriptores:
+    - Las políticas/directrices del programa de vacunación de rutina **no incluye
+      planes ni recursos.** para llegar a las poblaciones no vacunadas o insuficientemente
+      vacunadas.
+    - Las políticas/directrices del programa de vacunación de rutina están **en desarrollo**
+      incluyen planes y recursos para llegar a las poblaciones no vacunadas y subvacunadas.
+    - Las políticas/directrices del programa de vacunación de rutina incluyen **planes
+      y recursos** llegar a las poblaciones no vacunadas o insuficientemente vacunadas.
+      **La financiación está disponible sólo a corto plazo (3 meses).**
+    - Las políticas/directrices del programa de vacunación de rutina incluyen planes
+      y recursos para llegar a las poblaciones no vacunadas y subvacunadas. La financiación
+      está disponible sólo para el medio plazo (6 meses).
+    - Las políticas/directrices del programa de vacunación de rutina incluyen planes
+      y recursos para llegar a las poblaciones no vacunadas y subvacunadas. **La financiación
+      está disponible a largo plazo (12 meses).**
+  documentos_referencia: Medidas sugeridas a nivel de país, página 20, punto 5 "Identificar
+    y resolver la brecha de recursos financieros y humanos"https://apps.who.int/iris/rest/bitstreams/1521937/retrieve
+- id: N-0014
+  componente: C02
+  subcomponente: N-C02-S03
+  orden: 14
+  pregunta: Los procedimientos operativos estándar (SOP) y las directrices están disponibles
+    a nivel nacional para desarrollar microplanes de vacunación de rutina a nivel
+    local.
+  descriptores:
+    - '**Los SOP ni directrices** están disponibles a nivel nacional para desarrollar
+      microplanes de vacunación de rutina a nivel local'
+    - Los SOP y directrices **están siendo desarrollados/actualizados** a nivel nacional
+      para desarrollar microplanes de vacunación de rutina a nivel local.
+    - Los SOP y directrices **ha sido desarrollado** a nivel nacional para desarrollar
+      microplanes de vacunación de rutina a nivel local, **y estos documentos han
+      sido aprobados.**
+    - Se han desarrollado y aprobado SOP y directrices a nivel nacional para desarrollar
+      microplanes de vacunación de rutina a nivel local **han sido difundidos y se
+      están implementando en algunas zonas del país.**
+    - Se han desarrollado y aprobado SOP y directrices a nivel nacional para desarrollar
+      microplanes de vacunación de rutina a nivel local **han sido difundidos y se
+      están implementando en todo el país.**
+  documentos_referencia: Microplanificación para la prestación de servicios de inmunización
+    utilizando la estrategia Reaching Every District (RED)https://cdn.who.int/media/docs/default-source/immunization/reaching-every-district-red/microplanning-for-immunization-service-delivery-using-the-reaching-every-district-(red)-estrategia.pdf?sfvrsn=6f8bee06_3
+- id: N-0015
+  componente: C02
+  subcomponente: N-C02-S03
+  orden: 15
+  pregunta: Los planes estratégicos y operativos actuales del PAI están alineados
+    con otros procesos nacionales de planificación y financiación (por ejemplo, atención
+    primaria de salud, programas poblacionales a lo largo de todo el curso de la vida).
+  descriptores:
+    - Los planes estratégicos y operativos actuales del PAI no están alineados con
+      otros procesos nacionales de planificación y financiación
+    - La alineación entre los planes estratégicos y operativos del PAI y otros procesos
+      de planificación está en marcha
+    - Los planes estratégicos y operativos del PAI **están alineados** con otros procesos
+      de planificación, **pero no están vinculados a la planificación financiera.**
+    - Los planes estratégicos y operativos del PAI **están alineados** con otros procesos
+      de planificación, **pero aún no están operativos**. **El vínculo con la planificación
+      financiera aún está en negociación**.
+    - Los planes estratégicos y operativos del PAI **están alineados** con otros procesos
+      de planificación, **están vinculados a la planificación financiera y los fondos
+      han sido desembolsados.**
+  documentos_referencia: https://www.who.int/teams/immunization-vaccines-and-biologicals/vaccine-access/planning-and-financing/nishttps://www.paho.org/es/documentos/instrucciones-preparación-programa-ampliado-plan-de-acción-anual-de-inmunización
+- id: N-0016
+  componente: C02
+  subcomponente: N-C02-S03
+  orden: 16
+  pregunta: 'La vacunación COVID-19 se encuentra integrada al PAI nacional en los
+    siguientes aspectos: plan de compra de vacunas, capacitación, supervisiones, suministro
+    de vacunas, cadena de frío, protocolos de vacunación segura, sistema de información,
+    comunicación social'
+  descriptores:
+    - La vacunación COVID-19 **no está integrada** al PAI nacional
+    - La vacunación COVID-19 **se ha integrado en hasta 2 de 8 aspectos**
+    - La vacunación COVID-19 **se ha integrado en hasta 4 de 8 aspectos**
+    - La vacunación COVID-19 **se ha integrado hasta 6 de 8 aspectos**
+    - La vacunación COVID-19 **se ha integrado en 8 de 8 aspectos**
+- id: N-0017
+  componente: C02
+  subcomponente: N-C02-S03
+  orden: 17
+  pregunta: Las operaciones de vacunación dirigidas a población infantil y otros grupos
+    a lo largo del curso de vida/ de riesgo se han integrado a otros programas de
+    salud esenciales, como la Atención Primaria de Salud (APS), la atención de enfermedades
+    crónicas, la salud materna, etc.
+  descriptores:
+    - '**No se han integrado** las operaciones de vacunación dirigidas a población
+      infantil y otros grupos a lo largo del curso de vida / de riesgo dentro de otros
+      programas de salud esenciales'
+    - '**Ha habido integración** de las operaciones de vacunación dirigidas a población
+      infantil y otros grupos a lo largo del curso de vida / de riesgo dentro en otros
+      programas de salud esenciales, **pero de manera contingente.**'
+    - '**Está en marcha la planificación** para la integración **sistemática** de
+      las operaciones de vacunación dirigidas a población infantil y otros grupos
+      a lo largo del curso de vida / de riesgo dentro de otros programas de salud
+      esenciales.'
+    - '**Se ha completado la planificación** para la integración **sistemática** de
+      las operaciones de vacunación dirigidas a población infantil y otros grupos
+      a lo largo del curso de vida / de riesgo dentro de otros programas de salud
+      esenciales, **pero la implementación está en curso.**'
+    - '**Se ha completado la planificación** para la integración **sistemática** de
+      las operaciones de vacunación dirigidas a población infantil y otros grupos
+      a lo largo del curso de vida/ de riesgo dentro de otros programas de salud esenciales
+      **y está implementada.**'
+- id: N-0018
+  componente: C02
+  subcomponente: N-C02-S03
+  orden: 18
+  pregunta: |-
+    El nivel nacional tiene acceso a estimaciones actuales (<12 meses) del tamaño de la población de grupos prioritarios y de altos riesgo para ser vacunada contra COVID-19, influenza u otras vacunas del calendario nacional de vacunación con un desglose por ubicación geográfica. Grupos de alto riesgo:
+    1.- Adultos mayores (de 65 años o más)
+    2.- Mujeres embarazadas
+    3.- Trabajadores de la salud
+    4.- Personas con comorbilidades
+    5.- Personas inmunocomprometidas
+    6.- Trabajadores con riesgo laboral (Por ejemplo: avicolas, porcinos y otros)
+  descriptores:
+    - El nivel nacional **no tiene acceso** a estimaciones actuales del tamaño de
+      la población de estos grupos prioritarios.
+    - El nivel nacional **tiene acceso** a estimaciones actuales del tamaño de la
+      población para **1 o 2 de los 6 grupos prioritarios**, con desglose por ubicación
+      geográfica.
+    - El nivel nacional **tiene acceso** a estimaciones actuales del tamaño de la
+      población **para 3 o 4 de los 6 grupos prioritarios,** con desglose por ubicación
+      geográfica.
+    - El nivel nacional **tiene acceso** a estimaciones actuales del tamaño de la
+      población para **5 de los 6 grupos prioritarios**, con desglose por ubicación
+      geográfica.
+    - El nivel nacional **tiene acceso** a estimaciones actuales del tamaño de la
+      población **para los 6 grupos prioritarios,** con desglose por ubicación geográfica.
+- id: N-0019
+  componente: C03
+  subcomponente: N-C03-S01
+  orden: 19
+  pregunta: 'El organigrama del PAI incluye todas las áreas/departamentos que realizan
+    funciones de gestión: (A) Planificación (B) Vigilancia epidemiológica (C) Recursos
+    humanos y financieros (D) Capacitación y supervisión (E) Sistemas de información
+    (F) Operaciones de la cadena de frío (G) Adquisición de vacunas e insumos(H) Comunicación
+    social'
+  descriptores:
+    - El organigrama del PAI **no incluye ningún área/departamento** que realiza funciones
+      de gestión.
+    - El organigrama del PAI se encuentra actualmente **en desarrollo para incluir
+      áreas/departamento**s que realicen funciones de gestión.
+    - El organigrama del PAI **incluye todas las áreas/departamentos** que realizan
+      funciones de gestión, pero **no ha sido difundido**.
+    - El organigrama del PAI incluye todas las áreas/departamentos que desempeñan
+      funciones de gestión, **se ha difundido, pero aún no se ha implementado.**
+    - '**El organigrama del PAI incluye todas las áreas/departamentos** que realizan
+      funciones de gestión y está **plenamente implementado.**'
+  documentos_referencia: https://www.paho.org/es/documentos/instrucciones-preparación-programa-ampliado-plan-de-acción-anual-de-inmunización
+- id: N-0020
+  componente: C03
+  subcomponente: N-C03-S01
+  orden: 20
+  pregunta: 'Dentro del Ministerio de Salud existe un comité técnico nacional que:
+    - Mantiene mecanismos de comunicación y coordinación entre las siguientes áreas:
+    PAI, epidemiología, Laboratorio, Finanzas y Adquisiciones, Comunicación Social,
+    Servicios de Salud. - Tiene términos de referencia actualizados - Se ha reunido
+    al menos una vez en los últimos 12 meses - Tiene un calendario de trabajo para
+    el año en curso'
+  descriptores:
+    - '**No hay ningún comité técnico nacional** que establezca mecanismos de comunicación
+      y coordinación entre los componentes del PAI.'
+    - Hay un comité técnico nacional, **pero no se ha reunido en los últimos 12 meses,**
+      **no tiene términos de referencia actualizados**, y **no tiene un calendario
+      laboral para el año en curso**
+    - Un comité técnico nacional **se ha reunido al menos una vez en los últimos 12
+      mese,** pero **no tiene términos de referencia actualizados** y **no tiene un
+      calendario de trabajo para el año en curso**
+    - Se ha reunido un comité técnico nacional **al menos una vez en los últimos 12
+      meses y ha actualizado sus términos de referencia**, pero no tiene calendario
+      laboral para el año en curso
+    - '**Existe un comité técnico nacional** que **mantiene mecanismos de comunicación
+      y coordinación entre las siguientes áreas:** PAI, Epidemiología, Laboratorio,
+      Finanzas y Adquisiciones, Comunicación Social, Servicios de Salud, **se ha reunido
+      al menos una vez en los últimos 12 meses**, ha **actualizado sus términos de
+      referencia** y tiene un **calendario de trabajo para el año en curso**'
+- id: N-0021
+  componente: C03
+  subcomponente: N-C03-S01
+  orden: 21
+  pregunta: |-
+    El país cuenta con Grupos Asesores Técnicos Nacionales de Inmunización (NITAG) con:
+    1. - Una base legal o administrativa
+    2.- Términos de referencia actualizados
+    3.- Al menos 5 áreas de especialización representadas entre los miembros principales/con derecho a voto
+    4.- Un presidente independiente del Ministerio de Salud y del PAI.
+    5.- Declaración obligatoria de conflicto de intereses por parte de cualquier miembro.
+  descriptores:
+    - El país **no tiene NITAG**
+    - El país cuenta con un NITAG que **cumple 1 o 2 de los 5 criterios.**
+    - El país cuenta con un NITAG que **cumple 3 de los 5 criterios**
+    - El país cuenta con un NITAG que cumple **4 de los 5 criterios**
+    - El país cuenta con una NITAG que cumple con los **5 de los criterios** y apoyan
+      la toma de decisiones referentes a inmunización
+  documentos_referencia: Detalles de la etiqueta https://www.paho.org/es/technical-advisory-group-vaccine-preventable-diseases
+    Toma de decisiones políticas basada en evidencia - diapositiva 13 https://www.paho.org/sites/default/files/provac-evidence
+    -módulo-basado-en_0.pdf
+- id: N-0022
+  componente: C03
+  subcomponente: N-C03-S01
+  orden: 22
+  pregunta: |-
+    El NITAG cuenta con el apoyo de:
+    1. - Un presupuesto operativo que permite su funcionamiento
+    2. - Procedimientos operativos estándar (SOP) para su funcionamiento
+    3.- Reuniones programadas al menos una vez al año, con sesiones extraordinarias, es posible reunirse a solicitud del Ministerio de Salud de manera excepcional,
+    4.- Documentación de respaldo de la reunión entregada al menos 1 mes antes de la reunión programada
+    5.- La documentación de referencia es completa y los miembros pueden sugerir temas para la agenda.
+  descriptores:
+    - El país **no tiene NITAG**
+    - El país cuenta con un NITAG que **cumple 1 o 2 de los 5 criterios.**
+    - El país cuenta con un NITAG que **cumple 3 de los 5 criterios**
+    - El país cuenta con un NITAG que **cumple con 4 de los 5 criterios**
+    - El país cuenta con un NITAG que **cumple con los 5 criterios**
+  documentos_referencia: Detalles de la etiqueta https://www.paho.org/es/technical-advisory-group-vaccine-preventable-diseases
+    Toma de decisiones políticas basada en evidencia - diapositiva 13 https://www.paho.org/sites/default/files/provac-evidence
+    -módulo-basado-en_0.pdf
+- id: N-0023
+  componente: C03
+  subcomponente: N-C03-S02
+  orden: 23
+  pregunta: Existen mecanismos de coordinación externa del PAI con agencias, instituciones,
+    academia, sector privado, asociaciones y otros que apoyan la implementación de
+    las actividades de inmunización.
+  descriptores:
+    - '**No hay mecanismos de coordinación externos** para el PAI.'
+    - Los mecanismos de coordinación externa del PAI **están en la fase de planificación.**
+    - Los mecanismos externos de coordinación del PAI para apoyar la implementación
+      de las actividades de inmunización **están vigentes y finalizados, pero aún
+      no se han implementado.**
+    - Existen los mecanismos externos de coordinación del PAI para apoyar la implementación
+      de las actividades de inmunización**, pero se implementan de manera contingente.**
+    - Existen los mecanismos externos de coordinación del PAI para apoyar la implementación
+      de las actividades de inmunización **y se implementan de acuerdo con un cronograma
+      predefinido.**
+- id: N-0024
+  componente: C03
+  subcomponente: N-C03-S02
+  orden: 24
+  pregunta: Durante los últimos 12 meses, organizaciones ajenas al Ministerio de Salud
+    participaron en operativos de vacunación para llegar a grupos prioritarios de
+    alto riesgo y poblaciones vulnerables
+  descriptores:
+    - Durante los últimos 12 meses, organizaciones ajenas al Ministerio de Salud **no
+      participaron en las operaciones de vacunación para** llegar a grupos prioritarios
+      de alto riesgo y poblaciones vulnerables
+    - Durante los últimos 12 meses, organizaciones ajenas al Ministerio de Salud **han
+      sido invitados en ocasiones a participar en operaciones de vacunación** para
+      llegar a grupos prioritarios de alto riesgo y poblaciones vulnerables
+    - Durante los últimos 12 meses, el Ministerio de Salud **ha desarrollado una estrategia
+      para involucrar a organizaciones externas para que participen en las operaciones
+      de vacunación** para llegar a grupos prioritarios de alto riesgo y poblaciones
+      vulnerables
+    - Durante los últimos 12 meses, el Ministerio de Salud **ha desarrollado una estrategia
+      para involucrar a organizaciones externas para que participen en las operaciones
+      de vacunación** para llegar a los grupos prioritarios de alto riesgo y a las
+      poblaciones vulnerables, **pero con implementación parcial.**
+    - Durante los últimos 12 meses, el Ministerio de Salud **ha desarrollado una estrategia
+      para involucrar a organizaciones externas** para que participen en operaciones
+      de vacunación para llegar a grupos prioritarios de alto riesgo y poblaciones
+      vulnerables, **con implementación completa e intercambio de datos.**
+  documentos_referencia: https://www.immunizationagenda2030.org/images/documents/Frame_for_Action_Annex_2_1.pdf
+- id: N-0025
+  componente: C03
+  subcomponente: N-C03-S02
+  orden: 25
+  pregunta: |-
+    Existe una coordinación entre países en zonas fronterizas para:
+    1. - Realizar actividades de vacunación
+    2. - Realizar actividades de vigilancia epidemiológica
+    3. - Desarrollar un plan de acción conjunto
+    4. - Desarrollar un plan de respuesta del PAI en situaciones de emergencia
+  descriptores:
+    - '**No hay coordinación** entre países en zonas fronterizas'
+    - Existe coordinación entre países en zonas fronterizas para **1 de las 4 actividades.**
+    - Existe coordinación entre países en zonas fronterizas para **2 de las 4 actividades**
+    - Existe coordinación entre países en zonas fronterizas para **3 de las 4 actividades**
+    - Hay coordinación entre países en zonas fronterizas para **las 4 actividades**
+  documentos_referencia: https://iris.paho.org/handle/10665.2/2380
+- id: N-0026
+  componente: C03
+  subcomponente: N-C03-S02
+  orden: 26
+  pregunta: |-
+    Existen estrategias establecidas para la provisión de vacunas COVID-19, influenza y otras vacunas del calendario nacional de vacunación a grupos de alto riesgo para aumentar la tasa de cobertura de vacunación. Grupos de alto riesgo:
+    1.- Adultos mayores (65 años o más)
+    2.- Mujeres embarazadas
+    3.- Trabajadores de la salud
+    4.- Personas con comorbilidades
+    5.- Personas inmunocomprometidas
+    6.- Trabajadores con riesgo laboral (Por ejemplo: avícolas, porcinos y otros)
+  descriptores:
+    - '**No hay estrategias** establecidas para proporcionar vacunas COVID-19, influenza
+      y otras vacunas a ninguno de los grupos de alto riesgo'
+    - '**Existen estrategias** establecidas para proporcionar vacunas COVID-19, influenza
+      y otras vacunas para **1 o 2 de los 6 grupos de alto riesgo.**'
+    - '**Existen estrategias** establecidas para proporcionar vacunas COVID-19, influenza
+      y otras vacunas para **3 o 4 de los 6 grupos de alto riesgo.**'
+    - '**Existen estrategias** establecidas para proporcionar vacunas COVID-19, influenza
+      y otras vacunas para **5 o 6 de los grupos de alto riesgo, pero no se monitorea
+      su implementación**'
+    - '**Existen estrategias** establecidas para proporcionar vacunas COVID-19, influenza
+      y otras vacunas para **5 o 6 de los grupos de alto riesgo y se monitorea su
+      implementación**'
+- id: N-0027
+  componente: C04
+  subcomponente: N-C04-S01
+  orden: 27
+  pregunta: |-
+    Las pautas de vigilancia de enfermedades prevenibles por vacunación (EPV) han sido:
+    1.- Desarrolladas a nivel nacional
+    2.- Están actualizadas (<5 años)
+    3.- Evaluadas a nivel provincial/departamental/estatal
+    4.- Informadas al menos trimestralmente
+  descriptores:
+    - '**No hay protocolos** para la vigilancia de enfermedades prevenibles por vacunación
+      (EPV).'
+    - Existen protocolos de vigilancia de Enfermedades Prevenibles por Vacunación
+      (EPV) **que cumplen 1 de 4 criterios.**
+    - Existen protocolos para la vigilancia de Enfermedades Prevenibles por Vacunación
+      (EPV) **que cumplen 2 de 4 criterios**
+    - Existen protocolos de vigilancia de Enfermedades Prevenibles por Vacunación
+      (EPV) **que cumplen 3 de 4 criterios**
+    - Existen protocolos de vigilancia de Enfermedades Prevenibles por Vacunación
+      (EPV) **que cumplen 4 de 4 criterios**
+  documentos_referencia: https://cdn.who.int/media/docs/default-source/immunization/EPV_surveillance/EPV-surveillance-standards-publication/who-surveillancevaccinepreventable-01-overview-r2.pdf?sfvrsn=932d9e08_8&download=true
+- id: N-0028
+  componente: C04
+  subcomponente: N-C04-S01
+  orden: 28
+  pregunta: Existe un plan nacional de capacitación anual para el presente año que
+    incluye protocolos estandarizados sobre vigilancia epidemiológica y de laboratorio
+    de EPV
+  descriptores:
+    - '**No existe un plan nacional** de capacitación anual sobre vigilancia epidemiológica
+      y de laboratorio de las EPV.'
+    - Existe un **plan nacional de capacitación obsoleto** sobre vigilancia epidemiológica
+      y de laboratorio de las EPV.
+    - '**Existe un plan nacional de capacitación anual** para el año en curso que
+      **incluye protocolos estandarizados** sobre vigilancia epidemiológica y de laboratorio
+      de las EPV, pero **no se ha implementado.**'
+    - '**Existe un plan nacional de capacitación anual** para el año en curso que
+      incluye **protocolos estandarizados** sobre vigilancia epidemiológica y de laboratorio
+      de las EPV que se ha **implementado parcialmente en el país**'
+    - '**Existe un plan nacional de capacitación anual** para el año en curso que
+      incluye **protocolos estandarizados** sobre vigilancia epidemiológica y de laboratorio
+      de las EPV que **se ha implementado totalmente en el país y es monitoreado.**'
+  documentos_referencia: 'línea de acción estratégica #5https://www.paho.org/es/documents/ce16814-reinvigorating-inmunization-public-good-universal-health'
+- id: N-0029
+  componente: C04
+  subcomponente: N-C04-S02
+  orden: 29
+  pregunta: Se establece un sistema para incluir a los laboratorios privados de virología
+    y bacteriología en la red de notificación y esto se supervisa.
+  descriptores:
+    - '**No hay ningún sistema para incluir** los laboratorios privados de virología
+      y bacteriología en la red de notificación'
+    - '**Hasta el 25%** de los laboratorios privados de bacteriología y virología
+      **están incluidos** en la red de notificación.'
+    - '**Entre el 26-50%** de los laboratorios privados de bacteriología y virología
+      **están incluidos** en la red de notificación.'
+    - '**Entre el 51 - 75 %** de los laboratorios privados de bacteriología y virología
+      **están incluidos** en la red de notificación.'
+    - '**Más del 75%** de los laboratorios privados de bacteriología y virología **están
+      incluidos** en la red de notificación.'
+- id: N-0030
+  componente: C04
+  subcomponente: N-C04-S02
+  orden: 30
+  pregunta: 'El laboratorio nacional de virología ha contado con insumos y reactivos
+    suficientes para las actividades de vigilancia de laboratorio de EPV en los últimos
+    12 meses (Para países que no tienen capacidad nacional de diagnóstico: El país
+    cuenta con las siguientes capacidades para enviar muestras a otros laboratorios
+    de referencia: - Capacidad financiera - Capacidad técnica - Capacidad logística)'
+  descriptores:
+    - |-
+      El laboratorio nacional de virología **no ha tenido suministros y reactivos suficientes** para actividades de vigilancia de laboratorio para EPV **para más de 6 meses en los últimos 12 meses**
+      (Para países que no tienen capacidad nacional de diagnóstico: El país **no ha tenido capacidades suficientes** para **enviar muestras** a otros laboratorios de referencia e**n los últimos 12 meses**)
+    - |-
+      **Ha habido escasez** de insumos y reactivos para las actividades de vigilancia de laboratorio de EPV **durante 4-6 meses en los últimos 12 meses
+      (**Para países que no tienen capacidad nacional de diagnóstico**: El país no ha tenido capacidades suficientes para enviar muestras a otros laboratorios de referencia durante más de 3 meses en los últimos 12 meses)**
+    - |-
+      **Ha habido escasez** **de insumos y reactivos** para las actividades de vigilancia de laboratorio de EPV **durante 1-3 meses en los últimos 12 meses
+      (**Para países que no tienen capacidad nacional de diagnóstico**: El país no ha tenido capacidades suficientes para enviar muestras a otros laboratorios de referencia durante 1-3 meses en los últimos 12 meses)**
+    - |-
+      **Ha habido escasez** **de insumos y reactivos** para las actividades de vigilancia de laboratorio de EPV **durante menos de 1 mes en los últimos 12 meses
+      (**Para países que no tienen capacidad nacional de diagnóstico: **El país no ha tenido capacidades suficientes para enviar muestras a otros laboratorios de referencia durante menos de 1 mes en los últimos 12 meses)**
+    - |-
+      **No ha habido escasez de insumos y reactivos** para las actividades de vigilancia de laboratorio para EPV **en los últimos 12** meses
+      (Para países que no tienen capacidad nacional de diagnóstico: **el país ha contado con capacidades financieras, técnicas y logísticas para enviar muestras a otros laboratorios de referencia en los últimos 12 meses)**
+  documentos_referencia: https://www.paho.org/es/documentos/curso-gerencia-para-manejo-efectivo-programa-ampliado-inmunizacion-pai-modulo-iv
+- id: N-0031
+  componente: C04
+  subcomponente: N-C04-S02
+  orden: 31
+  pregunta: El laboratorio nacional de virología (polio, sarampión) cumplió con el
+    cronograma de reporte de resultados en los últimos 12 meses
+  descriptores:
+    - '**Ninguno de los casos** recibió resultados tanto de polio como de sarampión
+      a tiempo en los últimos 12 meses'
+    - '**Hasta el 25% de los casos** recibieron sus resultados tanto para polio como
+      para sarampión a tiempo en los últimos 12 meses'
+    - '**Entre 26 - 50 %**de los casos recibieron sus resultados tanto de polio como
+      de sarampión a tiempo en los últimos 12 meses'
+    - '**Entre 51 - 75 %** de los casos recibieron sus resultados tanto de polio como
+      de sarampión a tiempo en los últimos 12 meses'
+    - '**Más del 75 %** de los casos recibieron sus resultados tanto de polio como
+      de sarampión a tiempo en los últimos 12 meses'
+- id: N-0032
+  componente: C04
+  subcomponente: N-C04-S02
+  orden: 32
+  pregunta: El laboratorio nacional de bacteriología ha contado con insumos y reactivos
+    suficientes para las actividades de vigilancia de laboratorio de difteria, tos
+    ferina, neumonía y meningitis bacteriana en los últimos 12 meses.
+  descriptores:
+    - El laboratorio nacional de bacteriología **no ha tenido suministros y reactivos
+      suficientes** para vigilancia de laboratorio de difteria, tos ferina, neumonía
+      y meningitis bacteriana (Spn, Hi y Nm) **durante más de 6 meses en los últimos
+      12 meses**
+    - '**Ha habido escasez** de insumos y reactivos para la vigilancia de laboratorio
+      de difteria, tos ferina, neumonía y meningitis bacteriana (Spn, Hi y Nm) **de
+      4 a 6 meses en los últimos 12 meses**'
+    - '**Ha habido escasez** de insumos y reactivos para la vigilancia de laboratorio
+      de difteria, tos ferina, neumonía y meningitis bacteriana (Spn, Hi y Nm) **de
+      1 a 3 meses en los últimos 12 meses**'
+    - '**Ha habido escasez** de insumos y reactivos para la vigilancia de laboratorio
+      de difteria, tos ferina, neumonía y meningitis bacteriana (Spn, Hi y Nm) **durante
+      menos de 1 mes en los últimos 12 meses**'
+    - '**No ha habido escasez** de insumos y reactivos para la vigilancia de laboratorio
+      de difteria, tos ferina, neumonía y meningitis bacteriana (Spn, Hi y Nm) **en
+      los últimos 12 meses**'
+  documentos_referencia: https://iris.paho.org/handle/10665.2/51883
+- id: N-0033
+  componente: C04
+  subcomponente: N-C04-S02
+  orden: 33
+  pregunta: El laboratorio nacional de bacteriología cumplió con el cronograma de
+    reporte de resultados en los últimos 12 meses
+  descriptores:
+    - '**Ninguno de los casos** recibió sus resultados a tiempo en los últimos 12
+      meses'
+    - '**Hasta el 25% de los casos** recibieron sus resultados a tiempo en los últimos
+      12 meses'
+    - '**Entre el 26 - 50 % de los casos** recibieron sus resultados a tiempo en los
+      últimos 12 meses'
+    - '**Entre el 51 - 75 % de los casos** recibieron sus resultados a tiempo en los
+      últimos 12 meses'
+    - '**Más del 75 % de los casos** recibieron sus resultados a tiempo en los últimos
+      12 meses'
+- id: N-0034
+  componente: C04
+  subcomponente: N-C04-S03
+  orden: 34
+  pregunta: La unidad notificante (pública y privada) cuenta con personal y procedimientos
+    para realizar la vigilancia de EPV para reportar oportunamente (calendario semanal
+    de los últimos 12 meses)
+  descriptores:
+    - No hay ninguna unidad de notificación
+    - Hay una unidad de notificación. **(público) sin informes semanales oportunos**
+    - Hay unidades notificadoras **(públicas y privadas) sin informes semanales oportunos**
+    - Hay una unidad de notificación **(pública) con informes oportunos**
+    - Hay unidades notificadoras **(públicas y privadas) con informes oportunos y**
+      sean evaluados
+  documentos_referencia: https://www.paho.org/es/documentos/curso-gerencia-para-manejo-efectivo-programa-ampliado-inmunizacion-pai-modulo-iv
+- id: N-0035
+  componente: C04
+  subcomponente: N-C04-S03
+  orden: 35
+  pregunta: El país cumple con la tasa de notificación de 2 casos sospechosos de Sarampión
+    y Rubéola por cada 100.000 habitantes a nivel nacional en los últimos tres años.
+  descriptores:
+    - El país **no ha reportado casos sospechosos de sarampión y rubéola** en los
+      últimos tres años
+    - El país ha informado de **al menos 1 caso sospechoso de sarampión y rubéola**
+      en los últimos tres años, **independientemente de su población total.**
+    - 'El país informa **al menos 2 casos sospechosos** de sarampión y rubéola por
+      100.000 habitantes **solo en el último año (En países con menos de 100.000 habitantes:
+      se notifican 2 casos sospechosos en el plazo necesario para llegar a una población
+      de 100.000. Por ejemplo, si la población es de 25.000, se necesitarían 4 años
+      para acumular 100.000 habitantes; si la población es de 50.000, tardaría 2 años)**'
+    - 'El país ha informado **al menos 2 casos sospechosos** de sarampión y rubéola
+      por 100.000 habitantes por año en **los últimos 2 años (En países con menos
+      de 100.000 habitantes: se notifican 2 casos sospechosos en el plazo necesario
+      para llegar a una población de 100.000. Por ejemplo, si la población es de 25.000,
+      se necesitarían 4 años para acumular 100.000 habitantes; si la población es
+      de 50.000, tardaría 2 años)**'
+    - 'El país ha informado **al menos 2 casos sospechosos de sarampión y rubéola**
+      por 100.000 habitantes por año **en los últimos 3 años. (En países con menos
+      de 100.000 habitantes: se notifican 2 casos sospechosos en el plazo necesario
+      para llegar a una población de 100.000. Por ejemplo, si la población es de 25.000,
+      se necesitarían 4 años para acumular 100.000 habitantes; si la población es
+      de 50.000, tardaría 2 años)**'
+  documentos_referencia: '"Estándares de vigilancia de EPV, sarampión y rubéola: 2
+    casos sospechosos por cada 100.000 habitantes en 12 meses. Tabla 2, página 23.
+    " https://cdn.who.int/media/docs/default-source/immunization/EPV_surveillance/EPV-
+    publicación-de-normas-de-vigilancia/who-surveillancevaccinepreventable-11-measles-r2.pdf?sfvrsn=6d8879f9_10&download=true'
+- id: N-0036
+  componente: C04
+  subcomponente: N-C04-S03
+  orden: 36
+  pregunta: |-
+    El país ha cumplido con cinco indicadores nacionales de vigilancia del sarampión y la rubéola en las últimas 52 semanas
+    1.-80% o más de los casos han sido investigados adecuadamente dentro de las 48 horas posteriores a la detección del caso
+    2.- 80% de los casos sospechosos fueron investigados con muestras de sangre adecuadas dentro de los 30 días posteriores el comienzo de la erupción
+    3.- el 80 % de las muestras se recibieron dentro de los 5 días posteriores a la recolección
+    4.- el 80 % de las muestras se procesan dentro de los 4 días posteriores a la recepción en el laboratorio.
+    5.- El 80% de los establecimientos de salud (unidades de vigilancia) informan semanalmente (incluido cero informes).
+  descriptores:
+    - El país **no cumplió con ninguno de los 5 indicadores de seguimiento e**n las
+      últimas 52 semanas
+    - El país cumple con **1 de los 5 indicadores** de seguimiento en las últimas
+      52 semanas.
+    - El país cumple con **2 de los 5** **indicadores** de seguimiento en las últimas
+      52 semanas.
+    - El país cumplió **3 o 4 de los 5 i**ndicadores de seguimiento en las últimas
+      52 semanas.
+    - El país cumplió **con todos los indicadores de seguimiento** en las últimas
+      52 semanas
+  documentos_referencia: Estándares de vigilancia EPV, Sarampión y Rubéola Tabla 2,
+    página 23.
+- id: N-0037
+  componente: C04
+  subcomponente: N-C04-S03
+  orden: 37
+  pregunta: El país cumple con la tasa de notificación de casos de Parálisis Flácida
+    Aguda (PFA) en los últimos 3 años (La pregunta no se aplica a países con menos
+    de 100.000 niños menores de 15 años)
+  descriptores:
+    - El país **no reportó ningún caso de PFA** en los últimos tres años
+    - El país ha informado **al menos 1 caso de PFA** en los últimos tres años
+    - El país ha alcanzado la **Tasa de notificación de PFA de 1 caso por 100.000
+      niños** menores de 15 años **en el año pasado**
+    - El país ha alcanzado la t**asa de notificación de PFA de 1 caso por 100.000
+      niños** menores de 15 años **en los últimos dos años**
+    - El país ha alcanzado la **tasa de notificación a las PFA de 1 caso por 100.000
+      niños** menores de 15 años **en los últimos tres años**
+  documentos_referencia: Actualización PAIdemiológica - Página 2 - Sección de Vigilancia.
+    https://www.paho.org/es/file/115698/download?token=BwTs5nZ8
+- id: N-0038
+  componente: C04
+  subcomponente: N-C04-S03
+  orden: 38
+  pregunta: El país recolecta muestras de heces adecuadas de los casos de PFA dentro
+    de los 14 días posteriores al inicio de la parálisis (Pregunta no aplicable a
+    países con menos de 100.000 niños menores de 15 años y/o sin notificación de casos
+    de PFA)
+  descriptores:
+    - El país **no cuenta con un sistema de vigilancia de PFA.**
+    - En las últimas 52 semanas epidemiológicas, **menos del 50%** de los casos de
+      PFA tenían una **muestra de heces adecuada.**
+    - En las últimas 52 semanas epidemiológicas, entre el **50% y el 69%** de los
+      casos de PFA tenían una **muestra de heces adecuada**
+    - En las últimas 52 semanas epidemiológicas, **entre el 70% y el 79%** de los
+      casos de PFA tenían una **muestra de heces adecuada**
+    - En las últimas 52 semanas epidemiológicas, el **80% o más de los casos** de
+      PFA tuvieron una **muestra de heces adecuada**
+  documentos_referencia: Tabla E2 Página 59 https://iris.who.int/bitstream/handle/10665/354479/9789240047310-eng.pdf?isAllowed=y&sequence=1
+- id: N-0039
+  componente: C04
+  subcomponente: N-C04-S03
+  orden: 39
+  pregunta: El nivel nacional ha realizado una evaluación anual de riesgo de Sarampión-Rubéola
+    y polio en los últimos 3 años utilizando una metodología alineada con los lineamientos
+    de la OPS/OMS.
+  descriptores:
+    - '**No se ha realizado una evaluación de riesgo anual** para sarampión/rubéola
+      o polio en los últimos 3 años.'
+    - Se han realizado evaluaciones de riesgo de polio y/o sarampión/rubéola **al
+      menos una vez en los últimos 3 años,** pero **no de acuerdo con la metodología
+      de las guías de la OPS/OMS.**
+    - '**Se han realizado evaluaciones de riesgo de Polio o sarampión/rubéola al menos
+      una vez** en los últimos 3 años **de acuerdo con la metodología de las guías
+      de la OPS/OMS.**'
+    - Se han realizado evaluaciones de riesgo de Polio y sarampión/rubéola **al menos
+      una vez en el** últimos 3 años **de acuerdo con la metodología de las guías
+      de la OPS/OMS.**
+    - '**Se han realizado evaluaciones de riesgo de Polio y sarampión/rubéola anualmente**
+      en los últimos 3 años de acuerdo **con la metodología de las guías de la OPS/OMS.**'
+  documentos_referencia: Herramienta de evaluación de riesgos https://iris.paho.org/handle/10665.2/56915#:~:text=The%20risk%20is%20assessed%20as,was%20based%20on%20expert%20consensus.
+- id: N-0040
+  componente: C04
+  subcomponente: N-C04-S03
+  orden: 40
+  pregunta: Los Equipos de Respuesta Rápida (ERR) nacionales, provinciales y distritales
+    recibieron capacitación en los últimos 3 años y están disponibles a nivel provincial/departamental/estatal
+    y/o distrital/municipal para hacer frente a brotes de sarampión, rubéola, polio
+    y otras EPV.
+  descriptores:
+    - El país no tiene **ERR entrenados** para hacer frente a brotes de sarampión,
+      rubéola, polio y otras EPV.
+    - El país **tiene ERR solo a nivel nacional pero no han sido capacitados en los
+      últimos tres años** para hacer frente a los brotes de sarampión, rubéola, polio
+      y otras EPV.
+    - El país sólo tiene **un ERR a nivel nacional que ha sido capacitado en los últimos
+      tres años** para hacer frente a los brotes de sarampión, rubéola, polio y otras
+      EPV.
+    - El país **cuenta con ERR a nivel Nacional y algunos a nivel Provincial/Departamental/Estatal
+      y/o Distrital/Municipal que han sido capacitados en los últimos tres años**
+      para hacer frente a los brotes de sarampión, rubéola, polio y otras EPV.
+    - El país **cuenta con ERR a nivel Nacional y al menos uno para cada nivel Provincial/
+      Departamental/Estatal y Distrital/ Municipal, y fueron capacitados y monitoreados
+      en los últimos tres años** para hacer frente a los brotes de sarampión, rubéola,
+      polio y otras EPV.
+  documentos_referencia: https://www.paho.org/es/documentos/marco-regional-de-monitoreo-y-re-verificacion-contra-el-sarampion-rubeola-y-rubeola-congenital
+- id: N-0041
+  componente: C04
+  subcomponente: N-C04-S03
+  orden: 41
+  pregunta: El país cuenta con un formulario de notificación/investigación epidemiológica
+    del sarampión.
+  descriptores:
+    - El país **no tiene un formulario específico** para la vigilancia del sarampión
+    - El país **tiene un formulario de vigilancia específico** para el sarampión con
+      todas las variables y **está disponible en papel, pero los registros no están
+      consolidados en ningún nivel.**
+    - El país **tiene un formulario de vigilancia específico** para el sarampión con
+      todas las variables, **pero sólo está disponible en papel en los establecimientos
+      de salud y está consolidado en papel a nivel provincial/departamental/estatal
+      y municipal/distrital.**
+    - El país **tiene un formulario de vigilancia específico** para el sarampión con
+      todas las variables, pero **solo está disponible en papel en los establecimientos
+      de salud y se consolida online a nivel provincial/departamental/estatal y municipal/distrital.**
+    - El país tiene un **formulario de vigilancia específico** para el sarampión con
+      todas las variables, **está disponible online a nivel de establecimiento de
+      salud y consolidado en línea en todos los niveles.**
+  documentos_referencia: https://www.paho.org/es/documentos/formulario-de-investigación-de-caso-measlesrubella
+- id: N-0042
+  componente: C05
+  subcomponente: N-C05-S01
+  orden: 42
+  pregunta: El país compra dosis e insumos de vacunas con recursos propios nacionales
+  descriptores:
+    - El país **compra todo** dosis de vacunas e insumos de vacunación **través de
+      recursos externos.**
+    - El país **compra menos del 50%** de dosis de vacunas e insumos de vacunación
+      sus propios recursos nacionales.
+    - '**El país compra entre el 51% y el 74%** de dosis de vacunase insumos de vacunación
+      **con sus propios recursos nacionales.**'
+    - '**El país compra entre el 75% y el 99%** de dosis de vacunas e insumos de vacunación
+      **con sus propios recursos nacionales**'
+    - '**El país compra el 100%.** de dosis de vacunase insumos de vacunación **con
+      sus propios recursos nacionales**'
+  documentos_referencia: https://www.who.int/teams/immunization-vaccines-and-biologicals/vaccine-access/planning-and-financing/guidance-and-tools
+- id: N-0043
+  componente: C05
+  subcomponente: N-C05-S01
+  orden: 43
+  pregunta: |-
+    El presupuesto nacional incluye una línea presupuestaria específica que:
+    - Garantiza la asignación de recursos para todos los componentes del PAI durante los próximos 5 años
+    - Permite la asignación de recursos suplementarios si es necesario.
+    - Permite la asignación de recursos suplementarios en caso de emergencia
+  descriptores:
+    - El presupuesto nacional **no incluye una línea presupuestaria específica para
+      el PAI.**
+    - El presupuesto nacional **no incluye una línea presupuestaria específica** para
+      el PAI, pero **existe un mecanismo para asignar recursos si fuera necesario**.
+    - '**El presupuesto nacional incluye una línea presupuestaria específica para
+      el PAI**, pero **no hay ningún mecanismo para asignar recursos suplementarios
+      si fuera necesario.**'
+    - El presupuesto nacional **incluye una línea presupuestaria específica para el
+      PAI**, y hay un **mecanismo establecido para asignar recursos suplementarios
+      si fuera necesario**. Sin embargo, **no existe ningún mecanismo para asignar
+      recursos suplementarios en caso de emergencia.**
+    - El presupuesto nacional **incluye una línea presupuestaria específica para el
+      PAI,** **existe un mecanismo para asignar recursos suplementarios** si fuera
+      necesario, y **existe un mecanismo para asignar recursos suplementarios en caso
+      de emergencia.**
+  documentos_referencia: https://www.who.int/teams/immunization-vaccines-and-biologicals/vaccine-access/planning-and-financing/guidance-and-tools
+- id: N-0044
+  componente: C05
+  subcomponente: N-C05-S01
+  orden: 44
+  pregunta: 'El nivel nacional cuenta con un proceso de planificación y seguimiento
+    para liberar fondos y adquirir insumos del PAI durante el presente año fiscal.
+    Por ejemplo: adquisición de vacunas, incluida la compra de nuevas vacunas, jeringas,
+    equipo de transporte, comunicación, viáticos, fondos para envío o recursos de
+    procesamiento de muestras, gastos operativos y supervisión/mantenimiento de la
+    cadena de frío.'
+  descriptores:
+    - El nivel nacional **no tiene un proceso de planificación y seguimiento para
+      liberar fondos** y adquirir suministros del PAI durante el año fiscal en curso.
+    - El nivel nacional **está desarrollando un proceso de planificación y seguimiento**
+      para liberar fondos y adquirir suministros del PAI durante el año fiscal en
+      curso.
+    - El nivel nacional d**esarrolló un proceso de planificación y seguimiento** para
+      liberar fondos y adquirir suministros del PAI durante el año fiscal en curso,
+      pero **aún no lo ha implementado.**
+    - El nivel nacional desarrolló e implementó un proceso de planificación para liberar
+      fondos y adquirir suministros del PAI durante el año fiscal en curso, pero **el
+      mecanismo de seguimiento aún no se ha implementado**
+    - El nivel nacional desarrolló e **implementó un proceso de planificación y seguimiento**
+      para liberar fondos y adquirir suministros del PAI durante el año fiscal en
+      curso.
+  documentos_referencia: https://www.who.int/teams/immunization-vaccines-and-biologicals/vaccine-access/planning-and-financing/guidance-and-tools
+- id: N-0045
+  componente: C05
+  subcomponente: N-C05-S01
+  orden: 45
+  pregunta: El PAI nacional informa sus necesidades de financiación anuales al Ministerio
+    de Salud. El Ministerio de Salud incluye esta solicitud en su solicitud de presupuesto
+    general presentada al Ministerio de Hacienda.
+  descriptores:
+    - El Ministerio de Salud **no incluye ninguna necesidad de financiación para el
+      PAI nacional** en su solicitud de presupuesto general al Ministerio de Hacienda.
+    - '**Se presentan las necesidades anuales** del programa de vacunación por el
+      Ministerio de Salud **sin aportes del PAI naciona**l.'
+    - Hay **comunicación entre el PAI nacional y el Ministerio de Salud** sobre las
+      necesidades de financiación del programa de vacunación, **pero ocurre sólo durante
+      el desarrollo del plan plurianual.**
+    - '**Hay comunicación entre el PAI nacional y el Ministerio de Salud sobre las
+      necesidades de financiación** anual del programa de inmunización, pero l**a
+      comunicación es informal.**'
+    - Existe comunicación oficial entre el PAI nacional y el Ministerio de Salud respecto
+      a las necesidades de financiamiento del programa de inmunización y **esta petición
+      está incluida en la solicitud de presupuesto general presentada al Ministerio
+      de Hacienda.**
+  documentos_referencia: https://www.who.int/teams/immunization-vaccines-and-biologicals/vaccine-access/planning-and-financing/guidance-and-tools
+- id: N-0046
+  componente: C05
+  subcomponente: N-C05-S01
+  orden: 46
+  pregunta: Actualmente hay fondos disponibles para comprar dosis e insumos para vacunación
+    contra la COVID-19 (teniendo en cuenta el cambio en el calendario de vacunación),
+    así como para financiar operaciones de vacunación contra la COVID-19.
+  descriptores:
+    - Actualmente, **no hay fondos** disponibles actualmente para comprar dosis e
+      insumos para vacunación contra la COVID-19, o para financiar operaciones de
+      vacunación contra COVID-19.
+    - Actualmente, **hay financiación parcia**l **disponible** para adquirir dosis
+      e insumos para vacunación contra la COVID-19, así como para financiar operaciones
+      de vacunación contra el COVID-19 durante l**os próximos 6 meses.**
+    - Actualmente, **la financiación completa está disponible** para adquirir dosis
+      de vacuna contra el COVID-19 y material inyectable, así como para financiar
+      operaciones de vacunación contra el COVID-19 **durante los próximos 6 meses.**
+    - Actualmente, **hay financiación parcial disponible** para adquirir dosis e insumos
+      para vacunación contra la COVID-19, así como para financiar operaciones de vacunación
+      contra el COVID-19 durante **los próximos 12 meses.**
+    - Actualmente, **la financiación completa está actualmente disponible** para adquirir
+      dosis e insumos para vacunación contra la COVID-19 así como para financiar operaciones
+      de vacunación contra el COVID-19 **durante los próximos 12 meses.**
+- id: N-0047
+  componente: C05
+  subcomponente: N-C05-S02
+  orden: 47
+  pregunta: |-
+    El PAI cuenta con un equipo técnico y de apoyo cualificado que cubre puestos a nivel nacional para todos los componentes del programa:
+    1. Planificación y organización
+    2. Vigilancia epidemiológica
+    3. Laboratorio
+    4. Capacitación y supervisión
+    5. Cadena de Frío
+    6. Sistemas de Información
+    7. Vacuna Seguridad
+    8. Oferta de vacunas
+    9. Comunicación social y generación de demanda
+    10. Evaluación, valoración de riesgos e Investigación
+    Nota: es posible que un recurso humano realice más de una función laboral.
+  descriptores:
+    - El PAI tiene un **déficit de recursos humanos en todos los componentes del PAI**
+      a nivel nacional.
+    - El PAI cuenta con un déficit de recursos humanos en 8 o más componentes a nivel
+      nacional.
+    - El PAI tiene un **déficit** de recursos humanos de **5 a 7 componentes a nivel
+      nacional.**
+    - El PAI tiene un déficit de recursos humanos **de 1 a 4 componentes a nivel nacional.**
+    - El PAI no tiene **déficit de recursos humanos en ningún componente** a nivel
+      nacional.
+  documentos_referencia: Línea estratégica 5 https://www.paho.org/es/documentos/ce16814-reinvigorating-immunization-public-good-universal-health
+- id: N-0048
+  componente: C05
+  subcomponente: N-C05-S02
+  orden: 48
+  pregunta: Existen estrategias para abordar la falta de recursos humanos suficientes
+    para la implementación de todos los componentes del PAI.
+  descriptores:
+    - '**No hay estrategias implementadas** para abordar la falta de recursos humanos
+      suficientes para el PAI.'
+    - Existe una **estrategia actual** para abordar la falta de recursos humanos suficientes
+      para el PAI **que implica el despliegue de personal de otros departamentos fuera
+      del programa de inmunización.**
+    - Existe una **estrategia actual** para abordar la falta de recursos humanos suficientes
+      para el PAI que **implica la contratación de personal de contingencia para las
+      operaciones del PAI.**
+    - '**Los recursos humanos actuales son suficientes** para la implementación de
+      todos los componentes del PAI, **pero el reclutamiento y la retención son un
+      desafío y no existe una estrategia para superar la insuficiencia de recursos
+      humanos en caso de necesidad.**'
+    - '**Los recursos humanos actuales son suficientes.** para la implementación de
+      todos los componentes del PAI, **la contratación y retención de recursos humanos
+      está asegurada y existe una estrategia para superar la insuficiencia de recursos
+      humanos en caso de necesidad.**'
+  documentos_referencia: '-'
+- id: N-0049
+  componente: C05
+  subcomponente: N-C05-S02
+  orden: 49
+  pregunta: El PAI nacional cuenta con un plan de recursos humanos
+  descriptores:
+    - El PAI nacional **no tiene un plan de recursos humanos**
+    - El plan de recursos humanos del PAI nacional **está en desarrollo**
+    - El plan de recursos humanos del PAI nacional **ha sido desarrollado, pero no
+      ha sido difundido**
+    - El plan de recursos humanos del PAI nacional **ha sido desarrollado, difundido
+      y parcialmente implementado**
+    - El plan de recursos humanos del PAI nacional **se ha implementado plenamente
+      y se supervisa sistemáticamente**
+- id: N-0050
+  componente: C06
+  subcomponente: N-C06-S01
+  orden: 50
+  pregunta: Existe un plan nacional de capacitación anual que incluye todos los componentes
+    del PAI.
+  descriptores:
+    - '**No hay un plan nacional de formación anual** que incluye todos los componentes
+      del PAI, pero se han desarrollado e implementado algunos materiales de capacitación.'
+    - Un plan nacional anual de formación está **en desarrollo.**
+    - Existe un plan nacional de capacitación anual que **incluye todos los componentes
+      del PAI y su difusión está en proceso.**
+    - Existe un plan nacional de capacitación anual que incluye todos los componentes
+      del PAI y **se implementa parcialmente en todo el país.**
+    - Existe un plan nacional de capacitación anual que incluye todos los componentes
+      del PAI, **está plenamente implementado en todo el país y es monitoreado.**
+  documentos_referencia: OMS - guía práctica para el personal de saludhttps://iris.who.int/bitstream/handle/10665/193412/9789241549097_eng.pdf?sequence=1
+    OMS - Manual sobre AEFIhttps://iris.who.int/bitstream/handle/10665/206144/9789241507769_eng.pdf?sequence=1
+    8 módulos para capacitaciones de MLM:https://www.who.int/teams/immunization-vaccines-and-biologicals/essential-programme-on-immunization/training/general
+- id: N-0051
+  componente: C06
+  subcomponente: N-C06-S01
+  orden: 51
+  pregunta: |-
+    El plan nacional de capacitación anual incluye lo siguiente:
+    1.- Todos los componentes del PAI
+    2.- Procedimientos operativos estándar (POE) y directrices actualizadas
+    3. Principios de aprendizaje de adultos
+    4. Herramientas para la evaluación de la capacitación.
+  descriptores:
+    - El nivel nacional **no cuenta con un plan nacional de capacitación anual**
+    - Existe un plan nacional de capacitación anual que cumple **sólo 1 de los 4 criterios**
+    - Existe un plan nacional de capacitación anual que cumple únicamente **2 de los
+      4 criterios**
+    - Existe un plan nacional de capacitación anual que cumple únicamente **3 de los
+      4 criterios**
+    - Existe un plan nacional de capacitación anual que cumple **todos los criterios
+      y se monitorea su implementación**
+- id: N-0052
+  componente: C06
+  subcomponente: N-C06-S01
+  orden: 52
+  pregunta: Existe un plan de capacitación para los gerentes del PAI y el personal
+    de campo para introducir nuevas vacunas en el programa de vacunación de rutina.
+    La capacitación está alineada con las directrices técnicas para cada nueva vacuna
+    y se abordan todos los componentes del PAI (excluidas las vacunas COVID-19).
+  descriptores:
+    - '**No hay un plan de capacitación** para la introducción de nuevas vacunas en
+      el programa de vacunación de rutina.'
+    - '**No hay plan de capacitación** para la introducción de nuevas vacunas en el
+      programa de vacunación de rutina, **pero se han compartido las directrices técnicas
+      para cada nueva vacuna**'
+    - '**No hay plan de capacitación** para la introducción de nuevas vacunas en el
+      programa de vacunación de rutina, **pero se desarrollan pautas de capacitación
+      operativa para introducir cada nueva vacuna.**'
+    - '**Hay un plan de capacitación** para la introducción de nuevas vacunas en el
+      programa de vacunación de rutina, **con directrices de formación operativa**
+      para introducir cada nueva vacuna. **Sin embargo, el plan no incluye todos los
+      componentes del PAI.**'
+    - '**Hay un plan de capacitación.** para la introducción de nuevas vacunas en
+      el programa de vacunación de rutina,**con guía de capacitación operativa** para
+      introducir cada nueva vacuna. **El plan de capacitación y lineamientos operativos
+      incluyen todos los componentes del PAI**, **se implementan y se monitorea su
+      implementación.**'
+- id: N-0053
+  componente: C06
+  subcomponente: N-C06-S01
+  orden: 53
+  pregunta: En los últimos 12 meses se han realizado capacitaciones a nivel provincial/Departamental/estatal
+    sobre la administración de las vacunas del programa regular, incluidas las vacunas
+    COVID-19.
+  descriptores:
+    - El nivel Provincial/ Departamental/ Estatal **no recibió capacitación** sobre
+      la administración de las vacunas del programa regular, incluidas las vacunas
+      COVID-19 durante los últimos 12 meses.
+    - '**Menos del 25%** de las Provincias/ Departamentos/Estados **han sido capacitados**
+      sobre la administración de las vacunas del programa regular, incluidas las vacunas
+      COVID-19 durante los últimos 12 meses.'
+    - '**Entre el 25% y el 50%** de las Provincias/ Departamentos/Estados **han sido
+      capacitados** sobre administración de las vacunas del programa regular, incluidas
+      las vacunas COVID-19 durante los últimos 12 meses.'
+    - '**Entre el 50% y el 75%** de las Provincias/ Departamentos/ Estados **han sido
+      capacitados** sobre la administración de las vacunas del programa regular, incluidas
+      las vacunas COVID-19 durante los últimos 12 meses.'
+    - '**Más del 75%** de las Provincias/ Departamentos/Estados **han sido capacitados**
+      sobre la administración de las vacunas del programa regular, incluidas las vacunas
+      COVID-19 durante los últimos 12 meses.'
+- id: N-0054
+  componente: C06
+  subcomponente: N-C06-S02
+  orden: 54
+  pregunta: Existe un plan de supervisión a nivel nacional para monitorear las actividades
+    del PAI a nivel Provincial/Departamental/Estatal, que incluye calendarios de actividades,
+    lineamientos y plantillas para informes.
+  descriptores:
+    - No existe un plan de supervisión a nivel nacional
+    - Un plan de supervisión a nivel nacional está **en desarrollo**
+    - Un plan de supervisión a nivel nacional **ha sido desarrollado, pero no implementado**
+    - Se ha desarrollado un plan de supervisión a nivel nacional y **se ha implementado
+      parcialmente en el país**
+    - Se ha desarrollado un plan de supervisión a nivel nacional, **está plenamente
+      implementado en el país y es monitoreado.**
+- id: N-0055
+  componente: C06
+  subcomponente: N-C06-S02
+  orden: 55
+  pregunta: El nivel nacional ha realizado visitas de supervisión de apoyo del programa
+    de vacunación de rutina, incluyendo operaciones de vacunación COVID-19, a nivel
+    provincial/ departamental/ estatal en los últimos 12 meses, brindando retroalimentación
+    y recomendaciones prácticas.
+  descriptores:
+    - '**No se han realizado** visitas de supervisión de apoyo durante los últimos
+      12 meses'
+    - '**Se realizaron** visitas de supervisión de apoyo del programa de vacunación
+      de rutina, incluyendo operaciones de vacunación COVID-19, de manera **contingente**
+      en los últimos 12 meses'
+    - '**Se realizaron** visitas de supervisión de apoyo del programa de vacunación
+      de rutina, incluyendo operaciones de vacunación COVID-19, en los últimos 12
+      meses, pero la **implementación en todo el país fue parcial.**'
+    - '**Se realizaron** visitas de supervisión de apoyo del programa de vacunación
+      de rutina, incluyendo operaciones de vacunación COVID-19, en todo el país en
+      los últimos 12 meses, **pero las recomendaciones no se implementan regularmente.**'
+    - '**Se realizaron** visitas de supervisión de apoyo del programa de vacunación
+      de rutina, incluyendo operaciones de vacunación COVID-19, en todo el país en
+      los últimos 12 meses, **y las recomendaciones se han implementado y monitoreado
+      periódicament**e.'
+  documentos_referencia: https://iris.paho.org/bitstream/handle/10665.2/51819/9275325456_mod5_spa.pdf?sequence=1&isAllowed=y
+- id: N-0056
+  componente: C07
+  subcomponente: N-C07-S01
+  orden: 56
+  pregunta: 'El sistema de información de vacunación cuenta con normas y lineamientos
+    actualizados para su organización y funcionamiento (ejemplo: herramientas de registro
+    y presentación de informes, diagrama de flujo de información, niveles, periodicidad,
+    retroalimentación).'
+  descriptores:
+    - No hay normas ni directrices.
+    - Las normas o directrices **están en desarrollo** o en el **proceso de actualización.**
+    - Las normas o directrices **han sido desarrolladas, pero no implementadas.**
+    - Las normas y directrices **están parcialmente implementados en el país.**
+    - Las normas y directrices **están plenamente implementados en el país.**
+- id: N-0057
+  componente: C07
+  subcomponente: N-C07-S01
+  orden: 57
+  pregunta: Existe un registro de vacunación a todos los niveles para monitorear la
+    cobertura de vacunación.
+  descriptores:
+    - Está disponible el registro de vacunación **no nominal en papel** y l**os datos
+      se consolidan mensualmente en papel.**
+    - Está disponible el **registro nominal de vacunación en papel** y **los datos
+      se consolidan mensualmente en papel.**
+    - Existe un sistema electrónico de información del registro nominal de vacunación**,
+      pero no interopera ni comparte datos con otros sistemas de información de registros
+      de vacunación.**
+    - Existe sistema electrónico de información de registro nominal de vacunació**n**,
+      **interopera o comparte datos con otros sistemas de información de registros
+      de vacunación.** Pero **no interopera con otros sistemas de información (por
+      ejemplo, registro civil, registros médicos electrónicos, etc.).**
+    - Existe un sistema electrónico de información nominal de registros de vacunación
+      que **interopera o comparte datos con otros sistemas de información de registros
+      de vacunación y otros sistemas de información de salud.**
+  documentos_referencia: Consideraciones prácticas para el Registro Electrónico de
+    Vacunaciónhttps://iris.paho.org/handle/10665.2/34865
+- id: N-0058
+  componente: C07
+  subcomponente: N-C07-S01
+  orden: 58
+  pregunta: Todos los niveles realizan un diagnóstico anual de la infraestructura
+    de Tecnologías de la Información y las Comunicaciones (TIC). (Este diagnóstico
+    es para verificar la disponibilidad de un inventario de TIC en funcionamiento,
+    por ejemplo, computadoras, impresoras, hardware, software, Internet, etc. Todo
+    lo necesario para que el sistema funcione)
+  descriptores:
+    - '**No hay diagnóstico** de la infraestructura de servicios TIC en ningún nivel.'
+    - Hay **un diagnóstico obsoleto en todos los niveles.** O **un diagnóstico reciente
+      se realizó solo parcialmente en todos los niveles.**
+    - El diagnostico **se llevó a cabo íntegramente a nivel nacional** y se actualiza
+      anualmente.
+    - El diagnóstico fue **llevado a cabo en su totalidad hasta el nivel provincial/departamental/estatal**
+      y se actualiza anualmente.
+    - El diagnóstico **se lleva a cabo íntegramente en todos los niveles y se actualiza
+      anualmente.**
+- id: N-0059
+  componente: C07
+  subcomponente: N-C07-S01
+  orden: 59
+  pregunta: El registro de vacunación contra COVID-19 está integrado al sistema de
+    registro de vacunación de rutina
+  descriptores:
+    - '**Hay un sistema de registro separado** para la vacunación contra la COVID-19
+      y la inmunización de rutina.'
+    - '**El plan de integración** de registros de vacunación COVID-19 al sistema de
+      registro de vacunación de rutina **se está desarrollando**'
+    - Los registros de vacunación COVID-19 y el sistema de registro de vacunación
+      de rutina **están integrados, pero en papel**
+    - Los registro de vacunación de la COVID-19 y de la vacunación de rutina **cuentan
+      con sistemas electrónicos del registro nominal de vacunación, fueron desarrollados,
+      están integrados o interoperan entre sí, y se encuentran en fase piloto.**
+    - Los registro de vacunación de la COVID-19 y de la vacunación de rutina **cuentan
+      con sistemas electrónicos del registro nominal de vacunación, fueron desarrollados,
+      están integrados o interoperan entre sí, están disponible en todos los niveles
+      y son monitoreados**
+- id: N-0060
+  componente: C07
+  subcomponente: N-C07-S02
+  orden: 60
+  pregunta: |-
+    El nivel nacional realiza y utiliza de manera rutinaria los siguientes análisis para priorizar las actividades de manera oportuna:
+    1. Análisis para medir la cobertura de vacunación
+    2. Análisis para identificar posibles brechas en la cobertura de vacunación.
+  descriptores:
+    - El nivel nacional **no realiza ninguno de los dos análisis.**
+    - El nivel nacional **realiza al menos uno** de estos análisis, **pero no se hacen
+      a tiempo y no utilizan herramientas estandarizadas.**
+    - El nivel nacional **realiza ambos** análisis y **utiliza herramientas estandarizadas
+      para ello, pero no se hacen a tiempo.**
+    - El nivel nacional **realiza ambos** estos análisis **de manera oportuna y utiliza
+      herramientas estandarizadas para ello.**
+    - El nivel nacional **realiza ambos** análisis en el momento oportuno y utiliza
+      herramientas estandarizadas para ello. **Los resultados se utilizan para identificar
+      áreas específicas de intervención.**
+  documentos_referencia: Metodología para calcular la cobertura del VPH https://iris.paho.org/bitstream/handle/10665.2/51664/9789275121511_eng.pdf?sequence=1&isAllowed=y
+- id: N-0061
+  componente: C07
+  subcomponente: N-C07-S02
+  orden: 61
+  pregunta: Anualmente se realizan análisis de equidad de la cobertura de vacunación
+    por variables como sexo, nivel económico del hogar, rural/urbano, grupo étnico/religioso,
+    etc.
+  descriptores:
+    - El PAI **no tiene acceso a ninguna de estas variables** para realizar el análisis
+      de equidad de cobertura.
+    - El PAI tiene **acceso a algunas de estas variables,** pero **no realiza análisis
+      de equidad de cobertura.**
+    - El PAI **tiene acceso a algunas de estas variables** y realiza **análisis de
+      forma contingente.**
+    - El PAI tiene **acceso a algunas** de estas variables y **realiza análisis anuales
+      sistemáticos,** pero **puede o no utilizar los datos para la toma de decisiones.**
+    - El PAI tiene **acceso a todas las variables, realiza análisis anuales sistemáticos
+      y utiliza los datos para la toma de decisiones.**
+- id: N-0062
+  componente: C07
+  subcomponente: N-C07-S02
+  orden: 62
+  pregunta: |-
+    Al menos el 80% de los establecimientos de salud que realizan vacunación (privados y públicos) presentaron oportunamente los informes mensuales de vacunación para los siguientes períodos:
+    - el año en curso hasta el momento de esta autoevaluación
+    - los 12 meses del anterior año (si cuenta con Cartilla Nominal de Vacunación electrónica, podrá generar un reporte de vacunación mensual por establecimiento de salud).
+  descriptores:
+    - '**No hay informes de vacunación disponibles de** los últimos 12 meses'
+    - '**En la fecha límite, los informes están disponibles para <25% de los establecimientos
+      de salud** para el año en curso (hasta el mes más reciente). **Para el año anterior,
+      los datos no se cerraron por lo que no hay informes disponibles.**'
+    - '**En la fecha límite, los informes están disponibles para entre el 25% y el
+      50% de los establecimientos de salud** para el año en curso (hasta el mes más
+      reciente). **Para el año anterior, los datos no se cerraron por lo que no hay
+      informes disponibles.**'
+    - '**En la fecha límite, los informes están disponibles entre el 51% y el 79%**
+      de los establecimientos de salud para el año en curso (hasta el mes más reciente).
+      **Para el año anterior, los datos fueron cerrados y los informes están disponibles.**'
+    - '**En la fecha límite, los informes están disponibles para más del 80 %** de
+      los establecimientos de salud para el año en curso (hasta el mes más reciente).
+      **Para el año anterior, los datos fueron cerrados y los informes están disponibles
+      y evaluados**'
+- id: N-0063
+  componente: C07
+  subcomponente: N-C07-S02
+  orden: 63
+  pregunta: Se realizan evaluaciones de la calidad de los datos una vez cada cinco
+    años para revisar la calidad de los datos del sistema de información sobre vacunación
+    (incluidos los datos de COVID-19).
+  descriptores:
+    - '**No se ha realizado una evaluación** de la calidad de los datos.'
+    - Una evaluación de la calidad de los datos **se completó hace más de 5 años.**
+    - Una evaluación de la calidad de los datos **se completó en los últimos 5 años,
+      pero la implementación de las recomendaciones no fue monitoreada**
+    - Una evaluación de la calidad de los datos **se completó en los últimos 5 años
+      y se supervisó la implementación de las recomendaciones**
+    - Se realizan evaluaciones de calidad de datos **sistemáticamente cada cinco años
+      como parte de la práctica estándar y se supervisa la implementación de las recomendaciones.**
+  documentos_referencia: https://www.paho.org/es/documentos/herramientas-de-monitoreo-cobertura-intervenciones-integradas-de-salud-publica-vacunacion-yCapítulo
+    4 - calidad de los datos
+- id: N-0064
+  componente: C08
+  subcomponente: N-C08-S01
+  orden: 64
+  pregunta: Se encuentran disponibles normas y directrices para la organización y
+    gestión de las operaciones de la cadena de frío que han sido actualizadas en los
+    últimos 3 años.
+  descriptores:
+    - '**No están disponibles** las normas y directrices para la organización y gestión
+      de operaciones de la cadena de frío.'
+    - Las normas y directrices **están en desarrollo o se están actualizando.**
+    - Las normas y directrices **han sido aprobadas. La difusión y la implementación
+      están en proceso.**
+    - Las normas y directrices están **parcialmente implementadas en el país.**
+    - Las normas y directrices están **plenamente implementadas en el país y su implementación
+      es monitoreada.**
+  documentos_referencia: Directrices para la cadena de frío:https://www.who.int/docs/default-source/searo/india/publications/immunization-handbook-107-198-part2.pdf
+- id: N-0065
+  componente: C08
+  subcomponente: N-C08-S01
+  orden: 65
+  pregunta: 'Se actualizó el inventario de la cadena de frío en todos los niveles
+    para el presente año (todos los niveles: nacional, Provincial/Departamental/Estatal,
+    Municipal/Distrito/Local).'
+  descriptores:
+    - No hay **un inventario de cadena de frío.**
+    - Hay un inventario **pero no esta actualizado.**
+    - El inventario está d**isponible y actualizado pero sólo a nivel nacional.**
+    - El inventario está disponible y se mantiene actualizado, pero **sólo hasta el
+      nivel Provincial/Departamental/Estatal**
+    - El inventario está disponible y **actualizado a todos los niveles**
+  documentos_referencia: Página 104, breve información sobre qué incluir en el inventario:https://www.who.int/docs/default-source/searo/india/publications/immunization-handbook-107-198-part2.pdf
+- id: N-0066
+  componente: C08
+  subcomponente: N-C08-S01
+  orden: 66
+  pregunta: 'Existe un plan financiado de mantenimiento y reposición de equipos para
+    el año en curso para todos los niveles. (todos los niveles: nacional, Provincial/Departamental/Estatal,
+    Municipal/Distrito/Local)'
+  descriptores:
+    - No hay **un plan de mantenimiento y reposición de equipos**.
+    - Existe un plan de mantenimiento y reposición, **pero no está actualizado.**
+    - Hay un plan actualizado de mantenimiento y reposición **pero no está financiado.**
+    - Hay un plan actualizado de mantenimiento y reposición con **posibles fuentes
+      de financiación para cubrir las brechas identificadas.**
+    - Existe un plan de mantenimiento y reposición **que está financiado para el año
+      en curso.**
+  documentos_referencia: Página 104, breves instrucciones de mantenimientohttps://www.who.int/docs/default-source/searo/india/publications/immunization-handbook-107-198-part2.pdf
+- id: N-0067
+  componente: C08
+  subcomponente: N-C08-S01
+  orden: 67
+  pregunta: |-
+    Para las vacunas que requieren almacenamiento a temperatura ultrabaja (UBT), el país:
+    1.- Dispone de equipo UBT (-80°C) con espacio suficiente para el almacenamiento de vacunas.
+    2.- Cuenta con equipos para el traslado de vacunas UBT.
+    3.- Existe un manual o reglamento para los procedimientos de traslado y almacenamiento
+    4.- Existe capacidad de almacenamiento a nivel Provincial/Departamental/Estatal.
+  descriptores:
+    - Sin capacidad de almacenamiento y traslado de vacunas UBT.
+    - Cumple **1 de los 4 criterios.**
+    - Cumple **2 de los 4 criterios.**
+    - Cumple **3 de los 4 criterios.**
+    - Cumple los **4 criterios.**
+- id: N-0068
+  componente: C08
+  subcomponente: N-C08-S02
+  orden: 68
+  pregunta: |-
+    Existe un sistema de información (electrónico o en papel) que registra la gestión de vacunas e insumos y otros inventarios auxiliares en todos los niveles. Contiene al menos las siguientes variables críticas para la gestión del inventario:
+    - Vacuna/diluyente:
+    1. Tipo de vacuna
+    2. Presentación de la vacuna (por ejemplo, líquida, sólida, monodosis, multidosis, etc.)
+    3. Número de lote
+    4. Fabricante
+    5. Fecha de vencimiento
+    - Jeringas:
+    6. Tipo de jeringa
+    7. Fecha de vencimiento.
+    8. Presentación de la jeringa
+    - Alertas:
+    9. Cuando las vacunas, diluyentes y jeringas están llegando a su fecha de vencimiento.
+    10. Cuando las vacunas, diluyentes y jeringas están llegando a su stock mínimo de seguridad
+  descriptores:
+    - No hay **ningún sistema** de registro para el control y manejo de inventarios
+      de vacunas, jeringas e insumos.
+    - Hay un **sistema de información electrónica, que** contiene de **1 a 3 variables
+      críticas** para la gestión de inventario. O hay un **sistema de información
+      manual** que contiene **1 a 5 variables críticas** para la gestión de inventario.
+    - |-
+      Hay un **sistema de información electrónica que** contiene **de 4 a 6 variables críticas** para la gestión de inventario.
+
+      O hay un sistema **información manual** que contiene **de 6 a 9 variables críticas** para la gestión de inventario.
+    - |-
+      Hay un **sistema de información electrónica** que contiene de **7 a 9 variables críticas** para la gestión de inventario.
+
+      O hay un **sistema de información manual** que contiene **las 10 variables críticas** para la gestión de inventario.
+    - Hay un **sistema de información electrónica** que contiene **las 10 variables
+      críticas** para la gestión de inventario.
+  documentos_referencia: Página 120 (Sistema Nacional de Información para la Gestión
+    de la Cadena de Frío (NCCMIS)https://www.who.int/docs/default-source/searo/india/publications/immunization-handbook-107-198-part2.pdf
+- id: N-0069
+  componente: C08
+  subcomponente: N-C08-S02
+  orden: 69
+  pregunta: |-
+    Existe un proceso para distribuir vacunas y suministros desde el nivel nacional a todos los niveles y cumple con los siguientes criterios:
+    1. El almacén principal tiene una cámara frigorífica (WIC) con temperatura entre +2 °C y 8 °C. y una cámara de congelación con temperatura entre -15°C y -25°C.
+    2. Las vacunas se transportan al almacén estatal en camionetas refrigeradas o aisladas con temperaturas de +2°C a 8° C y -15°C a -25°C 3. El almacén estatal tiene una cámara frigorífica (WIC) con temperatura entre +2°C y 8°C y una cámara congeladora con temperatura entre -15°C y -25°C.
+    4. Las vacunas se transportan al almacén del distrito en una (s) camioneta(s) aislada(s) con temperaturas de +2°C a 8°C y de -15°C a -25°C
+    5. El almacén del distrito tiene refrigerador(es) con una temperatura entre +2°C y 8°C y congelador(es) con una temperatura entre -15°C y -25°C
+    6. Luego, las vacunas se transportan a almacén primario de centro de salud en camioneta (s) aisladas con temperaturas entre +2°C y 8°C.
+    7. El centro de atención primaria tiene refrigerador(es) con temperatura entre +2°C y 8°C
+    8. Las vacunas se transportan a los sitios de sesión en transportadores de vacunas con una temperatura entre +2°C y 8°C.
+  descriptores:
+    - '**Menos del 25%** de los territorios nacionales cumplen todos los criterios'
+    - '**Entre el 25% - 49%** de los territorios nacionales cumplen todos los criterios'
+    - '**Entre el 50% - 74%** de los territorios nacionales cumplen todos los criterios'
+    - '**Entre el 75% - 99%** de los territorios nacionales cumplen todos los criterios'
+    - '**100%** de los territorios nacionales cumplen todos los puntos de los criterios'
+  documentos_referencia: Página 83 - Figura 4.1https://www.who.int/docs/default-source/searo/india/publications/immunization-handbook-107-198-part2.pdf
+- id: N-0070
+  componente: C08
+  subcomponente: N-C08-S02
+  orden: 70
+  pregunta: |-
+    Hay evidencia de que el manejo de vacunas se incorpora en las visitas de supervisión de apoyo (usando una lista de verificación de supervisión) que revisan los siguientes elementos:
+    1. Pronóstico de vacunas
+    2. Escasez de vacunas
+    3. Utilización de vacunas
+    4. Desperdicio de vacunas.
+  descriptores:
+    - La lista de verificación de supervisión **no incluye** ninguno de estos criterios.
+    - La lista de verificación de supervisión incluye **sólo 1 de los 4 criterios.**
+    - La lista de verificación de supervisión incluye **sólo 2 de los 4 criterios.**
+    - La lista de verificación de supervisión incluye **sólo 3 de los 4 criterios.**
+    - La lista de verificación de supervisión incluye **los 4 criterios y son monitoreados**
+- id: N-0071
+  componente: C08
+  subcomponente: N-C08-S02
+  orden: 71
+  pregunta: |-
+    Se utiliza tecnología avanzada o de última generación para el monitoreo de la cadena de frío, que incluye:
+    - Alertas de reparación y mantenimiento
+    - Tiempo de inactividad del equipo
+    - Inventario de equipos
+    - Análisis de brechas de equipos de apoyo.
+  descriptores:
+    - No se utiliza tecnología avanzada para el control de la cadena de frío.
+    - Se utiliza tecnología avanzada para **sólo 1 de los 4 criterios.**
+    - Se utiliza tecnología avanzada para **sólo 2 de los 4 criterios.**
+    - Se utiliza tecnología avanzada para **sólo 3 de los 4 criterios.**
+    - Se utiliza tecnología avanzada para **los 4 criterios.**
+- id: N-0072
+  componente: C08
+  subcomponente: N-C08-S02
+  orden: 72
+  pregunta: Se dispone de recursos financieros para transporte adicional de vacunas
+    y otros insumos (contratos de transporte o combustible/conductores para vehículos
+    propios).
+  descriptores:
+    - '**No hay recursos financieros para transporte adicional** de vacunas y otros
+      suministros.'
+    - '**Están disponibles recursos financieros** para el transporte adicional de
+      vacunas y otros insumos **de manera contingente.**'
+    - '**Están disponibles recursos financieros** para transporte adicional de vacunas
+      y otros suministros **en el corto plazo (3 meses).**'
+    - Están disponibles recursos financieros para transporte adicional de vacunas
+      y otros suministros en el medio plazo (6 meses).
+    - E**stán disponibles recursos financieros** para transporte adicional de vacunas
+      y otros suministros **a largo plazo (12 meses).**
+- id: N-0073
+  componente: C08
+  subcomponente: N-C08-S02
+  orden: 73
+  pregunta: Las vacunas salen de la aduana en menos de 24 horas
+  descriptores:
+    - Las vacunas **no son liberadas** de la aduana **en menos de 24 horas.** **No
+      hay acceso a la cámara frigorífica del aeropuerto.**
+    - Hay **acceso a la cámara frigorífica** en el aeropuerto para almacenar todas
+      las vacunas **y son liberadas en un plazo de 3 a 6 meses.**
+    - Hay **acceso a la cámara frigorífica** en el aeropuerto para almacenar todas
+      las vacunas, **y son liberados de 1 a 3 meses.**
+    - Hay **acceso a la cámara frigorífica** en el aeropuerto para almacenar todas
+      las vacunas, **y son liberados en un plazo de 24 horas a 1 mes.**
+    - Las vacunas se liberan de **aduanas en menos de 24 horas.**
+  documentos_referencia: https://cdn.who.int/media/docs/default-source/immunization/supply-chain/evm-model-sop-manual-en-june-2013-compact.pdf?sfvrsn=47f505a_11&download=truehttps://www.paho.org/es/file/70182/download?token=VCh2KZ4t
+    https://www.paho.org/es/file/35199/download?token=h98HAlsB#:~:text=VSSM%20is%20a%20computer%20tool,vaccines%20and%20other%20
+    related%20supplies
+- id: N-0074
+  componente: C09
+  orden: 74
+  pregunta: 'Existen procedimientos documentados para programar la demanda anual de
+    vacunas, jeringas e insumos en el PAI Variables críticas: - Calendario de vacunación
+    de rutina y suplementario - Población objetivo por edad - Vacunas y dosis requeridas
+    según calendario - Cantidad de dosis requeridas (Dosis totales, desperdicio tasa
+    y factor de desperdicio) - Stock actual y stock requerido - Programa de compra
+    y entrega programado'
+  descriptores:
+    - No hay **procedimientos documentados** para programar la demanda anual de vacunas,
+      jeringas e insumos en el PAI.
+    - '**Existen procedimientos documentados** para programar la demanda anual de
+      vacunas, jeringas e insumos en el PAI, pero **no contienen todas las variables
+      críticas** para pronosticar la demanda.'
+    - Existen procedimientos documentados para programar la demanda anual de vacunas,
+      jeringas e insumos, **que contienen las variables críticas, pero no están difundidas
+      entre los niveles del PAI.**
+    - Existen procedimientos documentados para la programación de la demanda anual
+      de vacunas, jeringas e insumos **que contiene todas las variables críticas**;
+      ellos **se difunden** entre los niveles del PAI, **pero no hay validación de
+      la estimación.**
+    - Existen procedimientos documentados para programar la demanda anual de vacunas,
+      jeringas e insumos, los cuales contienen **todas las variables críticas** se
+      difunden entre los niveles del PAI, **son validados, monitoreados y actualizados
+      según sea necesario.**
+- id: N-0075
+  componente: C09
+  orden: 75
+  pregunta: (para vacunas adquiridas a través del Fondo Rotatorio de la OPS) Cuando
+    las vacunas llegan al país, el país informa al proveedor (oficina de la OPS en
+    el país) de cualquier daño en el empaque de la vacuna o de casos de vacunas que
+    se encuentran fuera del rango de temperatura dentro de los tres días posteriores
+    a su llegada.
+  descriptores:
+    - '**No se reportan detalles** al proveedor al llegar las vacunas al país.'
+    - '**Los detalles se informan informalmente** sin cumplir con los procedimientos
+      establecidos'
+    - El proveedor (oficina de país de la OPS) **es informado por escrito** de la
+      llegada de vacunas con envases dañados, o vacunas fuera del rango de temperatura,
+      **pero no se utilizan los formatos establecidos.**
+    - El proveedor (oficina de país de la OPS) **es informado dentro de 7 días** de
+      la llegada de vacunas sobre casos de envases dañados o vacunas fuera del rango
+      de temperatura, **utilizando formatos establecidos.** Sin embargo, **La información
+      proporcionada no incluye todos los detalles solicitados.**
+    - El proveedor (oficina de país de la OPS) **es informado dentro de 7 días** de
+      la llegada de la vacuna, de casos de vacunas con envases dañados o vacunas fuera
+      del rango de temperatura **utilizando los formatos establecidos**
+  documentos_referencia: Procedimientos operativos del fondo rotatorio, Página 5,
+    Punto 9 https://www3.paho.org/English/AD/FCH/IM/RF_OperatingProcedures_e.pdf
+- id: N-0076
+  componente: C09
+  orden: 76
+  pregunta: 'Las siguientes funciones básicas de la Autoridad Reguladora Nacional
+    (ANR) que se enumeran a continuación se cumplen actualmente en relación con el
+    PAI: 1. Licencia y registro de vacunas 2. Acceso a pruebas de laboratorio y/o
+    liberación de lotes 3. Autorización y seguimiento de ensayos clínicos 4. Inspección
+    periódica de fabricantes y distribuidores si se encuentran en el país 5. Control
+    sobre promoción y publicidad 6. Vigilancia poscomercialización'
+  descriptores:
+    - '**2 o menos** de las funciones básicas enumeradas se cumplen en relación con
+      el PAI.'
+    - '**Al menos 3** de las funciones básicas enumeradas se cumplen en relación con
+      el PAI.'
+    - '**Al menos 4** de las funciones básicas enumeradas se cumplen en relación con
+      el PAI.'
+    - '**Al menos 5** de las funciones básicas enumeradas se cumplen en relación con
+      el PAI.'
+    - '**Todas las funciones básicas enumeradas.** se cumplen en relación con el PAI.'
+  documentos_referencia: Las seis funciones básicas se mencionan en la pregunta 1
+    de esta guía de entrevista.https://www3.paho.org/hq/dmdocuments/2014/6-Instrument-NationalRegulatoryAuthority.pdf
+- id: N-0077
+  componente: C09
+  orden: 77
+  pregunta: Existen procedimientos reglamentarios para autorizar la introducción de
+    vacunas según la Lista de uso de emergencia (EUL) o la Precalificación (PQ) de
+    la OMS.
+  descriptores:
+    - No hay **procedimientos regulatorios** para autorizar la introducción de vacunas
+      bajo la Lista de Uso de Emergencia (EUL) o Precalificación (PQ) de la OMS.
+    - Procedimientos regulatorios para autorizar la introducción de vacunas bajo la
+      Lista de Uso de Emergencia (EUL) o Precalificación (PQ) de la OMS **existen,
+      pero no están actualizados.**
+    - Existen procedimientos regulatorios para autorizar la introducción de vacunas
+      bajo la Lista de Uso de Emergencia (EUL) o Precalificación (PQ) de la OMS. **Se
+      actualizan, pero no se siguen.**
+    - Existen procedimientos regulatorios para autorizar la introducción de vacunas
+      bajo la Lista de Uso de Emergencia (EUL) o Precalificación (PQ) de la OMS. S**e
+      actualizan y siguen, pero la vigilancia poscomercialización no es completamente
+      funcional.**
+    - Existen procedimientos regulatorios para autorizar la introducción de vacunas
+      bajo la Lista de Uso de Emergencia (EUL) o Precalificación (PQ) de la OMS. S**e
+      actualizan y siguen y la vigilancia poscomercialización es completamente funcional.**
+  documentos_referencia: 'Procedimiento de inclusión en la lista de uso de emergencia
+    de la OMS: https://cdn.who.int/media/docs/default-source/medicines/eulprocedure.pdf?sfvrsn=55fe3ab8_8&download=true'
+- id: N-0078
+  componente: C09
+  orden: 78
+  pregunta: 'Existen procedimientos documentados emitidos por la Autoridad Reguladora
+    Nacional y actualmente vigentes para la liberación de lotes de vacunas en el país.
+    Pasos para la liberación de lotes: - Verificar el cumplimiento de los resultados
+    de las pruebas reportadas en el protocolo con respecto a las especificaciones
+    de calidad aprobadas en el Registro. y/o los establecidos en la Serie de Informes
+    Técnicos de la OMS - Verificar el envío entrante, con respecto a las cantidades
+    recibidas y la información general del lote (número de lote, fecha de vencimiento,
+    etc.) y en particular las condiciones de transporte y el cumplimiento de la cadena
+    de frío - Tomar muestras, si es necesario. - Asegurarse de que la documentación
+    adjunta esté completa. - Examinar en detalle el protocolo resumido del fabricante
+    y los resultados de las pruebas de publicación. - Comprobar que el etiquetado,
+    embalaje y prospecto se ajustan a las condiciones especificadas en el Registro.
+    - Recibir y examinar el certificado de autorización NRA del fabricante).'
+  descriptores:
+    - No hay **procedimientos documentados** para la liberación de lotes de vacunas
+      en el país.
+    - '**Existen procedimientos documentados** para la liberación de lotes en el país,
+      **pero no se actualizan según las últimas directrices.**'
+    - Existen procedimientos documentados para la liberación de lotes en el país,
+      **están actualizados** según las últimas directrices **y son aprobados por la
+      ARN pero se omiten algunos pasos en el formulario**
+    - Existen procedimientos documentados para la liberación de lotes en el país,
+      se actualizan de acuerdo con las últimas directrices, son aprobadas por la ARN.
+      **Se siguen todos los pasos, pero no se controlan sistemáticamente.**
+    - Existen procedimientos documentados para la liberación de lotes en el país,
+      se actualizan de acuerdo con las últimas directrices, aprobadas por la ARN,
+      **Se siguen todos los pasos y se monitorean sistemáticamente.**
+  documentos_referencia: Directrices para la liberación independiente de lotes de
+    vacunas por parte de las autoridades reguladoras https://cdn.who.int/media/docs/default-source/biologicals/vaccine-standardization/lot-release-of-vaccines/trs_978_annex_2.pdf?sfvrsn=35394428_3&download=true
+- id: N-0079
+  componente: C10
+  orden: 79
+  pregunta: 'Durante los últimos 12 meses se realizaron reuniones nacionales de evaluación
+    y seguimiento del PAI. Las reuniones incluyeron: 1. Participación de los funcionarios
+    del PAI Provinciales/ Departamentales/ Estatales y de los socios involucrados
+    en las operaciones del PAI. 2. Discusión sobre todos los componentes del PAI 3.
+    Tasas de cobertura de vacunación y desempeño de los indicadores de vigilancia
+    de EPV. 4. Establecimiento y seguimiento del compromiso nacional y regional'
+  descriptores:
+    - '**No se realizaron reuniones de** evaluación y seguimiento del PAI nacional.'
+    - Se realizó al menos una reunión nacional de evaluación y seguimiento del PAI,
+      se incluyó **1 de los 4 elementos.**
+    - Se realizó al menos una reunión nacional de evaluación y seguimiento del PAI,
+      se incluyeron **2 de los 4 elementos.**
+    - Se realizó al menos una reunión nacional de evaluación y seguimiento del PAI,
+      se incluyeron **3 de los 4 elementos.**
+    - Se realizó al menos una reunión nacional de evaluación y seguimiento del PAI,
+      se incluyeron **los 4 elementos.**
+- id: N-0080
+  componente: C10
+  orden: 80
+  pregunta: En los últimos 5 años se ha realizado una encuesta de cobertura de vacunación.
+  descriptores:
+    - '**No hay encuesta de cobertura de vacunación** realizada hasta la fecha.'
+    - Se realizó una encuesta de cobertura de vacunación **hace más de 5 años.**
+    - Una encuesta de cobertura de vacunación **se realizó en los últimos 5 años.
+      Se identificaron áreas prioritarias, pero no fueron desarrollados planes de
+      acción.**
+    - Se realizó una encuesta de cobertura de vacunación en los últimos 5 años, se
+      difundieron los resultados y se **elaboró un plan de acción** para abordar las
+      áreas prioritarias identificadas.
+    - Se realizó una encuesta de cobertura de vacunación en los últimos 5 años, se
+      difundieron los resultados y se desarrolló un plan de acción para abordar las
+      áreas prioritarias identificadas. **La implementación del plan de acción está
+      en curso.**
+  documentos_referencia: Encuesta por grupos de cobertura de vacunación de la OMS
+    - https://iris.who.int/bitstream/handle/10665/272820/WHO-IVB-18.09-eng.pdf?sequence=1
+- id: N-0081
+  componente: C10
+  orden: 81
+  pregunta: Se ha realizado al menos un estudio de investigación operativa sobre un
+    tema del PAI (por ejemplo, encuestas de oportunidades perdidas) en los últimos
+    5 años.
+  descriptores:
+    - '**No se han realizado estudios de investigación operativa** hasta la fecha.'
+    - Se llevó a cabo un estudio **informal** de investigación operativa sobre un
+      tema del PAI, pero **no siguió las pautas/ estándares oficiales para su implementación.**
+    - Se ha realizado un estudio de investigación operativa **de acuerdo a las directrices/estándares
+      oficiales priorizando los temas más relevantes del PAI.**
+    - Se ha realizado un estudio de investigación operativa de acuerdo a las directrices/estándares
+      oficiales, **priorizando los temas más relevantes del PAI** e **identificar
+      las brechas que deben abordarse.**
+    - Se ha realizado un estudio de investigación operativa de manera sistematizada
+      de acuerdo a los lineamientos/estándares oficiales, priorizando los temas más
+      relevantes del PAI. **han planificado acciones con base a las brechas identificadas.**
+- id: N-0082
+  componente: C10
+  orden: 82
+  pregunta: |-
+    En los últimos cinco años se han realizado o están en curso estudios posteriores a la introducción o evaluación de nuevas vacunas. El estudio/evaluación incluyó:
+    1. - Uno o más países.
+    2. - Liderazgo del Ministerio de Salud
+    3. - Participación de otras instituciones académicas
+    4. - Difusión de resultados
+  descriptores:
+    - No ha habido **estudios posteriores a la introducción o de evaluación** de nuevas
+      vacunas hasta la fecha.
+    - '**Se ha realizado al menos 1 estudio post-introducción o evaluación** de nuevas
+      vacunas **en los últimos 5 años**, **e incluyó 1 de los 4 elementos.**'
+    - Se ha realizado al menos 1 estudio de post-introducción o evaluación de nuevas
+      vacunas en los últimos 5 años, **e incluyó 2 de los 4 elementos.**
+    - Se ha realizado al menos 1 estudio de post-introducción o evaluación de nuevas
+      vacunas en los últimos 5 años, **e incluyó 3 de los 4 elementos.**
+    - Se ha realizado al menos 1 estudio de post-introducción o evaluación de nuevas
+      vacunas en los últimos 5 años, e **incluyó los 4 elementos.**
+- id: N-0083
+  componente: C10
+  orden: 83
+  pregunta: |-
+    El Ministerio de Salud tiene acuerdos* de colaboración formales con universidades, centros de investigación o sociedades científicas para apoyar al PAI en el análisis de datos y el desarrollo de investigación en torno a vacunas o a vigilancia de enfermedades inmunoprevenibles.
+    *Los acuerdos incluyen mecanismos de arbitraje, verificación de conflictos de interés, protección de información sensible, validación por comités de ética.
+  descriptores:
+    - '**No existe colaboración** entre el Ministerio de Salud y universidades, centros
+      de investigación o sociedades científicas.'
+    - '**Existe colaboración** entre el Ministerio de Salud y académicos que pertenecen
+      a universidades, centros de investigación o sociedades científicas, **pero es
+      informal y no representando a sus instituciones.**'
+    - '**Existe colaboración** entre el Ministerio de Salud y universidades, centros
+      de investigación o sociedades científicas, **de manera contingente (en situaciones
+      de crisis) sin acuerdos formales.**'
+    - '**Existe colaboración** entre el Ministerio de Salud y universidades, centros
+      de investigación o sociedades científicas, **de manera sistemática, pero sin
+      acuerdos formales.**'
+    - '**Existe colaboración** entre el Ministerio de Salud y universidades, centros
+      de investigación o sociedades científicas, **de manera sistemática apoyadas
+      por acuerdos formales.**'
+- id: N-0084
+  componente: C10
+  orden: 84
+  pregunta: |-
+    El PAI ha sometido a evaluaciones algunos de sus procesos a lo menos una vez en los últimos 5 años.
+    *Excepto evaluaciones de riesgo de sarampión/ rubeola y polio, y evaluaciones de calidad del dato que se incluyen en otras preguntas.
+  descriptores:
+    - El PAI **nunca ha sometido a evaluaciones** sus procesos
+    - El PAI ha sometido a evaluaciones algunos de sus procesos, **pero hace más de
+      5 años**
+    - El PAI ha sometido a evaluaciones algunos de sus procesos en los últimos 5 años**,
+      se ha realizado un informe de la evaluación, pero no se ha realizado un plan
+      de mejoras.**
+    - El PAI ha sometido a evaluaciones algunos de sus procesos en los últimos 5 años,
+      s**e ha realizado un informe de la evaluación junto a un plan de mejoras, pero
+      no se monitoriza su implementación.**
+    - El PAI ha sometido a evaluaciones sus principales procesos en los últimos 5
+      años, **se han realizado informes de la evaluación, recomendaciones y un plan
+      de mejoras que es monitorizado en su implementación**
+- id: N-0085
+  componente: C10
+  orden: 85
+  pregunta: |-
+    El país participa en redes internacionales de investigación y análisis de información de vacunas y enfermedades inmunoprevenibles, como, por ejemplo, SARINET/REVELAC, centinelas de ESAVI, VINUVA
+    1. Asistiendo a reuniones
+    2. Aportando datos del país para la realización de estudios
+    3. Desarrollando análisis e informes propios
+    4. Presentando sus propios resultados a los otros países de la red o haciendo publicaciones
+  descriptores:
+    - El país teniendo las capacidades de infraestructura y técnicas, **no participa**
+      en redes internacionales de investigación y análisis de información de vacunas
+      y enfermedades inmunoprevenibles.
+    - |-
+      El país **participa** en redes internacionales de investigación y análisis de información de vacunas y enfermedades inmunoprevenibles,
+      **exclusivamente asistiendo a reuniones.**
+    - El país **participa** en redes internacionales de investigación y análisis de
+      información de vacunas y enfermedades inmunoprevenibles, como por ejemplo, SARINET/REVELAC,
+      **asistiendo a reuniones y aportando datos del país para la realización de estudios.**
+    - El país **participa** en redes internacionales de investigación y análisis de
+      información de vacunas y enfermedades inmunoprevenibles, como, por ejemplo,
+      SARINET/REVELAC, **asistiendo a reuniones, aportando datos del país para la
+      realización de estudios, y desarrollando análisis e informes propios.**
+    - El país **participa** en redes internacionales de investigación y análisis de
+      información de vacunas y enfermedades inmunoprevenibles, como, por ejemplo,
+      SARINET/REVELAC, **asistiendo a reuniones, aportando datos del país para la
+      realización de estudios, desarrollando análisis e informes propios y presentando
+      sus propios resultados a los países de la red o haciendo publicaciones.**
+- id: N-0086
+  componente: C11
+  subcomponente: N-C11-S01
+  orden: 86
+  pregunta: En los últimos cinco años se han realizado en el país evaluaciones para
+    comprender la aceptación y las barreras a la vacunación del programa regular incluidas
+    las vacunas COVID-19 y los resultados se utilizaron para elaborar planes de comunicación
+    basados en evidencia
+  descriptores:
+    - '**No se han realizado** evaluaciones para comprender la aceptación/demanda.'
+    - '**Hay planes para realizar** una evaluación para comprender la aceptación/demanda.
+      Sin embargo, los próximos pasos aún no se han finalizado.'
+    - '**Se está implementando** una evaluación para entender la aceptación/demanda.'
+    - '**Se ha implementado una evaluación** para comprender la aceptación/demanda,
+      los resultados que se han obtenido pueden ser compartidos con todos los niveles.
+      **Los resultados aún no se han utilizado para desarrollar planes de comunicación
+      concretos.**'
+    - '**Se ha implementado** una evaluación para comprender la aceptación/demanda
+      y los resultados han sido compartidos con todos los niveles. **Los resultados
+      se han utilizado para desarrollar e implementar planes de comunicación. Los
+      planes de comunicación se evaluarán y actualizarán en consecuencia.**'
+  documentos_referencia: 'Comprender los factores conductuales y sociales que influyen
+    en la adopción de vacunas Documento de posición de la OMShttps://iris.who.int/bitstream/handle/10665/354458/WER9720-eng-fre.pdf
+    Impulsores conductuales y sociales de la vacunación: herramientas y orientación
+    práctica para lograr una alta aceptaciónhttps://iris.who.int/handle/10665/354459'
+- id: N-0087
+  componente: C11
+  subcomponente: N-C11-S01
+  orden: 87
+  pregunta: |-
+    Existe un plan de generación de demanda y comunicación para la vacunación rutinaria para el año en curso que incluye:
+    - Datos sobre las percepciones y motivaciones de las personas hacia la vacunación
+    1. - Objetivos y públicos destinatarios.
+    2. - Comunicación de riesgos y participación comunitaria.
+    3. - Plan de comunicación de crisis.
+    4. - Talleres de capacitación y comunicación de voceros.
+    5. - Mensajes clave y materiales de comunicación al público.
+    6. - Monitoreo y gestión de la desinformación de medios y redes sociales.
+    7. - Monitoreo y evaluación.
+  descriptores:
+    - '**No existe un plan de** generación de demanda y comunicación.'
+    - Hay un plan de generación de demanda y comunicación, **que incluye 2 de los
+      8 componentes.**
+    - Hay un plan de generación de demanda y comunicación **que incluye 4 de los 8
+      componentes.**
+    - Hay un plan de generación de demanda y comunicación, **que incluye 6 de los
+      8 componentes.**
+    - Hay un plan de generación de demanda y comunicación, **que incluye todos los
+      componentes.**
+  documentos_referencia: 'Aceptación y demanda de vacunas Covid-19: orientación provisionalhttps://www.who.int/publications/i/item/WHO-2019-nCoV-vaccination-demand_planning-tool-2021.1
+    Intercambios sobre estrategias de comunicación y generación de demanda por mejores
+    ritmos de vacunación contra el COVID-19 y enfermedades prevenibles por vacunaciónhttps://iris.paho.org/handle/10665.2/56990?show=full'
+- id: N-0088
+  componente: C11
+  subcomponente: N-C11-S01
+  orden: 88
+  pregunta: El plan de generación y comunicación de demanda del presente año cuenta
+    con recursos financieros y humanos para su ejecución.
+  descriptores:
+    - No hay un plan de generación de demanda y comunicación **para el año en curso.**
+    - El plan de generación de demanda y comunicación **está en desarrollo.**
+    - El plan de generación de demanda ha sido desarrollado y **sólo se han identificado
+      los recursos humanos** para la ejecución.
+    - El plan de generación de demanda ha sido desarrollado, **se han identificado
+      los recursos humanos y los recursos financieros para menos del 50% del plan.**
+    - El plan de generación de demanda ha sido desarrollado, **se han identificado
+      recursos humanos y recursos financieros para más del 50% del plan.**
+- id: N-0089
+  componente: C11
+  subcomponente: N-C11-S01
+  orden: 89
+  pregunta: |-
+    El Ministerio de Salud ha implementado un plan de comunicación en los últimos 12 meses para promover y educar a la población sobre la inmunización (excluyendo COVID-19) que incluye las siguientes:
+    1.-Actividades de comunicación (por ejemplo, radio, televisión, periódicos, redes sociales)
+    2.- Comunicaciones locales/actividades de participación comunitaria (comunicación en aldeas o vecindarios, grupos comunitarios, grupos religiosos, organizaciones educativas, organismos profesionales médicos).
+  descriptores:
+    - '**No** **ha sido implementado** un plan de comunicación/ actividades de participación
+      comunitaria en los últimos 12 meses.'
+    - Se han implementado algunas actividades de comunicación **de manera contingente
+      que no formaban parte de ninguna estrategia.**
+    - Fueron implementadas las actividades de comunicación y participación de la comunidad
+      local, **a través de algunos medios disponibles.**
+    - Las actividades de comunicación y participación de la comunidad local **se implementaron
+      a través de todos los medios disponibles.**
+    - Las actividades de comunicación y participación de la comunidad local **se implementaron
+      a través de todos los medios disponibles con planes de continuar en los próximos
+      12 meses.**
+  documentos_referencia: 'Llevar a cabo la participación comunitaria en materia de
+    vacunas contra la COVID-19: orientación provisionalhttps://www.who.int/publications/i/item/WHO-2019-nCoV-vaccination-community-engagement-2021.1
+    Cómo responder a quienes niegan abiertamente las vacunas en público: guía de mejores
+    prácticashttps://iris.who.int/handle/10665/343301'
+- id: N-0090
+  componente: C11
+  subcomponente: N-C11-S01
+  orden: 90
+  pregunta: |-
+    El Ministerio de Salud ha implementado un plan de comunicación en los últimos 12 meses para promover y educar a la población sobre la inmunización contra el COVID-19 que incluye lo siguiente
+    1. actividades de comunicación (p. ej., radio, televisión, periódicos, redes sociales)
+    2. comunicaciones locales /actividades de participación comunitaria (comunicación en la aldea o vecindario, grupos comunitarios, grupos religiosos, organizaciones educativas, organismos profesionales médicos)
+  descriptores:
+    - '**No ha sido implementado** un plan de comunicación/ actividades de participación
+      comunitaria en los últimos 12 meses.'
+    - Se han implementado algunas actividades de comunicación **de manera contingente
+      que no formaban parte de ninguna estrategia.**
+    - Las actividades de comunicación y participación de la comunidad local fueron
+      implementadas **a través de algunos medios disponibles.**
+    - Las actividades de comunicación y participación de la comunidad local se implementaron
+      **a través de todos los medios disponibles.**
+    - Actividades de comunicación y participación de la comunidad local se implementaron
+      **a través de todos los medios disponibles con planes de continuar en los próximos
+      12 meses.**
+- id: N-0091
+  componente: C11
+  subcomponente: N-C11-S02
+  orden: 91
+  pregunta: 'El Ministerio de salud dispone de un plan de escucha social y análisis
+    en relación a las vacunas para gestionar la desinformación y noticias falsas (Que
+    considera contar con: una plataforma digital, medio de contacto para hacer denuncias
+    de contenido no apropiado, resolver dudas y atender peticiones...)'
+  descriptores:
+    - No se dispone de un plan de escucha social y análisis.
+    - El ministerio de salud dispone de un mecanismo de escucha social general e informal,
+      no específico para vacunas.
+    - Se está implementando un plan de escucha social y análisis de la desinformación
+      relativa a las vacunas en el nivel nacional y/o en algunos Departamentos/provincias/estados
+    - Se está implementando un plan de escucha social y análisis de la desinformación
+      relativa a las vacunas en el nivel nacional y en todos los Departamentos/provincias/estados,
+      sin embargo, no se ha desarrollado un protocolo de respuesta a crisis de comunicación
+      causadas por la desinformación
+    - Se está implementando un plan de escucha social y análisis de la desinformación
+      relativa a las vacunas a en el nivel nacional y en todos los Departamentos/provincias/estados,
+      y partir del análisis de los datos recogidos se ha desarrollado un protocolo
+      de respuesta para reponder a crisis de comunicación causadas por la desinformación
+- id: N-0092
+  componente: C11
+  subcomponente: N-C11-S02
+  orden: 92
+  pregunta: |-
+    El Ministerio de salud dispone de un sitio web actualizado, con información precisa, y basados en evidencias, sobre vacunas:
+    •Enfermedades que previenen, signos y síntomas,
+    •Indicaciones y contraindicaciones,
+    •Efectos secundarios o síntomas frecuentes posvacunación
+
+    Y Una sección específica sobre cómo gestionar la desinformación entorno a las vacunas (sección de preguntas frecuentes (FAQ) y/ o respuestas a mitos sobre vacunas)
+  descriptores:
+    - No existe un sitio web específico para vacunas
+    - Se está desarrollando un sitio web específico sobre vacunas, pero todavia no
+      se ha publicado.
+    - El país cuenta con un sitio web específico para vacunas, con información que
+      no está actualizada o es limitada (Por ejemplo, calendario y vacunatorios).
+    - Existe un sitio web sobre vacunas con información actualizada con regularidad,
+      precisa y basados en evidencias, pero no cuenta con una sección para gestionar
+      la desinformación entorno a vacunas, no se monitorea su uso
+    - Existe un sitio web sobre vacunas, con información precisa, basada en evidencia,
+      lenguaje claro, actualizado con regularidad, y una sección específica sobre
+      cómo gestionar la desinformación entorno a las vacunas (sección de FAQ y/ o
+      respuestas a mitos sobre vacunas), y se monitorea su uso
+- id: N-0093
+  componente: C11
+  subcomponente: N-C11-S02
+  orden: 93
+  pregunta: El país tiene un plan actualizado de capacitación para combatir la desinformación
+    sobre vacunas dirigido a los trabajadores de la salud.
+  descriptores:
+    - '**No existe** ningún plan de capacitación para combatir la desinformación sobre
+      vacunas para trabajadores de la salud.'
+    - '**Se hacen talleres de capacitación esporádicos** para los trabajadores de
+      salud sobre qué es la desinformación entorno a las vacunas.'
+    - '**Se está implementando un plan de capacitación** para combatir la desinformación
+      sobre vacunas dirigido a los trabajadores de la salud, **pero no está actualizado**'
+    - '**Se está implementando un plan de capacitación** para combatir la desinformación
+      sobre vacunas dirigido a los trabajadores de la salud, **actualizado, pero no
+      es monitoreado**'
+    - '**Existe un plan actualizado** de capacitación para combatir la desinformación
+      sobre vacunas dirigido a los trabajadores de la salud. **Está implementado y
+      monitoreado eficientemente en todos los niveles**'
+  documentos_referencia: |-
+    Combating false information on vaccines. A guide for health workers.
+    https://www.paho.org/en/documents/combating-false-information-vaccines-guide-health-workers
+- id: N-0094
+  componente: C12
+  subcomponente: N-C12-S01
+  orden: 94
+  pregunta: Existe un manual de vigilancia de Eventos Supuestamente Atribuibles a
+    Vacunación e Inmunización (ESAVI) que define los procesos y procedimientos y fue
+    actualizado en los últimos 3 años (proceso y procedimientos, es decir, notificación,
+    investigación, análisis de causalidad, comunicación de riesgos, análisis de datos).
+  descriptores:
+    - No hay **un manual** para vigilancia de ESAVI.
+    - El manual de vigilancia de ESAVI **está en desarrollo** o en el proceso de **ser
+      actualizado.**
+    - Se desarrolló el manual para la vigilancia de ESAVI y está **en proceso de difusión
+      e implementación.**
+    - El manual de vigilancia ESAVI **está parcialmente implementado.**
+    - El manual de vigilancia de ESAVI está **completamente implementado y las actividades
+      de vigilancia son monitoreadas.**
+  documentos_referencia: Manual para ESAVI:https://iris.paho.org/bitstream/handle/10665.2/55945/9789275123867_eng.pdf?sequence=1&isAllowed=y
+- id: N-0095
+  componente: C12
+  subcomponente: N-C12-S01
+  orden: 95
+  pregunta: 'Existe una base de datos nacional de notificaciones individuales de casos
+    de ESAVI con reportes recientes incluidos y con acceso a todas las instituciones
+    o departamentos involucrados en la vigilancia de ESAVI. (reportes recientes: reportes
+    ESAVI del último mes)'
+  descriptores:
+    - No hay **base de datos nacional** de notificaciones individuales de casos de
+      ESAVI.
+    - Hay **uno o varios archivos de hojas de cálculo construidos manualmente** con
+      datos de notificaciones individuales de casos de ESAVI.
+    - 'Existen múltiples bases de datos individuales de casos de ESAVI con acceso
+      restringido a las instituciones que están involucradas en vigilancia ESAVI.
+      (acceso restringido: sólo la institución que aporta datos del caso ESAVI puede
+      acceder al registro completo).'
+    - Hay **una base de datos nacional de notificaciones recientes de casos individuales**
+      de ESAVI y solo **algunas de las instituciones que participan en la vigilancia
+      de ESAVI tienen acceso irrestricto.**
+    - 'Hay **una base de datos nacional de notificaciones de casos individuales**
+      de ESAVI recientes y **todas las instituciones que participan en la vigilancia
+      de ESAVI tienen acceso irrestricto (acceso irrestricto: Con acceso a datos relevantes
+      para el desempeño de las actividades de vigilancia del ESAVI).**'
+- id: N-0096
+  componente: C12
+  subcomponente: N-C12-S01
+  orden: 96
+  pregunta: El país cuenta con un comité nacional independiente de seguridad de vacunas
+    capacitado en la metodología de análisis de causalidad de la OMS.
+  descriptores:
+    - El país n**o tiene un comité nacional independiente de seguridad de las vacunas.**
+    - Hay un **comité no específico** para cumplir con las responsabilidades de un
+      comité nacional independiente de seguridad de las vacunas, **pero no están capacitados**
+      en la metodología de análisis de causalidad de la OMS.
+    - '**Existe un comité nacional de seguridad de las vacunas** con **algunos miembros
+      que son funcionarios de una autoridad sanitaria nacional,** pero **no están
+      entrenados** en la metodología de análisis de causalidad de la OMS.'
+    - Existe un **comité nacional de seguridad de vacunas con miembros independientes,
+      no entrenado en la metodología de análisis de causalidad de la OMS.**
+    - Existe un **comité nacional de seguridad de vacunas**, con **miembros independientes
+      capacitados** en la metodología de análisis de causalidad de la OMS.
+  documentos_referencia: Papel del comité nacional para la vacunación segura - página
+    44 - 5.2.8 + Unidad 9 para la metodología de análisis de causalidadhttps://iris.paho.org/bitstream/handle/10665.2/55945/9789275123867_eng.pdf?sequence=1&isAllowed=y
+- id: N-0097
+  componente: C12
+  subcomponente: N-C12-S01
+  orden: 97
+  pregunta: Existe un formulario para el registro de información de la investigación
+    de Eventos Graves Supuestamente Atribuibles a Vacunación e Inmunización. Este
+    formulario contiene las 24 variables clave. (vinculado en el glosario)
+  descriptores:
+    - No hay **un formulario de registro ni mecanismo** para registrar la investigación
+      de ESAVI graves.
+    - Existe **un formulario de investigación de ESAVI en papel** que **no incorpora
+      todas las variables clave***para investigación ESAVI
+    - '**Existe un formulario de investigación en papel o digital que** está disponible
+      en el sistema local, **con la mayoría de las variables clave*** para vigilancia
+      ESAVI.'
+    - Existe un **formulario de investigación electrónico basado en la web.** Está
+      disponible e incorpora **la mayoría de las variables clave*** para vigilancia
+      ESAVI.
+    - Existe un **formulario de investigación electrónico basado en la web** que incorpora
+      da**tos de todas las variables clave*** para vigilancia ESAVI está disponible.
+  documentos_referencia: '*24 variables clave: https://www.who.int/publications/m/item/core-variables
+    Manual mundial sobre vigilancia de eventos adversos después de la inmunización,
+    actualización de 2016: https://iris.who.int/handle/10665 /206144 Formulario para
+    reportar ESAVI https://iris.paho.org/bitstream/handle/10665.2/53340/PAHOFPLIMCOVID-19210013_Annex1_eng.pdf?sequence=3&isAllowed=y'
+- id: N-0098
+  componente: C12
+  subcomponente: N-C12-S01
+  orden: 98
+  pregunta: Existe un sistema de notificación de errores programáticos.
+  descriptores:
+    - No hay **ningún sistema** para informar errores programáticos.
+    - No existe un sistema para registrar los errores programáticos, son **reportados
+      verbalmente.** Son **investigados y documentados informalmente.**
+    - Existe un **sistema de notificación formal en papel** con **investigación informal
+      y retroalimentación** (indocumentado) al personal del PAI.
+    - Hay un **sistema de notificación electrónica,** con **investigación formal y
+      retroalimentación irregular** (con documentación) al personal del PAI.
+    - Hay un sistema de vigilancia de errores programáticos **que incluye informes,
+      investigación, retroalimentación continua (con documentación) y capacitación
+      del personal del PAI y se monitorea su implementación**
+- id: N-0099
+  componente: C12
+  subcomponente: N-C12-S01
+  orden: 99
+  pregunta: Existe un plan estratégico de comunicación sobre la seguridad de las vacunas
+    que incluye procedimientos de respuesta a crisis para cualquier evento relacionado
+    con la seguridad de las vacunas y se ha implementado en todo el país en los últimos
+    12 meses.
+  descriptores:
+    - No hay **un plan estratégico** para comunicación sobre seguridad de las vacunas.
+    - No hay **un plan estratégico** para comunicación sobre seguridad de las vacunas,
+      **pero existen procedimientos para responder a crisis** para cualquier evento
+      relacionado con la seguridad de las vacunas.
+    - Hay **un plan estratégico** para la comunicación sobre la seguridad de las vacunas
+      que **incluye procedimientos para la respuesta a crisis** para cualquier evento
+      relacionado con la seguridad de la vacuna, **pero no se ha implementado.**
+    - Hay **un plan estratégico** para la comunicación sobre la seguridad de las vacunas
+      que **incluye procedimientos para la respuesta a crisis** para cualquier evento
+      relacionado con la seguridad de la vacuna. Esto ha sido **implementado parcialmente
+      en todo el país.**
+    - Hay **un plan estratégico** para la comunicación sobre la seguridad de las vacunas
+      que **incluye procedimientos para la respuesta a crisis** para cualquier evento
+      relacionado con la seguridad de la vacuna. Esto ha sido **completamente implementado
+      en todo el país.**
+  documentos_referencia: 'Manual de comunicación sobre riesgos relacionados con la
+    vacunación: https://www.paho.org/es/documentos/comunicar-sobre-las-guías-de-seguridad-de-vacunas-ayudar-a-los-trabajadores-de-salud-comunicar-a-los-padres
+    https://iris.paho.org/bitstream/handle/10665.2/57690 /PAHOCIMCOVID19230003_eng.pdf?sequence=5'
+- id: N-0100
+  componente: C12
+  subcomponente: N-C12-S01
+  orden: 100
+  pregunta: Se implementa un plan nacional de capacitación para la vigilancia de ESAVI
+    para el personal de salud en todos los niveles del sistema (es decir, Nacional,
+    Provincial/Departamental/Estatal y Municipal/Distrito).
+  descriptores:
+    - No hay **plan nacional de formación** para la vigilancia de ESAVI.
+    - No hay **un plan nacional de formación** para vigilancia ESAVI, **pero se han
+      desarrollado algunas capacitaciones** en todos los niveles
+    - El plan nacional anual de capacitación para la vigilancia de ESAVI está **en
+      desarrollo**
+    - El plan nacional anual de capacitación para la vigilancia de ESAVI está **parcialmente
+      implementado.**
+    - El plan nacional anual de capacitación para la vigilancia de ESAVI **está completamente
+      implementado y está siendo monitoreado.**
+- id: N-0101
+  componente: C12
+  subcomponente: N-C12-S01
+  orden: 101
+  pregunta: En los últimos 12 meses se publican informes estadísticos a nivel nacional
+    con análisis ESAVI de las vacunas contra el COVID-19 y otras vacunas.
+  descriptores:
+    - En los últimos 12 meses **no hay reportes de ESAVI** de las vacunas COVID-19
+      u otra vacuna recientemente introducidas.
+    - En los últimos 12 meses **hay al menos un informe de ESAVI** de las vacunas
+      COVID-19 u de otras vacunas recientemente introducidas publicados.
+    - En los últimos 12 meses a**l menos un informe semestral.** Se publica una serie
+      de datos de ESAVI para las vacunas contra el COVID-19 u otras vacunas recientemente
+      introducidas. **Informe de análisis descriptivo simple.**
+    - En los últimos 12 meses **al menos un informe trimestral.** Se publica una serie
+      de datos de ESAVI para las vacunas contra el COVID-19 u otras vacunas recientemente
+      introducidas. **Informe de análisis descriptivo simple.**
+    - En los últimos 12 meses se publicó **al menos un informe trimestral** de datos
+      de ESAVI de vacunas contra el COVID-19 u otras vacunas recientemente introducidas,
+      reportando **un análisis descriptivo simple, incluyendo un análisis de detección
+      de señales.**
+- id: N-0102
+  componente: C12
+  subcomponente: N-C12-S02
+  orden: 102
+  pregunta: Existen normas y lineamientos vigentes sobre seguridad de vacunas, inyección
+    segura, medidas de bioseguridad para el manejo de residuos de jeringas y viales
+    usados.
+  descriptores:
+    - '**No hay estándares ni directrices nacionales** sobre seguridad de las vacunas,
+      inyecciones seguras y medidas de bioseguridad para la gestión de residuos de
+      jeringas y viales usados.'
+    - Las normas y directrices nacionales para inyecciones seguras **están en desarrollo
+      o en actualización.**
+    - Las normas y directrices nacionales para las inyecciones seguras **han sido
+      actualizados y se encuentran en proceso de difusión e implementación.**
+    - Se han adoptado normas y directrices nacionales para las inyecciones seguras.
+      **implementado parcialmente en todo el país**
+    - Se han elaborado normas y directrices nacionales para la seguridad de las vacunas,
+      las inyecciones seguras y la gestión de residuos. **plenamente implementado
+      y monitoreado en todo el país.**
+  documentos_referencia: Gestión segura de residuos de actividades sanitarias:https://iris.who.int/bitstream/handle/10665/259491/WHO-FWC-WSH-17.05-eng.pdf?sequence=1
+    Directrices para jeringas diseñadas para la seguridadhttps://iris.who.int/bitstream/handle/10665/250144/9789241549820-eng.pdf?sequence=1manual
+    de bioseguridadhttps://www.who.int/publications/i/item/9789240011359
+- id: N-0103
+  componente: C12
+  subcomponente: N-C12-S02
+  orden: 103
+  pregunta: Existe una norma nacional sobre procedimientos para la recolección y eliminación
+    de desechos médicos peligrosos.
+  descriptores:
+    - No hay normas ni directrices
+    - Las normas o directrices **están en desarrollo o en actualización.**
+    - Se han desarrollado normas o directrices**. La difusión está en proceso.**
+    - Las normas y directrices se están **implementado en algunas Provincias/Departamentos/Estados
+      del país.**
+    - Las normas y directrices se han **implementado en todo el país.**
+  documentos_referencia: Gestión segura de los residuos sanitarios. https://iris.who.int/bitstream/handle/10665/259491/WHO-FWC-WSH-17.05-eng.pdf?sequence=1
+- id: N-0104
+  componente: C12
+  subcomponente: N-C12-S02
+  orden: 104
+  pregunta: Existen acuerdos contractuales para la eliminación de desechos peligrosos
+    en el programa de rutina y/o actividades de intensificación.
+  descriptores:
+    - No hay **contratos** para la eliminación de residuos peligrosos
+    - Hay un contrato, pero **no se cumple en su totalidad.**
+    - Hay un contrato, pero no hay **financiación para su sostenibilidad.**
+    - Hay un contrato con f**inanciamiento parcial para su sostenibilidad.**
+    - Hay un **contrato totalmente financiado** para la recogida y eliminación de
+      residuos
+- id: N-0105
+  componente: C12
+  subcomponente: N-C12-S02
+  orden: 105
+  pregunta: 'En el país se aplica la política actualizada de viales multidosis recomendada
+    por la OPS/OMS. (1) Política de vial abierto: *Tiempo de uso recomendado: Hasta
+    28 días después de abierto el vial -IPV -OPV -DPT -TT -DT -Td -Hepatitis B -Influenza
+    -Varicela (verificar presentación/proveedor) -Vacuna líquida Hib formulaciones.
+    Hasta 6 horas después de abrir el vial: BCG -SR -SRP -Fiebre amarilla -Varicela
+    (verificar presentación/proveedor) -Hib Fórmulas de vacuna liofilizadas Acciones:
+    Usar antes de la fecha de vencimiento Escribir fecha y hora de apertura en el
+    vial Almacenar y transportar entre +2°C y +8°C Manipular con buenas prácticas
+    asépticas Leer las instrucciones y recomendaciones del fabricante y las directrices
+    nacionales. Precaución: No lo use si el tapón del vial se ha sumergido en el agua
+    derretida de las compresas frías. No deje agujas insertadas en el tapón del vial.
+    No precargue las jeringas con la vacuna.'
+  descriptores:
+    - '**Sin política de viales abiertos multidosis** en el país'
+    - La política de viales abiertos multidosis está **en desarrollo o en proceso
+      de actualización**
+    - La política de viales multidosis ha sido **actualizado/desarrollado y se encuentra
+      en fase de difusión**
+    - La política de viales multidosis ha sido **implementado parcialmente en todo
+      el país**
+    - La política de viales multidosis ha sido **completamente implementado en todo
+      el país y es monitoreado**
+  documentos_referencia: Política de viales abiertos de la OMS https://apps.who.int/iris/bitstream/handle/10665/135972/WHO_IVB_14.07_eng.pdf)
+- id: N-0106
+  componente: C12
+  subcomponente: N-C12-S02
+  orden: 106
+  pregunta: Existen manuales o materiales educativos sobre prácticas seguras de inyección
+    y eliminación de desechos biológicos y punzocortantes. (incluidos los residuos
+    generados por la vacunación Covid-19)
+  descriptores:
+    - No hay **manuales ni materiales educativos** sobre prácticas de inyecciones
+      seguras.
+    - El manual o materiales educativos sobre prácticas de inyecciones seguras y eliminación
+      de desechos biológicos y punzo cortantes, **está en desarrollo o se está actualizando.**
+    - El manual o los materiales educativos sobre prácticas de inyecciones seguras
+      y eliminación de desechos biológicos y punzo cortantes están **en proceso de
+      difusión e implementación.**
+    - El manual o materiales educativos sobre prácticas de inyecciones seguras y eliminación
+      de desechos biológicos y punzocortantes, **se ha implementado parcialmente.**
+    - El manual o materiales educativos sobre prácticas de inyecciones seguras y eliminación
+      de desechos biológicos y punzo cortantes, **se ha implementado en su totalidad
+      y hay evidencia de su implementación en el país.**
+  documentos_referencia: Capacitación sobre seguridad de las inyecciones y prácticas
+    de inyección seguras. https://www.who.int/docs/default-source/infection-prevention-and-control---training-material/is-trainer-guide.pdf

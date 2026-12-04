@@ -1,0 +1,291 @@
+---
+title: "Archivos de definiciones"
+subtitle: "La carpeta definiciones/"
+author: "Equipo técnico HMD-PAI"
+date: "4 de diciembre de 2026"
+output:
+  html_document:
+    self_contained: true
+    theme: cosmo
+    highlight: tango
+    code_folding: show
+    code_download: true
+    toc: true
+    toc_depth: 2
+---
+
+```{=html}
+<div class="d-grid gap-2 d-sm-flex mb-3">
+  <a href="../en/definiciones_en.html" class="btn btn-outline-primary" role="button">🌐 Read this in English</a>
+</div>
+```
+
+```{r setup, include = FALSE, message = FALSE, warning = FALSE}
+library(procesadorHMD)
+library(knitr)
+```
+
+# Para qué sirve
+
+Cada versión de la herramienta es una carpeta de archivos YAML: `definiciones/`. Es la fuente oficial. El catálogo de Excel y los libros de respuestas se generan a partir de ella.
+
+- `leer_definiciones()` lee la carpeta y `escribir_definiciones()` la escribe.
+- `validar_definiciones()` comprueba que el contenido sea coherente.
+- `generar_catalogo()` y `leer_catalogo()` muestran el mismo contenido en Excel para revisarlo y editarlo.
+
+> **Nota**
+>
+> La misma referencia está disponible en R con `?formato_definiciones`.
+
+# Cómo editar una versión
+
+Hay dos caminos, y ambos terminan en la misma carpeta:
+
+1. **Con el catálogo.** Genere el catálogo, edítelo en Excel, léalo, valídelo y escriba la carpeta.
+
+```{r flujo-catalogo, eval = FALSE}
+def <- leer_definiciones("definiciones")
+generar_catalogo(def, "salidas/catalogo.xlsx")
+# ... edición en Excel ...
+def <- leer_catalogo("salidas/catalogo.xlsx")
+resumen_validacion(validar_definiciones(def))
+escribir_definiciones(def, "definiciones")
+```
+
+2. **Directamente en los YAML.** Edite los archivos con un editor de texto y compruébelos:
+
+```{r flujo-yaml, eval = FALSE}
+def <- leer_definiciones("definiciones")
+resumen_validacion(validar_definiciones(def))
+```
+
+> **Nota**
+>
+> `escribir_definiciones()` reescribe todos los archivos (salvo `mapeos/`) con un orden y un formato fijos. Los comentarios agregados a mano se pierden cuando la carpeta se vuelve a escribir, por ejemplo después de editar el catálogo. Cada archivo empieza con un comentario que lo recuerda.
+
+# La carpeta
+
+| Archivo | Contenido |
+|---------|-----------|
+| `version.yaml` | Identidad de la versión (obligatorio). |
+| `componentes.yaml` | Componentes. |
+| `subcomponentes.yaml` | Subcomponentes. |
+| `preguntas/nacional.yaml`, `subnacional.yaml`, `local.yaml` | Preguntas de cada nivel. |
+| `glosario/<idioma>.yaml` | Glosario en el idioma fuente (por ejemplo `glosario/es.yaml`). |
+| `traducciones/<idioma>.yaml` | Traducciones a un idioma (por ejemplo `traducciones/en.yaml`). |
+| `registro_ids.yaml` | Todos los ID emitidos, con su estado. |
+| `notas_version.yaml` | Notas de versión: cambios respecto de la versión anterior. |
+| `mapeos/` | Vínculos con formatos anteriores o externos, que solo usan las importaciones. |
+
+Un archivo que falta cuenta como vacío, excepto `version.yaml`.
+
+## Convenciones de texto
+
+- La negrita se escribe `**así**` en las preguntas y los descriptores. El catálogo y los libros la muestran como negrita de Excel.
+- Al leer, los textos se normalizan: se quitan los espacios repetidos, los espacios al final de cada línea y antes de la puntuación, y las líneas en blanco repetidas.
+- Los campos opcionales vacíos no se escriben en los archivos.
+
+# Referencia de archivos
+
+## version.yaml
+
+```yaml
+id: HMD-PAI-v4.0
+nombre: Herramienta de Monitoreo del Desempeño del PAI (HMD-PAI), versión 4.0
+version_anterior: V3 (HMD-PAI 2.3, 19/09/2025)
+estado: borrador
+fecha: '2026-12-03'
+idioma_fuente: es
+idiomas:
+  - en
+notas: Versión generada a partir de la V3, sin adaptaciones de país.
+```
+
+<details class="params">
+<summary>Campos de version.yaml</summary>
+
+- `id`: ID de la versión, por ejemplo `HMD-PAI-v4.0`. Obligatorio (regla V01).
+- `nombre`: nombre completo de la versión.
+- `version_anterior`: versión de la que proviene.
+- `estado`: texto libre que describe el estado, por ejemplo `borrador`.
+- `fecha`: fecha de la versión, `AAAA-MM-DD`.
+- `idioma_fuente`: idioma en que escriben los autores, por ejemplo `es`. Da nombre al archivo del glosario.
+- `idiomas`: idiomas de destino, como lista. El catálogo tiene una hoja de traducción para cada uno.
+- `notas`: notas libres.
+
+</details>
+
+## componentes.yaml y subcomponentes.yaml
+
+```yaml
+- codigo: N-C02-S01
+  nivel: nacional
+  componente: C02
+  nombre: Plan nacional
+  orden: 1
+```
+
+<details class="params">
+<summary>Campos de componentes y subcomponentes</summary>
+
+Componentes:
+
+- `codigo`: formato `C00`, único.
+- `nombre`: obligatorio.
+- `orden`: posición entre los componentes.
+
+Subcomponentes:
+
+- `codigo`: único, por ejemplo `N-C02-S01` o `L-S01`.
+- `nivel`: `nacional`, `subnacional` o `local`.
+- `componente`: código de un componente existente. Se omite en el nivel local.
+- `nombre`: si está vacío, la validación da un aviso.
+- `orden`: posición dentro del nivel.
+
+</details>
+
+## preguntas/\<nivel\>.yaml
+
+El nivel lo da el nombre del archivo.
+
+```yaml
+- id: N-0001
+  componente: C01
+  orden: 1
+  pregunta: Existe un marco legal vigente para apoyar la planificación y operación
+    del Programa Ampliado de Inmunización por un período de 5 años.
+  descriptores:
+    - No hay marco legal para apoyar la planificación y operaciones del PAI.
+    - Existe un marco legal obsoleto ...
+    - Está en desarrollo un marco legal ...
+    - Existe un marco legal vigente a nivel central/nacional ...
+    - Existe un marco legal vigente en todos los niveles administrativos ...
+  documentos_referencia: https://iris.paho.org/handle/10665.2/51819 página 15
+```
+
+<details class="params">
+<summary>Campos de una pregunta</summary>
+
+- `id` (obligatorio): `N-0000`, `S-0000` o `L-0000` según el nivel, único y vigente en el registro de ID. Los ID son permanentes y nunca se reutilizan.
+- `componente`: obligatorio en los niveles nacional y subnacional; debe existir.
+- `subcomponente`: opcional; debe existir y pertenecer al mismo nivel y componente.
+- `orden` (obligatorio): posición dentro del nivel, entero positivo y único en el nivel.
+- `pregunta` (obligatorio): texto de la pregunta.
+- `descriptores` (obligatorio): exactamente cinco textos, los niveles de madurez 1 a 5.
+- `evidencia_sugerida`, `documentos_referencia`: textos opcionales.
+- `reemplaza_a`: opcional; ID de las preguntas que esta reemplaza, separados por punto y coma, cada uno presente en el registro de ID.
+- `nota_cambio`: explicación opcional de un cambio.
+
+</details>
+
+## glosario/\<idioma\>.yaml
+
+```yaml
+- id: T-002
+  termino: Inmunización de rutina
+  definicion: La vacunación de rutina es una de las tres estrategias ...
+  fuente: Curso de Gestión de la Organización Panamericana de la Salud ...
+```
+
+<details class="params">
+<summary>Campos de un término</summary>
+
+- `id`: por ejemplo `T-001`, único y vigente en el registro.
+- `termino`: obligatorio.
+- `variantes`: lista opcional de otras formas del término.
+- `grupo`: tema opcional, por ejemplo `Polio`.
+- `definicion`: si está vacía, la validación da un aviso.
+- `fuente`: opcional.
+
+Un término o variante solo puede aparecer una vez en todo el glosario, sin distinguir mayúsculas ni negrita (regla G04), porque cada forma debe llevar a una única definición.
+
+</details>
+
+## traducciones/\<idioma\>.yaml
+
+<details class="params">
+<summary>Campos de las traducciones</summary>
+
+Dos listas:
+
+- `textos`: `objeto` (código de componente o subcomponente, o ID de pregunta), `campo` (`nombre`, `pregunta` o `nivel_1` a `nivel_5`), `texto`, `estado` y `huella`.
+- `glosario`: `id`, `termino`, `variantes`, `definicion`, `estado` y `huella`.
+
+`estado` es `pendiente`, `borrador`, `revisada` o `desactualizada`. `huella` es una huella corta del texto fuente a partir del cual se tradujo: cuando el texto fuente cambia, el catálogo muestra la traducción como `desactualizada`.
+
+</details>
+
+## registro_ids.yaml
+
+```yaml
+- id: L-0001
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+```
+
+<details class="params">
+<summary>Campos del registro de ID</summary>
+
+- `id`: el ID.
+- `tipo`: `pregunta nacional`, `pregunta subnacional`, `pregunta local` o `término de glosario`.
+- `estado`: `vigente` o `retirado`.
+- `version_alta`: versión que emitió el ID.
+- `version_baja`: versión que lo retiró, si está retirado.
+
+Toda pregunta y todo término existente debe estar `vigente` aquí (regla R03), y todo ID `vigente` debe existir (regla R04). Los ID retirados permanecen en el registro para que nunca se reutilicen.
+
+</details>
+
+## notas_version.yaml
+
+<details class="params">
+<summary>Campos de las notas de versión</summary>
+
+- `objeto`: código o ID, o `(todos)`.
+- `campo`: campo modificado.
+- `antes` y `despues`: texto anterior y nuevo.
+- `motivo`: por qué cambió.
+
+En cada versión nueva, su contenido se reemplaza por los cambios respecto de la versión anterior.
+
+</details>
+
+## mapeos/
+
+Archivos CSV que vinculan los ID de esta versión con un formato anterior o externo, un archivo por formato. `leer_definiciones()` no los lee; solo los usan las importaciones de datos en ese formato.
+
+`mapeos/v3_v4.csv` vincula cada pregunta de la V4 con su posición en la V3:
+
+```
+"id_v4","nivel","hoja_v3","fila_v3","componente","no_v3"
+"N-0001","nacional","Nivel nacional",5,"C01","1"
+```
+
+Los vínculos entre versiones de la V4 no van aquí: se expresan con `reemplaza_a` y el registro de ID, que no dependen de ninguna versión en particular.
+
+# Reglas de validación
+
+`validar_definiciones()` informa cada hallazgo con un código de regla. La primera letra indica la tabla: `V` versión, `C` componentes, `S` subcomponentes, `P` preguntas, `R` registro de ID, `G` glosario, `T` traducciones.
+
+| Regla | Gravedad | Hallazgo |
+|-------|----------|----------|
+| V01 | error | La versión no tiene ID. |
+| C01, C02, C03 | error | Código de componente repetido; código sin formato `C00`; componente sin nombre. |
+| S01, S02, S03 | error | Código de subcomponente repetido; nivel no válido; el componente no existe. |
+| S04 | aviso | Subcomponente sin nombre. |
+| P01, P02, P03, P04 | error | Pregunta sin ID; ID repetido; ID sin el formato de su nivel; nivel no válido. |
+| P05, P06 | error | Componente faltante o inexistente; subcomponente inexistente o de otro nivel o componente. |
+| P07 | error | Orden faltante, no positivo o repetido en el nivel. |
+| P08, P09 | error | Falta el texto de la pregunta o un descriptor; marcas de negrita sin cerrar. |
+| P10 | error | `reemplaza_a` menciona un ID que no está en el registro. |
+| R01, R02 | error | ID repetido en el registro; estado no válido. |
+| R03, R04 | error | Pregunta o término existente no vigente en el registro; ID vigente que no existe. |
+| G01, G02, G04 | error | ID de término repetido; término sin texto; término o variante repetido en el glosario. |
+| G03 | aviso | Término sin definición. |
+| T01 | error | Estado de traducción no válido. |
+| T02, T03 | aviso | Traducción de un texto o término que ya no existe. |
+
+# Resumen
+
+La carpeta `definiciones/` contiene todo lo que describe una versión de la herramienta, en archivos de texto que se pueden revisar y comparar en git. El catálogo de Excel es una vista editable de esa misma carpeta, y `validar_definiciones()` comprueba la coherencia antes de generar el catálogo o los libros de respuestas.

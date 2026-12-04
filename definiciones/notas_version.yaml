@@ -1,0 +1,234 @@
+- objeto: (todos)
+  campo: (todos)
+  antes: ''
+  despues: ''
+  motivo: 'Se normalizaron los espacios en 679 textos de la V3: espacios repetidos,
+    espacios al inicio o al final de cada línea, espacios antes de la puntuación y
+    líneas en blanco repetidas.'
+- objeto: N-0003
+  campo: pregunta
+  antes: Existe una política que aplica el enfoque del curso de vida al PAI para llega
+    a la niñez, la adolescencia, la edad adulta, durante el embarazo y en la vejez
+  despues: Existe una política que aplica el enfoque del curso de vida al PAI para
+    llegar a la niñez, la adolescencia, la edad adulta, durante el embarazo y en la
+    vejez
+  motivo: Errata de la V3.
+- objeto: N-0045
+  campo: nivel_1
+  antes: El Ministerio de Sanidad **no incluye ninguna necesidad de financiación para
+    el PAI nacional** en su solicitud de presupuesto general al Ministerio de Hacienda.
+  despues: El Ministerio de Salud **no incluye ninguna necesidad de financiación para
+    el PAI nacional** en su solicitud de presupuesto general al Ministerio de Hacienda.
+  motivo: Errata de la V3 («Sanidad» por «Salud»).
+- objeto: N-0045
+  campo: nivel_2
+  antes: '**Se presentan las necesidades anuales** del programa de vacunación por
+    el Ministerio de Sanidad **sin aportes del PAI naciona**l.'
+  despues: '**Se presentan las necesidades anuales** del programa de vacunación por
+    el Ministerio de Salud **sin aportes del PAI naciona**l.'
+  motivo: Errata de la V3 («Sanidad» por «Salud»).
+- objeto: N-0045
+  campo: nivel_3
+  antes: Hay **comunicación entre el PAI nacional y el Ministerio de Sanidad** sobre
+    las necesidades de financiación del programa de vacunación, **pero ocurre sólo
+    durante el desarrollo del plan plurianual.**
+  despues: Hay **comunicación entre el PAI nacional y el Ministerio de Salud** sobre
+    las necesidades de financiación del programa de vacunación, **pero ocurre sólo
+    durante el desarrollo del plan plurianual.**
+  motivo: Errata de la V3 («Sanidad» por «Salud»).
+- objeto: N-0045
+  campo: nivel_4
+  antes: '**Hay comunicación entre el PAI nacional y el Ministerio de Sanidad sobre
+    las necesidades de financiación** anual del programa de inmunización, pero l**a
+    comunicación es informal.**'
+  despues: '**Hay comunicación entre el PAI nacional y el Ministerio de Salud sobre
+    las necesidades de financiación** anual del programa de inmunización, pero l**a
+    comunicación es informal.**'
+  motivo: Errata de la V3 («Sanidad» por «Salud»).
+- objeto: N-0059
+  campo: pregunta
+  antes: El registro de vacunación contra COVID-19 esta integrado al sistema de registro
+    de vacunación de rutina
+  despues: El registro de vacunación contra COVID-19 está integrado al sistema de
+    registro de vacunación de rutina
+  motivo: Errata de la V3 (tilde).
+- objeto: N-0068
+  campo: pregunta
+  antes: |-
+    Existe un sistema de información (electrónico o en papel) que registra la gestión de vacunas e insumos y otros inventarios auxiliares en todos los niveles. Contiene al menos las siguientes variables críticas para la gestión del inventario:
+    - Vacuna/diluyente:
+    1. Tipo de vacuna
+    2. Presentación de la vacuna (por ejemplo, líquida, sólida, monodosis, multidosis, etc.)
+    3. Número de lote
+    4. Fabricante
+    5. Fecha de vencimiento
+    - Jeringas:
+    6. Tipo de jeringa
+    7. Fecha de vencimiento.
+    8. Presentación de la jeringa
+    - Alertas:
+    9. Cuando las vacunas, diluyentes y jeringas están llegando a su fecha de vencimiento.
+    10.Ccuando las vacunas, diluyentes y jeringas están llegando a su stock mínimo de seguridad
+  despues: |-
+    Existe un sistema de información (electrónico o en papel) que registra la gestión de vacunas e insumos y otros inventarios auxiliares en todos los niveles. Contiene al menos las siguientes variables críticas para la gestión del inventario:
+    - Vacuna/diluyente:
+    1. Tipo de vacuna
+    2. Presentación de la vacuna (por ejemplo, líquida, sólida, monodosis, multidosis, etc.)
+    3. Número de lote
+    4. Fabricante
+    5. Fecha de vencimiento
+    - Jeringas:
+    6. Tipo de jeringa
+    7. Fecha de vencimiento.
+    8. Presentación de la jeringa
+    - Alertas:
+    9. Cuando las vacunas, diluyentes y jeringas están llegando a su fecha de vencimiento.
+    10. Cuando las vacunas, diluyentes y jeringas están llegando a su stock mínimo de seguridad
+  motivo: Errata de la V3.
+- objeto: N-0086
+  campo: pregunta
+  antes: En los últimos cinco años se han realizado en el país evaluaciones para comprender
+    la aceptación y las barreras a la vacunación del programa de regular incluidas
+    las vacunas COVID-19 y los resultados se utilizaron para elaborar planes de comunicación
+    basados en evidencia
+  despues: En los últimos cinco años se han realizado en el país evaluaciones para
+    comprender la aceptación y las barreras a la vacunación del programa regular incluidas
+    las vacunas COVID-19 y los resultados se utilizaron para elaborar planes de comunicación
+    basados en evidencia
+  motivo: Errata de la V3.
+- objeto: N-0089
+  campo: pregunta
+  antes: |-
+    El Ministerio de Sanidad ha implementado un plan de comunicación en los últimos 12 meses para promover y educar a la población sobre la inmunización (excluyendo COVID-19) que incluye las siguientes:
+    1.-Actividades de comunicación (por ejemplo, radio, televisión, periódicos, redes sociales)
+    2.- Comunicaciones locales/actividades de participación comunitaria (comunicación en aldeas o vecindarios, grupos comunitarios, grupos religiosos, organizaciones educativas, organismos profesionales médicos).
+  despues: |-
+    El Ministerio de Salud ha implementado un plan de comunicación en los últimos 12 meses para promover y educar a la población sobre la inmunización (excluyendo COVID-19) que incluye las siguientes:
+    1.-Actividades de comunicación (por ejemplo, radio, televisión, periódicos, redes sociales)
+    2.- Comunicaciones locales/actividades de participación comunitaria (comunicación en aldeas o vecindarios, grupos comunitarios, grupos religiosos, organizaciones educativas, organismos profesionales médicos).
+  motivo: Errata de la V3 («Sanidad» por «Salud»).
+- objeto: N-0090
+  campo: pregunta
+  antes: |-
+    El Ministerio de Sanidad ha implementado un plan de comunicación en los últimos 12 meses para promover y educar a la población sobre la inmunización contra el COVID-19 que incluye lo siguiente
+    1. actividades de comunicación (p. ej., radio, televisión, periódicos, redes sociales)
+    2. comunicaciones locales /actividades de participación comunitaria (comunicación en la aldea o vecindario, grupos comunitarios, grupos religiosos, organizaciones educativas, organismos profesionales médicos)
+  despues: |-
+    El Ministerio de Salud ha implementado un plan de comunicación en los últimos 12 meses para promover y educar a la población sobre la inmunización contra el COVID-19 que incluye lo siguiente
+    1. actividades de comunicación (p. ej., radio, televisión, periódicos, redes sociales)
+    2. comunicaciones locales /actividades de participación comunitaria (comunicación en la aldea o vecindario, grupos comunitarios, grupos religiosos, organizaciones educativas, organismos profesionales médicos)
+  motivo: Errata de la V3 («Sanidad» por «Salud»).
+- objeto: N-C03-S01
+  campo: nombre
+  antes: plan nacional
+  despues: Plan nacional
+  motivo: Mayúscula inicial del nombre del subcomponente.
+- objeto: C04
+  campo: nombre
+  antes: Vigilancia Epidemiológica
+  despues: Vigilancia epidemiológica
+  motivo: Mayúscula innecesaria; coincide con el nombre del nivel subnacional.
+- objeto: S-0007
+  campo: pregunta
+  antes: La microplanificación del programa de vacunación de retuina incluye la vacunación
+    contra COVID-19
+  despues: La microplanificación del programa de vacunación de rutina incluye la vacunación
+    contra COVID-19
+  motivo: Errata de la V3.
+- objeto: S-0010
+  campo: nivel_3
+  antes: '**Se ha establecido la coordinación dentro del sector salud.**, pero hay
+    **falta de coordinación con otros sectores del Gobierno.**'
+  despues: '**Se ha establecido la coordinación dentro del sector salud**, pero hay
+    **falta de coordinación con otros sectores del Gobierno.**'
+  motivo: Errata de la V3 (puntuación).
+- objeto: S-0015
+  campo: nivel_3
+  antes: '**Se han realizado evaluaciones de riesgo de Polio o de sarampión/rubéola**
+    **al menos una vez en los últimos 3 años, de acuerdo con la metodología de las
+    guías de la OPS/OMS.**.'
+  despues: '**Se han realizado evaluaciones de riesgo de Polio o de sarampión/rubéola**
+    **al menos una vez en los últimos 3 años, de acuerdo con la metodología de las
+    guías de la OPS/OMS.**'
+  motivo: Errata de la V3 (puntuación).
+- objeto: S-0021
+  campo: pregunta
+  antes: Puede mencionar correctamente las definiciones e investigación de un caso
+    probabñe de PFA.
+  despues: Puede mencionar correctamente las definiciones e investigación de un caso
+    probable de PFA.
+  motivo: Errata de la V3.
+- objeto: S-0059
+  campo: pregunta
+  antes: |-
+    El sector privado/sociedad civil (con y sin fines de lucro) ofrece servicios de vacunación e incluye los siguientes elementos:
+    1. - Mantener la coordinación con el PAI
+    2. - seguir las regulaciones y políticas del PAI
+    3. - reportar datos sobre las dosis administradas al PAI o vacunas comparables
+    4.- El PAI proporciona vacunas de el calendario nacional
+  despues: |-
+    El sector privado/sociedad civil (con y sin fines de lucro) ofrece servicios de vacunación e incluye los siguientes elementos:
+    1. - Mantener la coordinación con el PAI
+    2. - seguir las regulaciones y políticas del PAI
+    3. - reportar datos sobre las dosis administradas al PAI o vacunas comparables
+    4.- El PAI proporciona vacunas del calendario nacional
+  motivo: Errata de la V3.
+- objeto: T-001
+  campo: termino
+  antes: Programa Esencial de Inmunización (PAI)
+  despues: Programa Ampliado de Inmunización (PAI)
+  motivo: Nombre del programa en la Región de las Américas, como en las preguntas.
+- objeto: T-001
+  campo: definicion
+  antes: El Programa Esencial de Inmunización (PAI) tiene como objetivo fortalecer
+    los programas, el suministro y la entrega de vacunas, y garantizar el acceso universal
+    a todas las vacunas relevantes para todas las poblaciones a lo largo del ciclo
+    de vida.
+  despues: El Programa Ampliado de Inmunización (PAI) tiene como objetivo fortalecer
+    los programas, el suministro y la entrega de vacunas, y garantizar el acceso universal
+    a todas las vacunas relevantes para todas las poblaciones a lo largo del ciclo
+    de vida.
+  motivo: Nombre del programa en la Región de las Américas, como en las preguntas.
+- objeto: T-003
+  campo: termino
+  antes: Vacunación durante el ciclo de vida.
+  despues: Vacunación durante el ciclo de vida
+  motivo: Se quitó el punto final del término.
+- objeto: T-018
+  campo: termino
+  antes: Caso confirmado
+  despues: Caso confirmado (sarampión y rubéola)
+  motivo: El término aparece dos veces en la V3 con definiciones distintas; se distingue
+    por enfermedad.
+- objeto: T-030
+  campo: termino
+  antes: Caso confirmado
+  despues: Caso confirmado (polio)
+  motivo: El término aparece dos veces en la V3 con definiciones distintas; se distingue
+    por enfermedad.
+- objeto: N-C07-S01
+  campo: nombre
+  antes: Sistemas e infraestructura de información.
+  despues: Sistemas e infraestructura de información
+  motivo: Se quitó el punto final del nombre del subcomponente.
+- objeto: N-C07-S02
+  campo: nombre
+  antes: Análisis y envío de datos.
+  despues: Análisis y envío de datos
+  motivo: Se quitó el punto final del nombre del subcomponente.
+- objeto: N-C08-S02
+  campo: nombre
+  antes: Gestión y distribución de vacunas.
+  despues: Gestión y distribución de vacunas
+  motivo: Se quitó el punto final del nombre del subcomponente.
+- objeto: S-C12-S01
+  campo: nombre
+  antes: Eventos Supuestamente Atribuibles a la Vacunación e Inmunización.
+  despues: Eventos Supuestamente Atribuibles a la Vacunación e Inmunización
+  motivo: Se quitó el punto final del nombre del subcomponente.
+- objeto: C05
+  campo: nombre
+  antes: Recursos humanos y gestión financiera
+  despues: Recursos humanos y planificación financiera
+  motivo: En la V3, el nivel subnacional usaba otro nombre; la V4 usa el del nivel
+    nacional.

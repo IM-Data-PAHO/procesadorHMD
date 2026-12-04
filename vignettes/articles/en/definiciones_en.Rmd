@@ -1,0 +1,293 @@
+---
+title: "Definition files"
+subtitle: "The definiciones/ folder"
+author: "HMD-PAI technical team"
+date: "December 4, 2026"
+output:
+  html_document:
+    self_contained: true
+    theme: cosmo
+    highlight: tango
+    code_folding: show
+    code_download: true
+    toc: true
+    toc_depth: 2
+---
+
+```{=html}
+<div class="d-grid gap-2 d-sm-flex mb-3">
+  <a href="../es/definiciones_es.html" class="btn btn-outline-primary" role="button">🌐 Lea esto en español</a>
+</div>
+```
+
+```{r setup, include = FALSE, message = FALSE, warning = FALSE}
+library(procesadorHMD)
+library(knitr)
+```
+
+# Purpose
+
+Each version of the tool is a folder of YAML files: `definiciones/`. It is the official source. The Excel catalog and the answer workbooks are generated from it.
+
+- `leer_definiciones()` reads the folder and `escribir_definiciones()` writes it.
+- `validar_definiciones()` checks that the content is consistent.
+- `generar_catalogo()` and `leer_catalogo()` show the same content in Excel for review and editing.
+
+The tool is written in Spanish, so field values such as states and types are Spanish words.
+
+> **Note**
+>
+> The same reference is available in R with `?formato_definiciones`.
+
+# Editing a version
+
+There are two ways, and both end in the same folder:
+
+1. **Through the catalog.** Generate the catalog, edit it in Excel, read it, validate it and write the folder.
+
+```{r flujo-catalogo, eval = FALSE}
+def <- leer_definiciones("definiciones")
+generar_catalogo(def, "salidas/catalogo.xlsx")
+# ... editing in Excel ...
+def <- leer_catalogo("salidas/catalogo.xlsx")
+resumen_validacion(validar_definiciones(def))
+escribir_definiciones(def, "definiciones")
+```
+
+2. **Directly in the YAML files.** Edit the files in a text editor and check them:
+
+```{r flujo-yaml, eval = FALSE}
+def <- leer_definiciones("definiciones")
+resumen_validacion(validar_definiciones(def))
+```
+
+> **Note**
+>
+> `escribir_definiciones()` rewrites every file (except `mapeos/`) in a fixed order and format. Comments added by hand are lost when the folder is written again, for example after editing the catalog. Each file starts with a comment that says so.
+
+# The folder
+
+| File | Content |
+|------|---------|
+| `version.yaml` | Identity of the version (required). |
+| `componentes.yaml` | Components. |
+| `subcomponentes.yaml` | Subcomponents. |
+| `preguntas/nacional.yaml`, `subnacional.yaml`, `local.yaml` | Questions of each level. |
+| `glosario/<idioma>.yaml` | Glossary in the source language (for example `glosario/es.yaml`). |
+| `traducciones/<idioma>.yaml` | Translations into one language (for example `traducciones/en.yaml`). |
+| `registro_ids.yaml` | Every ID ever issued, with its state. |
+| `notas_version.yaml` | Release notes: changes against the previous version. |
+| `mapeos/` | Links to older or external formats, used only by imports. |
+
+A missing file counts as empty, except `version.yaml`.
+
+## Text conventions
+
+- Bold is written `**like this**` in questions and descriptors. The catalog and the workbooks show it as Excel bold.
+- Texts are normalized on reading: repeated spaces, spaces at line ends and before punctuation, and repeated blank lines are removed.
+- Empty optional fields are left out of the files.
+
+# File reference
+
+## version.yaml
+
+```yaml
+id: HMD-PAI-v4.0
+nombre: Herramienta de Monitoreo del Desempeño del PAI (HMD-PAI), versión 4.0
+version_anterior: V3 (HMD-PAI 2.3, 19/09/2025)
+estado: borrador
+fecha: '2026-12-03'
+idioma_fuente: es
+idiomas:
+  - en
+notas: Versión generada a partir de la V3, sin adaptaciones de país.
+```
+
+<details class="params">
+<summary>Fields of version.yaml</summary>
+
+- `id`: version ID, for example `HMD-PAI-v4.0`. Required (rule V01).
+- `nombre`: full name of the version.
+- `version_anterior`: the version this one comes from.
+- `estado`: free text describing the state, for example `borrador`.
+- `fecha`: date of the version, `YYYY-MM-DD`.
+- `idioma_fuente`: language the authors write in, for example `es`. Names the glossary file.
+- `idiomas`: target languages, as a list. The catalog gets a translation sheet for each.
+- `notas`: free notes.
+
+</details>
+
+## componentes.yaml and subcomponentes.yaml
+
+```yaml
+- codigo: N-C02-S01
+  nivel: nacional
+  componente: C02
+  nombre: Plan nacional
+  orden: 1
+```
+
+<details class="params">
+<summary>Fields of components and subcomponents</summary>
+
+Components:
+
+- `codigo`: format `C00`, unique.
+- `nombre`: required.
+- `orden`: position among components.
+
+Subcomponents:
+
+- `codigo`: unique, for example `N-C02-S01` or `L-S01`.
+- `nivel`: `nacional`, `subnacional` or `local`.
+- `componente`: code of an existing component. Absent at the local level.
+- `nombre`: validation gives a warning when empty.
+- `orden`: position within the level.
+
+</details>
+
+## preguntas/\<nivel\>.yaml
+
+The level comes from the file name.
+
+```yaml
+- id: N-0001
+  componente: C01
+  orden: 1
+  pregunta: Existe un marco legal vigente para apoyar la planificación y operación
+    del Programa Ampliado de Inmunización por un período de 5 años.
+  descriptores:
+    - No hay marco legal para apoyar la planificación y operaciones del PAI.
+    - Existe un marco legal obsoleto ...
+    - Está en desarrollo un marco legal ...
+    - Existe un marco legal vigente a nivel central/nacional ...
+    - Existe un marco legal vigente en todos los niveles administrativos ...
+  documentos_referencia: https://iris.paho.org/handle/10665.2/51819 página 15
+```
+
+<details class="params">
+<summary>Fields of a question</summary>
+
+- `id` (required): `N-0000`, `S-0000` or `L-0000` by level, unique, and active in the ID registry. IDs are permanent and never reused.
+- `componente`: required at the national and subnational levels; must exist.
+- `subcomponente`: optional; must exist and belong to the same level and component.
+- `orden` (required): position within the level, a positive whole number, unique within the level.
+- `pregunta` (required): question text.
+- `descriptores` (required): exactly five texts, maturity levels 1 to 5.
+- `evidencia_sugerida`, `documentos_referencia`: optional texts.
+- `reemplaza_a`: optional; IDs of the questions this one replaces, separated by semicolons, each in the ID registry.
+- `nota_cambio`: optional explanation of a change.
+
+</details>
+
+## glosario/\<idioma\>.yaml
+
+```yaml
+- id: T-002
+  termino: Inmunización de rutina
+  definicion: La vacunación de rutina es una de las tres estrategias ...
+  fuente: Curso de Gestión de la Organización Panamericana de la Salud ...
+```
+
+<details class="params">
+<summary>Fields of a term</summary>
+
+- `id`: for example `T-001`, unique and active in the registry.
+- `termino`: required.
+- `variantes`: optional list of other forms of the term.
+- `grupo`: optional theme, for example `Polio`.
+- `definicion`: validation gives a warning when empty.
+- `fuente`: optional.
+
+A term or variant can appear only once in the whole glossary, ignoring case and bold (rule G04), because each form must lead to one definition.
+
+</details>
+
+## traducciones/\<idioma\>.yaml
+
+<details class="params">
+<summary>Fields of the translations</summary>
+
+Two lists:
+
+- `textos`: `objeto` (component or subcomponent code, or question ID), `campo` (`nombre`, `pregunta` or `nivel_1` to `nivel_5`), `texto`, `estado` and `huella`.
+- `glosario`: `id`, `termino`, `variantes`, `definicion`, `estado` and `huella`.
+
+`estado` is `pendiente`, `borrador`, `revisada` or `desactualizada`. `huella` is a short fingerprint of the source text the translation was made from: when the source text changes, the catalog shows the translation as `desactualizada`.
+
+</details>
+
+## registro_ids.yaml
+
+```yaml
+- id: L-0001
+  tipo: pregunta local
+  estado: vigente
+  version_alta: HMD-PAI-v4.0
+```
+
+<details class="params">
+<summary>Fields of the ID registry</summary>
+
+- `id`: the ID.
+- `tipo`: `pregunta nacional`, `pregunta subnacional`, `pregunta local` or `término de glosario`.
+- `estado`: `vigente` (active) or `retirado` (retired).
+- `version_alta`: version that issued the ID.
+- `version_baja`: version that retired it, when retired.
+
+Every existing question and term must be `vigente` here (rule R03), and every `vigente` ID must exist (rule R04). Retired IDs stay in the registry so they are never reused.
+
+</details>
+
+## notas_version.yaml
+
+<details class="params">
+<summary>Fields of the release notes</summary>
+
+- `objeto`: code or ID, or `(todos)`.
+- `campo`: changed field.
+- `antes` and `despues`: old and new text.
+- `motivo`: why it changed.
+
+For each new version, its content is replaced with the changes against the previous version.
+
+</details>
+
+## mapeos/
+
+CSV files that link the IDs of this version to an older or external format, one file per format. `leer_definiciones()` does not read them; only imports of data in that format use them.
+
+`mapeos/v3_v4.csv` links each V4 question to its V3 position:
+
+```
+"id_v4","nivel","hoja_v3","fila_v3","componente","no_v3"
+"N-0001","nacional","Nivel nacional",5,"C01","1"
+```
+
+Links between V4 versions do not go here: they go through `reemplaza_a` and the ID registry, which do not depend on any particular version.
+
+# Validation rules
+
+`validar_definiciones()` reports each finding with a rule code. The first letter names the table: `V` version, `C` components, `S` subcomponents, `P` questions, `R` ID registry, `G` glossary, `T` translations.
+
+| Rule | Severity | Finding |
+|------|----------|---------|
+| V01 | error | The version has no ID. |
+| C01, C02, C03 | error | Repeated component code; code not in `C00` format; component without name. |
+| S01, S02, S03 | error | Repeated subcomponent code; invalid level; component does not exist. |
+| S04 | warning | Subcomponent without name. |
+| P01, P02, P03, P04 | error | Question without ID; repeated ID; ID not in its level's format; invalid level. |
+| P05, P06 | error | Missing or unknown component; unknown subcomponent, or one from another level or component. |
+| P07 | error | Order missing, not positive, or repeated within the level. |
+| P08, P09 | error | Missing question text or descriptor; unclosed bold markers. |
+| P10 | error | `reemplaza_a` names an ID that is not in the registry. |
+| R01, R02 | error | Repeated ID in the registry; invalid state. |
+| R03, R04 | error | Existing question or term not active in the registry; active ID that does not exist. |
+| G01, G02, G04 | error | Repeated term ID; term without text; term or variant repeated in the glossary. |
+| G03 | warning | Term without definition. |
+| T01 | error | Invalid translation state. |
+| T02, T03 | warning | Translation of a text or term that no longer exists. |
+
+# Summary
+
+The `definiciones/` folder holds everything that describes a version of the tool, in text files that can be reviewed and compared in git. The Excel catalog is an editable view of that same folder, and `validar_definiciones()` checks consistency before the catalog or the answer workbooks are generated.

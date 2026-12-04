@@ -1,0 +1,9 @@
+id: HMD-PAI-v4.0
+nombre: Herramienta de Monitoreo del Desempeño del PAI (HMD-PAI), versión 4.0
+version_anterior: V3 (HMD-PAI 2.3, 19/09/2025)
+estado: borrador
+fecha: '2026-12-03'
+idioma_fuente: es
+idiomas:
+  - en
+notas: Versión generada a partir de la V3, sin adaptaciones de país.

@@ -1,0 +1,39 @@
+- codigo: C01
+  nombre: Prioridad política
+  orden: 1
+- codigo: C02
+  nombre: Planificación y programación
+  orden: 2
+- codigo: C03
+  nombre: Organización y coordinación
+  orden: 3
+- codigo: C04
+  nombre: Vigilancia epidemiológica
+  orden: 4
+- codigo: C05
+  nombre: Recursos humanos y planificación financiera
+  orden: 5
+- codigo: C06
+  nombre: Capacitación y supervisión
+  orden: 6
+- codigo: C07
+  nombre: Sistema de información
+  orden: 7
+- codigo: C08
+  nombre: Cadena de frío
+  orden: 8
+- codigo: C09
+  nombre: Suministro de vacunas
+  orden: 9
+- codigo: C10
+  nombre: Evaluación e investigación
+  orden: 10
+- codigo: C11
+  nombre: Comunicación social
+  orden: 11
+- codigo: C12
+  nombre: Vacunación segura
+  orden: 12
+- codigo: C13
+  nombre: Ejecución
+  orden: 13

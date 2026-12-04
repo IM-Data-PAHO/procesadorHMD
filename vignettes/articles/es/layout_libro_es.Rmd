@@ -1,0 +1,349 @@
+---
+title: "Referencia del layout del libro"
+subtitle: "layout.yaml y diccionario.yaml"
+author: "Equipo técnico HMD-PAI"
+date: "4 de diciembre de 2026"
+output:
+  html_document:
+    self_contained: true
+    theme: cosmo
+    highlight: tango
+    code_folding: show
+    code_download: true
+    toc: true
+    toc_depth: 2
+---
+
+```{=html}
+<div class="d-grid gap-2 d-sm-flex mb-3">
+  <a href="../en/layout_libro_en.html" class="btn btn-outline-primary" role="button">🌐 Read this in English</a>
+</div>
+```
+
+```{r setup, include = FALSE, message = FALSE, warning = FALSE}
+library(procesadorHMD)
+library(knitr)
+copia_layout <- function(cambiar) {
+  lay <- yaml::read_yaml(system.file("esquema", "layout.yaml", package = "procesadorHMD"))
+  lay <- cambiar(lay)
+  f <- tempfile(fileext = ".yaml")
+  yaml::write_yaml(lay, f)
+  f
+}
+```
+
+# Para qué sirve
+
+El libro de respuestas es el archivo de Excel que completan los equipos durante un Monitoreo. Su estructura (en qué hoja, fila y columna va cada dato, y con qué etiqueta) está descrita en un único archivo: `inst/esquema/layout.yaml`.
+
+- `generar_libro_respuestas()` escribe cada dato donde el layout lo indica.
+- `leer_libro_respuestas()` busca cada dato en el mismo lugar y comprueba que la etiqueta esté donde debe estar.
+
+Como ambas funciones leen el mismo archivo, cambiar una etiqueta, un ancho o una fila en el layout cambia el libro generado y el lector a la vez, sin tocar el código.
+
+Un segundo archivo, `inst/esquema/diccionario.yaml`, describe qué *significa* cada campo. El layout dice *dónde* va; el diccionario dice *qué es*. Todo campo que use el layout debe estar en el diccionario.
+
+> **Nota**
+>
+> La misma referencia está disponible en R con `?esquema_layout` y `?esquema_diccionario`.
+
+# Cómo editar el layout
+
+1. Edite `inst/esquema/layout.yaml` en el código fuente del paquete.
+2. Compruebe el archivo con `validar_layout("inst/esquema/layout.yaml")` y corrija cada problema que aparezca.
+3. Vuelva a cargar el paquete (`devtools::load_all()`) o reinstálelo. El paquete no genera libros mientras el layout tenga problemas.
+4. Genere una plantilla, ábrala en Excel y ejecute las pruebas del paquete (`devtools::test()`).
+
+El layout instalado se comprueba así:
+
+```{r validar-instalado}
+validar_layout()
+```
+
+> **Nota**
+>
+> El lector compara cada etiqueta en la posición que indica el layout. Un libro generado con un layout no se puede leer con otro layout que haya movido o renombrado sus campos. Cambie el layout entre Monitoreos, nunca durante uno.
+
+# Qué se puede cambiar
+
+## Solo en el YAML
+
+- Etiquetas (`etiqueta`), anchos de columna (`ancho`) y todas las posiciones de filas y columnas.
+- Nombres de las hojas fijas (`hojas_fijas`).
+- Textos de las listas desplegables y de los tipos de fila, conservando los prefijos numéricos que usa el lector.
+- El orden de las columnas de cualquier tabla.
+- Quién llena cada columna de las hojas de territorio (`llena`), qué columnas son adaptables (`adaptable`) y qué campos del encabezado son editables.
+- Los campos de metadatos: se pueden agregar, quitar o mover, excepto `editor`.
+- Las columnas de «Preguntas nuevas» y «Registro de cargas», los campos del glosario que muestra «Glosario» y las columnas de la lista de territorios de «Metadatos».
+
+## Con cambios en el código del paquete
+
+- Agregar o quitar columnas de la tabla de las hojas de territorio, campos del encabezado de esas hojas, campos de los bloques de establecimiento o columnas de la tabla de respuestas (`respuestas`). El lector llena esos campos por nombre.
+- Colores, títulos de las hojas y el texto de «Instrucciones».
+- La cantidad de niveles de madurez (cinco descriptores por pregunta).
+
+`validar_layout()` señala estos casos con el mensaje «requiere cambios en el código».
+
+# Convenciones
+
+| Tipo | Qué es |
+|------|--------|
+| fila | Número entero desde 1: el número de fila de Excel. |
+| columna | Número entero desde 1: 1 es la columna A, 2 es la B, y así sucesivamente. |
+| `ancho` | Ancho de columna de Excel, en caracteres. |
+| `etiqueta` | Texto que se ve en el libro. El lector lo compara exactamente (sin contar espacios repetidos), por lo que no puede repetirse dentro de su tabla o encabezado. |
+| `campo` | Nombre del campo en el diccionario de datos. No aparece en el libro. |
+| lógico | `true` o `false`. Si se omite, vale `false`. |
+
+Algunos textos deben ir entre comillas porque YAML los interpretaría de otra forma:
+
+- `no`, `yes`, `on`, `off`, `true`, `false` y `null` se leen como valores lógicos. Por eso el campo del número de pregunta se escribe `campo: "no"`.
+- Un texto que contiene `: ` o que empieza con un símbolo también necesita comillas, por ejemplo `etiqueta: "Desafíos: PAI"`.
+
+Cada elemento de una lista empieza con `- ` y cada clave va en su propia línea:
+
+```yaml
+    - campo: editor
+      etiqueta: EDITOR
+      fila: 13
+      editable: true
+      obligatorio: true
+```
+
+# Referencia de claves
+
+El archivo tiene diez claves principales, todas obligatorias. Una clave desconocida es un error, no un ajuste que se ignora: así una clave mal escrita no pasa inadvertida.
+
+| Clave | Contenido |
+|-------|-----------|
+| `version` | Versión del formato del layout. Este paquete lee la versión `1`. |
+| `hojas_fijas` | Nombres de las hojas que tiene todo libro. |
+| `listas` | Valores de las listas desplegables. |
+| `tipos_fila` | Textos de la columna «Tipo de fila». |
+| `metadatos` | La hoja «Metadatos». |
+| `territorio` | Las hojas de territorio (nacional, subnacional y local). |
+| `preguntas_nuevas` | La hoja «Preguntas nuevas». |
+| `glosario` | La hoja «Glosario». |
+| `registro_cargas` | La hoja «Registro de cargas». |
+| `respuestas` | Columnas de la tabla de respuestas que devuelve el lector. |
+
+## hojas_fijas
+
+<details class="params">
+<summary>Claves de hojas_fijas</summary>
+
+- `instrucciones`, `metadatos`, `preguntas_nuevas`, `glosario`, `registro_cargas`: nombre de cada hoja fija, de hasta 31 caracteres (el límite de Excel). Los nombres deben ser distintos.
+
+Toda hoja que no sea una de estas se lee como hoja de territorio.
+
+</details>
+
+## listas
+
+<details class="params">
+<summary>Claves de listas</summary>
+
+- `puntaje`: seis valores que empiezan con 0 a 5, en ese orden. El lector conserva el número.
+- `estado`: dos valores que empiezan con 1 (incluida) y 2 (excluida).
+- `operacion`: dos valores que empiezan con 1 (sobrescribir) y 2 (borrar).
+- `riesgo`: cualquier texto.
+- `nivel_territorio`: exactamente `[subnacional, local]`.
+
+Los valores no pueden contener comas, porque Excel las usa para separar los elementos de la lista. El número inicial de cada valor es lo que guarda el lector, de modo que los textos pueden reformularse o traducirse sin afectar las cargas anteriores.
+
+</details>
+
+## tipos_fila
+
+<details class="params">
+<summary>Claves de tipos_fila</summary>
+
+- `encabezado`: filas de título de componente y subcomponente.
+- `pregunta`: filas de pregunta.
+- `adaptacion_vacia` y `adaptacion_con_contenido`: filas de adaptación. Una fórmula elige el texto según la fila tenga contenido o no, de modo que el Autofiltro puede ocultar las filas de adaptación vacías.
+- `establecimiento`: filas de los bloques de establecimiento en las hojas locales.
+
+Los textos deben ser distintos.
+
+</details>
+
+## metadatos
+
+<details class="params">
+<summary>Claves de metadatos</summary>
+
+- `col_etiqueta` (columna): columna de las etiquetas.
+- `col_valor` (columna): columna de los valores. La columna a su derecha lleva la nota de los campos obligatorios, así que `col_etiqueta` no puede estar ahí.
+- `fila_titulo` (fila): fila del título de la hoja.
+- `campos` (lista): un elemento por campo de metadatos, con:
+  - `campo` y `etiqueta` (obligatorios). El campo `editor` debe estar.
+  - `fila` (obligatoria): debajo de `fila_titulo`, encima de la lista de territorios y distinta para cada campo.
+  - `editable`: `true` pinta de amarillo la celda del valor y la desbloquea.
+  - `obligatorio`: `true` pinta de rojo la celda vacía y agrega la nota «Obligatorio para cargar el libro.»
+- `territorios` (grupo): la lista de territorios, con:
+  - `fila_titulo`: fila de su título.
+  - `fila_encabezado`: fila de los encabezados de la tabla, debajo del título.
+  - `filas_libres`: filas en blanco para los territorios que se agreguen durante el Monitoreo.
+  - `columnas`: lista de columnas con `campo`, `etiqueta` y `ancho`. Los campos posibles son `nivel`, `codigo`, `nombre`, `tipo` y `codigo_superior`; `nivel` y `codigo` son obligatorios.
+
+El generador llena `pais`, `nombre_pais`, `id_monitoreo` (sugerido), `version`, `id_adaptacion`, `idioma` y `fecha_generacion`. Cualquier otro campo empieza vacío. El lector devuelve todos los campos.
+
+</details>
+
+## territorio
+
+Se aplica a todas las hojas de territorio.
+
+<details class="params">
+<summary>Claves de territorio</summary>
+
+- `fila_titulo` (fila): fila del título de la hoja.
+- `col_etiqueta` y `col_valor` (columnas): columnas de las etiquetas y los valores del encabezado y de los bloques de establecimiento. Como también son posiciones dentro de la tabla, no pueden ser las columnas de `id_pregunta` ni de `tipo_fila`, que el lector usa para reconocer cada fila.
+- `encabezado` (lista): campos del encabezado, cada uno con `campo`, `etiqueta`, `fila`, opcionalmente `editable` y opcionalmente `niveles`, los niveles cuyas hojas muestran el campo (si se omite, todos). Los campos son `nivel`, `codigo_territorio`, `nombre_territorio`, `fecha_aplicacion`, `equipo` y `riesgo`.
+- `fila_aviso` (fila): fila del aviso sobre la estructura de la hoja. Los campos del encabezado van encima.
+- `fila_encabezado_tabla` (fila): fila de los encabezados de la tabla, debajo de `fila_aviso`.
+- `establecimiento` (lista): campos de cada bloque de establecimiento, con `campo` y `etiqueta`. Los campos posibles son `codigo_territorio`, `nombre_territorio`, `tipo_territorio` y `riesgo`. El primero debe ser `codigo_territorio`, porque el lector empieza un establecimiento nuevo en esa fila.
+- `columnas` (lista): columnas de la tabla, cada una con:
+  - `campo`, `etiqueta` y `ancho` (obligatorios).
+  - `llena` (obligatoria): quién llena la columna. `generador` (gris y bloqueada, la escribe el paquete), `equipo` (amarilla y editable en las filas de pregunta) o `autores` (bloqueada y sin color, para textos que los autores mantienen en la definición, como la evidencia sugerida).
+  - `adaptable`: `true` permite editar la celda en las filas de adaptación. Al menos una columna debe ser adaptable.
+  - `lista`: nombre de una lista de `listas`, para mostrar una lista desplegable en las filas de pregunta. `puntaje`, `estado` y `operacion` deben usar la lista del mismo nombre.
+
+La tabla debe tener exactamente estas columnas, en cualquier orden: `id_pregunta`, `tipo_fila`, `no`, `componente`, `subcomponente`, `pregunta`, `nivel_1` a `nivel_5`, `puntaje`, `estado`, `motivo`, `desafio_pai`, `desafio_ms`, `desafio_otros_sectores`, `desafio_ops`, `recomendaciones`, `comentarios`, `evidencia_sugerida`, `documentos_referencia`, `evidencia_respaldo`, `estado_revision`, `ultima_modificacion`, `editor_fila` y `operacion`.
+
+</details>
+
+## preguntas_nuevas, glosario y registro_cargas
+
+<details class="params">
+<summary>Claves de las demás hojas</summary>
+
+- `fila_encabezado` (fila): fila de los encabezados de la tabla.
+- `columnas` (lista): columnas con `campo`, `etiqueta` y `ancho`.
+- `filas_libres` (solo «Preguntas nuevas»): filas en blanco para proponer preguntas.
+
+En «Preguntas nuevas», el encabezado no puede ir en la fila 1, que lleva el título, y las columnas `nivel`, `componente` y `puntaje` tienen listas desplegables cuando están presentes. Las columnas de «Glosario» pueden ser `termino`, `variantes`, `definicion`, `fuente`, `grupo` e `id`. «Registro de cargas» solo tiene encabezados: el dashboard agrega una fila por consolidación.
+
+</details>
+
+## respuestas
+
+<details class="params">
+<summary>Claves de respuestas</summary>
+
+- `columnas`: columnas de la tabla de respuestas que devuelve `leer_libro_respuestas()`, en el orden de salida. El orden se puede cambiar; el conjunto de columnas no.
+
+</details>
+
+# Ejemplos
+
+## Ejemplo 1: mover un campo y cambiar su etiqueta
+
+Para que EDITOR aparezca más arriba en «Metadatos» y diga «Responsable del libro», basta con cambiar su fila y su etiqueta, y mover a la fila 13 el campo que ocupaba la fila 3:
+
+```yaml
+    - campo: pais
+      etiqueta: Código de país
+      fila: 13
+    ...
+    - campo: editor
+      etiqueta: Responsable del libro
+      fila: 3
+      editable: true
+      obligatorio: true
+```
+
+Si se mueve un campo a una fila ocupada sin mover el otro, la comprobación lo indica:
+
+```{r ejemplo-fila}
+f <- copia_layout(function(lay) {
+  lay$metadatos$campos[[11]]$fila <- 3
+  lay
+})
+validar_layout(f)
+```
+
+## Ejemplo 2: cambiar los textos de una lista
+
+Los textos del puntaje pueden reformularse, siempre que cada valor siga empezando con su número:
+
+```yaml
+  puntaje: ["0 - No aplica", "1 - Inicial", "2 - Gestionado", "3 - Definido",
+            "4 - Medido", "5 - Optimizado"]
+```
+
+Si un valor pierde su número, el lector no sabría qué puntaje es:
+
+```{r ejemplo-lista}
+f <- copia_layout(function(lay) {
+  lay$listas$puntaje[5] <- "Gestionado cuantitativamente"
+  lay
+})
+validar_layout(f)
+```
+
+## Ejemplo 3: agregar un campo de metadatos
+
+Un campo nuevo de metadatos se agrega en dos pasos:
+
+1. Agregue el campo al diccionario (`inst/esquema/diccionario.yaml`), con su tipo, dónde aparece y qué significa.
+2. Agréguelo al layout, en una fila libre.
+
+```yaml
+    - campo: punto_focal
+      etiqueta: Punto focal del país
+      fila: 15
+      editable: true
+```
+
+Si se omite el primer paso, la comprobación lo indica:
+
+```{r ejemplo-campo}
+f <- copia_layout(function(lay) {
+  lay$metadatos$campos[[13]] <- list(campo = "punto_focal", etiqueta = "Punto focal del país", fila = 15L,
+                                     editable = TRUE)
+  lay
+})
+validar_layout(f)
+```
+
+## Ejemplo 4: errores frecuentes
+
+Una clave mal escrita, una lista que no existe y un campo `no` sin comillas producen estos mensajes:
+
+```{r ejemplo-errores}
+f <- copia_layout(function(lay) {
+  lay$territorio$col_etiquta <- 6
+  lay$territorio$columnas[[12]]$lista <- "puntajes"
+  lay$territorio$columnas[[3]]$campo <- FALSE
+  lay
+})
+validar_layout(f)
+```
+
+# Diccionario de datos
+
+`inst/esquema/diccionario.yaml` tiene `version` y `campos`, una lista con un elemento por campo:
+
+| Clave | Obligatoria | Contenido |
+|-------|-------------|-----------|
+| `campo` | sí | Nombre del campo, único en el diccionario. |
+| `tipo` | sí | Clase de valor: `código`, `texto`, `texto con negrita`, `entero`, `fecha`, `lista`, `lista de códigos` o `lista de textos`. |
+| `valores` | no | Valores permitidos, como lista, cuando el campo toma valores de un conjunto fijo. |
+| `artefactos` | sí | Dónde aparece el campo: `catalogo` (catálogo de Excel), `yaml` (archivos de definiciones), `libro` (libro de respuestas) y `respuestas` (tabla de respuestas del lector). |
+| `descripcion` | sí | Qué significa el campo, en lenguaje sencillo. |
+
+Un campo conserva el mismo nombre en todos los archivos. Cuando un nombre significa cosas algo distintas según la tabla (por ejemplo `estado`), la descripción lo aclara. Agregue el campo al diccionario antes de usarlo en el layout.
+
+`diccionario_datos()` devuelve el diccionario como tabla:
+
+```{r diccionario}
+dic <- diccionario_datos()
+dic$artefactos <- vapply(dic$artefactos, paste, character(1), collapse = ", ")
+dic$valores <- vapply(dic$valores, paste, character(1), collapse = ", ")
+kable(dic, caption = "Diccionario de datos")
+```
+
+# Resumen
+
+El layout permite que el equipo técnico ajuste el libro de respuestas (etiquetas, posiciones, anchos, listas y qué celdas llena cada quien) sin modificar el código, y `validar_layout()` comprueba cada cambio antes de generar un libro. Los cambios que alteran qué datos se leen, como agregar columnas a las hojas de territorio, siguen requiriendo cambios en el paquete.

@@ -1,0 +1,1363 @@
+- id: S-0001
+  componente: C02
+  subcomponente: S-C02-S01
+  orden: 1
+  pregunta: El nivel Provincial/Departamental/Estatal monitorea la implementación
+    del Plan de Acción anual del PAI, que establece objetivos y metas para el año
+    en curso. Hay informes mensuales, trimestrales o semestrales que brindan evidencia
+    de la implementación.
+  descriptores:
+    - N**o existe un plan de acción anual del PAI.**
+    - Existe un Plan de Acción anual del PAI pero **su implementación no es monitoreada.**
+    - Existe un Plan de Acción anual del PAI, se monitorea su implementación y l**a
+      tasa de implementación es <50% en comparación con el cronograma establecido.**
+    - Existe un Plan de Acción anual del PAI, su implementación es monitoreada y **la
+      tasa de implementación está entre el 50% y el 75% en comparación con el cronograma
+      establecido.**
+    - Existe un Plan de Acción anual del PAI, su implementación es monitoreada y **la
+      tasa de implementación es >75% en comparación con el cronograma establecido.**
+  documentos_referencia: 'Directrices sobre cómo desarrollar un plan de acción: la
+    sección 7 incluye la necesidad de verificar el cumplimientohttps://www.paho.org/es/documentos/instrucciones-preparación-programa-ampliado-plan-de-acción-anual-de-inmunización'
+- id: S-0002
+  componente: C02
+  subcomponente: S-C02-S01
+  orden: 2
+  pregunta: El PAI Provincial/Departamental/Estatal utiliza múltiples fuentes de datos
+    de población en su análisis para establecer una mejor estimación del denominador
+    anual de la población objetivo.
+  descriptores:
+    - El PAI Provincial/ Departamental/ Estatal **no utiliza datos de población**
+      para estimar el denominador de la población objetivo.
+    - El PAI Provincial/Departamental/Estatal utiliza datos de población para estimar
+      el denominador de la población objetivo, específicamente:**- censo oficial -
+      tasas de cobertura de vacunación de años anteriores.**
+    - El PAI Provincial/Departamental/Estatal utiliza datos de población para estimar
+      el denominador de la población objetivo, específicamente:**- censo oficial -
+      tasas de cobertura de vacunación de años anteriores. - otros datos operativos
+      (uso de vacunas, datos administrativos de otros programas, flujos migratorios)**.
+    - 'El PAI Provincial/ Departamental/ Estatal utiliza datos de población para estimar
+      el denominador de la población objetivo, específicamente: **censo oficial -
+      tasas de cobertura de vacunación de años anteriores. - otros datos operativos
+      (uso de vacunas, datos administrativos de otros programas, flujos migratorios)
+      con consulta a nivel municipal/distrital**'
+    - El PAI Provincial/ Departamental/ Estatal utiliza datos de población para estimar
+      el denominador de la población objetivo, específicamente:**- censo oficial -
+      tasas de cobertura de vacunación de años anteriores. - otros datos operativos
+      (uso de vacunas, datos administrativos de otros programas, flujos migratorios)
+      con consulta a nivel municipal/distrital y con otras autoridades fuera del Ministerio
+      de Salud (por ejemplo, oficina nacional de estadísticas).**
+  documentos_referencia: https://iris.paho.org/handle/10665.2/34510 página 63
+- id: S-0003
+  componente: C02
+  subcomponente: S-C02-S01
+  orden: 3
+  pregunta: Los Municipios/Distritos compilan una lista de las comunidades en su área
+    de responsabilidad y mapean los sitios de vacunación.
+  descriptores:
+    - '**Menos del 25%** de Municipios/ Distritos compilan una lista de las comunidades
+      en su área de responsabilidad y mapean los sitios de vacunación.'
+    - '**Entre el 25% y el 49%** de Municipios/ Distritos compilan una lista de las
+      comunidades en su área de responsabilidad y mapean los sitios de vacunación.'
+    - '**Entre el 50% y el 74%** de Municipios/ Distritos compilan una lista de las
+      comunidades en su área de responsabilidad y mapean los sitios de vacunación.'
+    - '**Entre el 75% y el 90%** de Municipios/ Distritos compilan una lista de las
+      comunidades en su área de responsabilidad y mapean los sitios de vacunación.'
+    - '**Más del 90%** de Municipios/ Distritos compilan una lista de las comunidades
+      en su área de responsabilidad y mapean los sitios de vacunación.'
+  documentos_referencia: https://iris.paho.org/handle/10665.2/34510 módulo 2
+- id: S-0004
+  componente: C02
+  subcomponente: S-C02-S02
+  orden: 4
+  pregunta: El programa de rutina desarrolló estrategias para identificar a la población
+    no vacunada y subvacunada para actividades de extensión de vacunación.
+  descriptores:
+    - El programa de rutina no tiene **estrategias desarrolladas** para identificar
+      población no vacunada o insuficientemente vacunada para actividades de extensión
+      de vacunación.
+    - El programa de rutina **está desarrollando estrategias para** identificar población
+      no vacunada o insuficientemente vacunada para actividades de extensión de vacunación.
+    - El programa de rutina **ha desarrollado y aprobado estrategias para** identificar
+      población no vacunada o insuficientemente vacunada para actividades de extensión
+      de vacunación.
+    - El programa de rutina ha desarrollado y aprobado **estrategias** para identificar
+      población no vacunada o insuficientemente vacunada para actividades de extensión
+      de vacunación. Las actividades **han sido implementados parcialmente.**
+    - El programa de rutina ha desarrollado y aprobado **estrategias** para identificar
+      población no vacunada o insuficientemente vacunada para actividades de extensión
+      de vacunación. Las actividades **han sido plenamente implementadas y son monitoreadas.**
+  documentos_referencia: https://iris.paho.org/handle/10665.2/34510 página 63
+- id: S-0005
+  componente: C02
+  subcomponente: S-C02-S02
+  orden: 5
+  pregunta: El nivel Provincial/Departamental/Estatal cuenta con al menos una copia
+    de un manual del PAI que haya sido actualizado en los últimos cinco años.
+  descriptores:
+    - '**No hay manual del PAI disponible a** nivel Provincial/ Departamental/ Estatal'
+    - Un **copia desactualizada** de un manual del PAI está disponible a nivel Provincial/Departamental/Estatal
+    - En el nivel Provincial/ Departamental/ Estatal hay **al menos una copia** de
+      un manual PAI actualizado, y **está en proceso de difundirlo a nivel Municipal/Distrito.**
+    - En el nivel Provincial/ Departamental/ Estatal hay **al menos una copia** de
+      un manual del PAI actualizado, lo ha difundido a nivel Municipal/Distrito,**y
+      está implementando sus contenidos**.
+    - En el nivel Provincial/ Departamental/ Estatal hay **al menos una copia** de
+      un manual del PAI actualizado, lo ha difundido a nivel Municipal/Distrito, **ha
+      implementado sus contenidos, y existen evidencias de su uso.**
+  documentos_referencia: 'https://iris.paho.org/bitstream/handle/10665.2/2381/CD25.R27en.pdf?sequence=1
+    Resuelve #3'
+- id: S-0006
+  componente: C02
+  subcomponente: S-C02-S02
+  orden: 6
+  pregunta: Los Municipios/Distritos cuentan con un microplan actualizado para la
+    operación de la vacunación de rutina que incluye metas, actividades y cronogramas.
+  descriptores:
+    - '**Menos del 25%** de Municipios/ Distritos cuentan con un microplan actualizado
+      para la operación de la vacunación de rutina que incluye metas, actividades
+      y cronogramas.'
+    - '**Entre el 25% y el 49%** de Municipios/ Distritos cuentan con un microplan
+      actualizado para la operación de la vacunación de rutina que incluye metas,
+      actividades y cronogramas.'
+    - '**Entre el 50% y el 74%** de Municipios/ Distritos cuentan con un microplan
+      actualizado para la operación de la vacunación de rutina que incluye metas,
+      actividades y cronogramas.'
+    - '**Entre el 75% y el 90%**de Municipios/ Distritos cuentan con un microplan
+      actualizado para la operación de la vacunación de rutina que incluye metas,
+      actividades y cronogramas.'
+    - '**Más del 90%** de Municipios/ Distritos cuentan con un microplan actualizado
+      para la operación de la vacunación de rutina que incluye metas, actividades
+      y cronogramas.'
+  documentos_referencia: Microplan para llegar a todos los distritos https://cdn.who.int/media/docs/default-source/immunization/reaching-every-district-red/microplanning-for-immunization-service-delivery-using-the-reaching-every-district-(red)-estrategia.pdf?sfvrsn=6f8bee06_3
+- id: S-0007
+  componente: C02
+  subcomponente: S-C02-S02
+  orden: 7
+  pregunta: La microplanificación del programa de vacunación de rutina incluye la
+    vacunación contra COVID-19
+  descriptores:
+    - '**No hay una microplanificación** para el programa de vacunación de rutina.'
+    - '**Existe microplanificación** para la vacunación de rutina, **pero no se han
+      integrado las operaciones de vacunación COVID-19**'
+    - '**Existe una microplanificación** para el programa de vacunación de rutina
+      y **se ha integrado la vunación de COVID-19 en algunas zonas del país.**'
+    - '**Existe una microplanificación** para el programa de vacunación de rutina
+      y **se ha integrado la vacunación de COVID-19 en todo el país, pero no se ha
+      monitoreado su implementación.**'
+    - '**Existe una microplanificación** para el programa de vacunación de rutina
+      y **se ha integrado la vacunación de COVID-19 en todo el país de manera estandarizada
+      y se ha monitoreado su implementación.**'
+- id: S-0008
+  componente: C03
+  orden: 8
+  pregunta: |-
+    Las siguientes unidades/componentes están incluidos o se coordinan con el programa PAI provincial:
+    1.- planificación, seguimiento y evaluación
+    2.- vigilancia epidemiológica
+    3.- Recursos humanos y financieros
+    4.- Capacitación y supervisión
+    5.- Sistema de información
+    6.-Cadena de frío
+    7.- Logística de vacunas e insumos
+    8.- Comunicación social
+  descriptores:
+    - El PAI provincial **no incluye ni coordina con ninguna de las unidades/funciones
+      mencionadas.**
+    - El PAI provincial incluye o coordina **con 1-2 de las unidades/funciones mencionadas.**
+    - El PAI provincial incluye o coordina **con 3-5 de las unidades/funciones mencionadas.**
+    - El PAI provincial incluye o coordina **con 6-7 de las unidades/funciones mencionadas.**
+    - El PAI provincial incluye o coordina **con todas las unidades/funciones mencionadas.**
+  documentos_referencia: https://www.paho.org/es/documentos/instrucciones-preparación-programa-ampliado-plan-de-acción-anual-de-inmunización
+- id: S-0009
+  componente: C03
+  orden: 9
+  pregunta: Se realizan reuniones periódicas de coordinación entre el comité de salud
+    Municipal/Distrital y las autoridades Municipales/Distritales para discutir avances
+    en los operativos de inmunización.
+  descriptores:
+    - '**No se realizan reuniones** entre el comité de salud Municipal/Distrital y
+      las autoridades Municipales/ Distritales.'
+    - '**Se llevan a cabo reuniones** entre el comité de salud Municipal/Distrital
+      y las autoridades Municipales/ Distritales **cuando sea necesario.**'
+    - '**Se llevan a cabo reuniones** entre el comité de salud Municipal/Distrital
+      y las autoridades Municipales/Distritales con agenda y objetivos específicos,
+      **pero no se lleva a cabo con regularidad.**'
+    - '**Se llevan a cabo reuniones** entre el comité de salud Municipal/Distrital
+      y autoridades Municipal/Distrito con autoridades Municipales/Distritales con
+      agenda y objetivos específicos, **se lleva a cabo periódicamente, genera puntos
+      de acción de seguimiento, pero estos puntos no se implementan**'
+    - '**Se llevan a cabo reuniones**entre el comité de salud Municipal/Distrital
+      y las autoridades Municipales/ Distritales con agenda y objetivos específicos,
+      **se lleva a cabo periódicamente, genera puntos de acción de seguimiento y estos
+      puntos se implementan**'
+  documentos_referencia: https://iris.paho.org/handle/10665.2/2380
+- id: S-0010
+  componente: C03
+  orden: 10
+  pregunta: Existe una coordinación establecida y regular dentro del sector de la
+    salud y con otros sectores del Gobierno.
+  descriptores:
+    - No hay **coordinación** dentro del sector salud o con otros sectores del Gobierno.
+    - '**Se estudia coordinación dentro del sector salud**, pero **no hay coordinación
+      con otros sectores del Gobierno.**'
+    - '**Se ha establecido la coordinación dentro del sector salud**, pero hay **falta
+      de coordinación con otros sectores del Gobierno.**'
+    - Se ha establecido coordinación dentro del sector de la salud y con otros sectores
+      del Gobierno, pero se implementa sobre una base ad hoc.
+    - Existe una coordinación establecida y regular dentro del sector de la salud
+      y con otros sectores del Gobierno.
+  documentos_referencia: '-'
+- id: S-0011
+  componente: C03
+  orden: 11
+  pregunta: El PAI está integrado en la red de servicios de salud dentro del primer
+    nivel de atención.
+  descriptores:
+    - No hay **integración** del PAI en la red de servicios de salud dentro del primer
+      nivel de atención.
+    - Hay **menos del 50%** de integración del PAI en la red de servicios de salud
+      dentro del primer nivel de atención.
+    - Hay **entre 50% y 70%** de integración del PAI en la red de servicios de salud
+      dentro del primer nivel de atención.
+    - Hay **entre 71% y 90%** de integración del PAI en la red de servicios de salud
+      dentro del primer nivel de atención.
+    - Hay **más del 90%** de integración del PAI en la red de servicios de salud dentro
+      del primer nivel de atención.
+  documentos_referencia: Fortalecimiento de la prestación de servicios de inmunización
+    a través de plataformas de atención primaria de saludhttps://www.linkedimmunisation.org/wp-content/uploads/2022/08/Lochlainn_EURO_meeting_Integration_PHC_ENG.pdfuna
+    guía de recursos de integración para los servicios de vacunación a lo largo de
+    toda la vidahttps://iris.who.int/bitstream/handle/10665/276546/9789241514736-eng.pdf?sequence=1&isAllowed=y
+- id: S-0012
+  componente: C03
+  orden: 12
+  pregunta: Todos los sectores o instituciones externas al PAI que realizan operativos
+    de vacunación presentan datos completos y oportunos al PAI nacional.
+  descriptores:
+    - Sectores o instituciones externas al PAI que realizan operativos de vacunación
+      **no presentan datos al PAI nacional.**
+    - Un mecanismo está **en desarrollo para compartir datos de vacunación** de sectores
+      o instituciones externas que realizan operativos de vacunación al PAI nacional.
+    - '**Existe un mecanismo para** compartir datos de vacunación de sectores o instituciones
+      externos que realizan operaciones de vacunación al PAI nacional, **pero no se
+      ha activado.**'
+    - Un mecanismo para compartir datos de vacunación de sectores o instituciones
+      externas que realizan operaciones de vacunación al PAI nacional **se ha activado,
+      pero los datos no se comparten a tiempo o están incompletos.**
+    - Todos los sectores o instituciones externas al PAI que realizan operativos de
+      vacunación, **envían datos completos y oportunos** periódicamente al PAI nacional.
+- id: S-0013
+  componente: C03
+  orden: 13
+  pregunta: El PAI a nivel provincial/ departamental/ estatal supervisa la calidad
+    de los servicios de vacunación prestados por otros sectores del Gobierno.
+  descriptores:
+    - El PAI a nivel Provincial/ Departamental/Estatal N**o supervisa la calidad de
+      los servicios de vacunación** realizados por otros sectores del Gobierno.
+    - Un mecanismo para supervisa la calidad de los servicios de vacunación realizados
+      por otros sectores del Gobierno **está en desarrollo.**
+    - Un mecanismo para supervisa la calidad de los servicios de vacunación realizados
+      por otros sectores del Gobierno. **Se ha desarrollado pero aún no se ha activado.**
+    - Un mecanismo para supervisar la calidad de los servicios de vacunación realizados
+      por otros sectores del Gobierno. **Se ha activado, pero no se implementa de
+      forma regular.**
+    - El PAI a nivel Provincial/ Departamental/Estatal **supervisa periódicamente
+      la calidad de los servicios de vacunación** realizados por otros sectores del
+      Gobierno.
+  documentos_referencia: https://cdn.who.int/media/docs/default-source/immunization/immunization-coverage/dqs_tool.pdf?sfvrsn=41e43b5a_6
+- id: S-0014
+  componente: C03
+  orden: 14
+  pregunta: Se priorizan las actividades y los recursos financieros para las áreas
+    de alto riesgo identificadas a través de evaluaciones de riesgos.
+  descriptores:
+    - Actividades y recursos financieros. **no son priorizados** para zonas de alto
+      riesgo.
+    - Actividades y recursos financieros **son priorizados por áreas de alto riesgo**,
+      pero **sin tener en cuenta** la **evaluación del riesgo de polio y sarampión**
+      y **comunidades de dosis cero.**
+    - Actividades y recursos financieros **tienen prioridad para áreas de alto riesgo
+      y comunidades de dosis cero,** pero **sin tener en cuenta la evaluación de riesgos
+      de polio y sarampión.**
+    - Actividades y recursos financieros **se priorizan para las zonas de alto riesgo,
+      las comunidades con dosis cero y los resultados de la evaluación del riesgo
+      de polio y sarampión**, pero **no se asigna ninguna financiación sistemática
+      a estas áreas.**
+    - Actividades y recursos financieros **se priorizan para las zonas de alto riesgo,
+      las comunidades con dosis cero y los resultados de la evaluación del riesgo
+      de polio y sarampión. La financiación se asigna sistemáticamente a estos ámbitos.**
+  documentos_referencia: https://www.immunizationagenda2030.org/strategic-priorities
+    prioridad estratégica 3
+- id: S-0015
+  componente: C04
+  orden: 15
+  pregunta: El nivel Provincial/ Departamental/ Estatal o Municipal/ Distrito ha realizado
+    una evaluación anual de riesgo de Sarampión-Rubéola y polio en los últimos 3 años
+    utilizando una metodología alineada con los lineamientos de la OPS/OMS.
+  descriptores:
+    - '**No se ha realizado ninguna evaluación anual de riesgo** para sarampión/rubéola
+      o polio en los últimos 3 años.'
+    - Se han realizado evaluaciones de riesgo de polio y/o sarampión/rubéola al menos
+      una vez en los últimos 3 años. Pero no de acuerdo con la metodología de las
+      guías de la OPS/OMS.
+    - '**Se han realizado evaluaciones de riesgo de Polio o de sarampión/rubéola**
+      **al menos una vez en los últimos 3 años, de acuerdo con la metodología de las
+      guías de la OPS/OMS.**'
+    - '**Se han realizado evaluaciones de riesgo de Polio y sarampión/rubéola**. **al
+      menos una vez en los últimos 3 años, de acuerdo con la metodología de las guías
+      de la OPS/OMS.**'
+    - '**Se han realizado Evaluación de riesgo de Polio y sarampión/ rubéola,** **anualmente
+      en los últimos 3 años de acuerdo con la metodología de las guías de la OPS/OMS.**'
+  documentos_referencia: Herramienta de evaluación de riesgos https://iris.paho.org/handle/10665.2/56915#:~:text=The%20risk%20is%20assessed%20as,was%20based%20on%20expert%20consensus
+- id: S-0016
+  componente: C04
+  orden: 16
+  pregunta: Los agentes de salud reciben capacitación anualmente para realizar vigilancia
+    de las EPV a nivel provincial/ departamental/ estatal y a nivel municipal/distrito
+    y local.
+  descriptores:
+    - Ningún agente de salud está capacitado en la vigilancia de las EPV a nivel Provincial/
+      Departamental/Estatal y Municipal/Distrito y local.
+    - Menos del 25% de los agentes de salud están capacitados. en la vigilancia de
+      las EPV a nivel Provincial/ Departamental/ Estatal y Municipal/Distrito y local.
+    - Entre el 25% y el 50% de los agentes de salud están capacitados en la vigilancia
+      de las EPV a nivel Provincial/ Departamental/ Estatal y Municipal/Distrito y
+      local.
+    - Entre el 51% y el 89% de los agentes de salud están capacitados en la vigilancia
+      de las EPV a nivel Provincial/ Departamental/ Estatal y Municipal/Distrito y
+      local.
+    - El 90% o más de los agentes de salud están capacitados en Vigilancia de las
+      EPV a nivel Provincial/ Departamental/Estatal y Municipal/Distrito y local,
+      **y es monitoreada la capacitación**
+  documentos_referencia: página 15https://iris.paho.org/bitstream/handle/10665.2/51819/9275325456_mod5_spa.pdf?sequence=1&isAllowed=y
+- id: S-0017
+  componente: C04
+  orden: 17
+  pregunta: Existe una red de sitios de notificación públicos y privados con un punto
+    focal de vigilancia/funcionario de información de salud designado que recopila
+    datos y monitorea las enfermedades.
+  descriptores:
+    - No hay **una red** de sitios de notificación para la vigilancia de las EPV.
+    - Hay una red de sitios públicos o privados de notificación, pero no ambos
+    - Hay una red de sitios públicos o privados de notificación, pero ninguno de los
+      sitios tiene un punto focal de vigilancia/oficial de información de salud designado.
+    - '**Hay una red** de sitios públicos y privados de notificación, pero **sólo
+      algunos de los sitios tienen un punto focal de vigilancia designado/oficina
+      de información de salud** que recopila datos y monitorea las enfermedades.'
+    - '**Hay una red** de sitios públicos y privados de notificación **y cada sitio
+      tiene un punto focal de vigilancia/oficial de información de salud designado
+      que recopila datos y monitorea las enfermedades.**'
+  documentos_referencia: https://cdn.who.int/media/docs/default-source/immunization/vpd_surveillance/vpd-surveillance-standards-publication/who-surveillancevaccinepreventable-01-overview-r2.pdf?sfvrsn=932d9e08_8&download=true
+- id: S-0018
+  componente: C04
+  orden: 18
+  pregunta: Se realizan búsquedas de vigilancia activa en instituciones y se documentan
+    casos probable de PFA y casos sospechosos de sarampión/rubéola a nivel distrital/municipal
+    y local.
+  descriptores:
+    - El nivel municipal/distrito **no ha realizado búsquedas activas de EPV en los
+      últimos tres años.**
+    - El nivel municipal/distrito **ha realizado búsquedas activas sólo en presencia
+      de casos altamente sospechosos de EPV,** pero no lo hace de forma rutinaria
+      (de manera ad hoc).
+    - 'El nivel municipal/distrito **ha realizado búsquedas activas de EPV de forma
+      irregular (fuera de rutina) (ejemplo: realizan vigilancia activa una vez en
+      enero, pero tres veces en febrero y una vez en marzo).**'
+    - El nivel municipal/distrito **ha llevado a cabo rutinariamente una vigilancia
+      activa** para EPV, **pero no los documenta sistemáticamente.**
+    - El pais tiene **vigilancia activa de EPV realizada de forma rutinaria** búsquedas
+      a nivel Municipal/Distrito o local, **y los ha documentado sistemáticamente.**
+  documentos_referencia: 'Plan de vigilancia de la polio: https://iris.who.int/bitstream/handle/10665/354479/9789240047310-eng.pdf?isAllowed=y&sequence=1
+    Plan de vigilancia del sarampión: https://www.who.int/publications /m/item/vaccine-preventable-diseases-surveillance-standards-measles
+    Plan de vigilancia de la rubéola: https://www.who.int/publications/m/item/vaccine-preventable-diseases-surveillance-standards-rubella'
+- id: S-0019
+  componente: C04
+  orden: 19
+  pregunta: Además de las acciones de control de salud pública, el nivel Provincial/
+    Departamental/Estatal - Municipal /Distrito. Se han establecido medidas de respuesta
+    rápida para la investigación y caracterización de casos y/o brotes de EPV en los
+    últimos 3 años.
+  descriptores:
+    - El nivel Provincial/ Departamental/ Estatal - Municipal/ Distrito **no ha informado
+      ningún brote de EPV en los últimos tres años (no aplica si no hubo brotes en
+      los últimos 3 años).**
+    - '**Se reportaron uno o más casos sospechosos de EPV en los últimos 3 años**
+      donde la caracterización del brote y las medidas de control no estaban documentadas.'
+    - Se reportaron **uno o más casos sospechosos de EPV en los últimos 3 años que
+      no fueron detectados o notificados de manera oportuna.** La investigación, la
+      caracterización del brote y las medidas de control se llevaron a cabo de manera
+      ad hoc.
+    - '**Se reportaron uno o más casos sospechosos de EPV en los últimos 3 años que
+      fueron detectados y notificados de manera oportuna,** pero **no se realizó una
+      investigación o caracterización adecuada del brote y se llevaron a cabo medidas
+      de control de manera ad hoc.**'
+    - Se reportaron u**no o más casos sospechosos de EPV en los últimos tres años.**
+      en el que s**e detectaron, notificaron, investigaron y documentaron plenamente
+      la caracterización del brote y las medidas de control para interrumpirlo.**
+  documentos_referencia: https://www.paho.org/es/documentos/marco-regional-de-monitoreo-y-re-verificacion-contra-el-sarampion-rubeola-y-rubeola-congenital
+- id: S-0020
+  componente: C04
+  orden: 20
+  pregunta: Puede proporcionar las definiciones correctas de un caso sospechoso de
+    sarampión/rubéola.
+  descriptores:
+    - La persona **no conoce la definición de caso de sarampión/rubéola** y **no ha
+      recibido formación al respecto.**
+    - '**La persona no recuerda la definición de caso de sarampión/rubéola** a pesar
+      de**han sido entrenados en ello.**'
+    - '**La persona fue entrenada** sobre la definición de caso sospechoso de sarampión/rubéola,
+      **pero no puede proporcionar la información correcta.**'
+    - '**La persona ha sido entrenada** en la definición oficial de caso de sarampión/rubéola
+      y **es capaz de recitarlo correctamente,** pero **nunca lo ha utilizado para
+      notificar un caso sospechoso en su Municipio/Distrito dentro de los últimos
+      12 meses.**'
+    - '**La persona ha sido entrenada** en la definición oficial de caso de sarampión/rubéola,
+      **es capaz de recitarlo correctamente** y **lo ha aplicado para notificar un
+      caso sospechoso en su Municipio/ Distrito dentro de los últimos 12 meses.**'
+  documentos_referencia: Definición de caso de rubéola - Página 5:https://cdn.who.int/media/docs/default-source/immunization/vpd_surveillance/vpd-surveillance-standards-publication/who-surveillancevaccinepreventable-20-rubella-r2.pdf?sfvrsn=d2d6cb0e_10&download=true
+    Definición de caso de sarampión- Página 5:https://cdn.who.int/media/docs/default-source/immunization/vpd_surveillance/vpd-surveillance-standards-publication/who-surveillancevaccinepreventable-11-measles-r2.pdf?sfvrsn=6d8879f9_10&download=true
+- id: S-0021
+  componente: C04
+  orden: 21
+  pregunta: Puede mencionar correctamente las definiciones e investigación de un caso
+    probable de PFA.
+  descriptores:
+    - la persona es **Desconoce las definiciones de caso de PFA.**
+    - La persona **no recuerda** la definición de caso de PFA **aunque han sido entrenados
+      en ello.**
+    - La persona **tiene buen conocimiento de las definiciones de casos de PFA;**
+      sin embargo, **no sabe que se debe recolectar una muestra de heces adecuada.**
+    - '**La persona conoce la definición de caso** probable de PFA y **sabe que se
+      debe recolectar una muestra de heces adecuada** para diagnóstico de laboratorio.'
+    - La persona **conoce la definicion** de un caso probable de PFA y **saber que
+      se debe recolectar una muestra de heces adecuada** para diagnóstico de laboratorio
+      y **ha recogido muestras cuando es necesario.**
+  documentos_referencia: Definición incluida aquíhttps://www3.paho.org/hq/index.php?option=com_content&view=article&id=1934:2009-polio-case-definition&Itemid=1675&lang=en#gsc.tab=0
+- id: S-0022
+  componente: C05
+  subcomponente: S-C05-S01
+  orden: 22
+  pregunta: Se ha desarrollado, implementado y monitoreado un plan presupuestario
+    anual descentralizado a nivel provincial/ departamental/estatal.
+  descriptores:
+    - Un plan presupuestario anual **no ha sido desarrollado** a nivel Provincial/Departamental/Estatal.
+    - Un plan presupuestario anual **está en desarrollo** a nivel Provincial/ Departamental/Estatal.
+    - Un plan presupuestario anual **ha sido desarrollado en el** Nivel Provincial/
+      departamental/estatal, **pero aún no se ha implementado.**
+    - El plan presupuestario anual **ha sido implementado en el Nivel Provincial/
+      departamental/estatal, pero no es monitoreado.**
+    - Un plan presupuestario anual **ha sido desarrollado, implementado y monitoreado
+      a nivel provincial/ departamental/estatal.**
+  documentos_referencia: https://www.who.int/teams/immunization-vaccines-and-biologicals/vaccine-access/planning-and-financing/guidance-and-tools
+- id: S-0023
+  componente: C05
+  subcomponente: S-C05-S01
+  orden: 23
+  pregunta: Se ha desarrollado, implementado, y monitoreado un plan presupuestario
+    anual descentralizado y es monitoreado a nivel municipal/distrital.
+  descriptores:
+    - Un plan presupuestario anual **no ha sido desarrollado** a nivel Municipal/Distrital.
+    - Un plan presupuestario anual **está en desarrollo** a nivel Municipal/Distrital.
+    - Un plan presupuestario anual **ha sido desarrollado** a nivel Municipal/Distrital,
+      **pero aún no se ha implementado.**
+    - El plan presupuestario anual **h**a sido implementado a nivel Municipal **/
+      Distrital pero no es monitoreado.**
+    - Un plan anual se ha **desarrollado**, **implementado y monitoreado a nivel municipal/distrito.**
+- id: S-0024
+  componente: C05
+  subcomponente: S-C05-S01
+  orden: 24
+  pregunta: Si el PAI está descentralizado, el nivel Municipal/Distrito tiene un proceso
+    de planificación y seguimiento para liberar fondos y adquirir suministros del
+    PAI durante el año fiscal actual. (esto incluiría, entre otros, transporte, equipo,
+    comunicación, viajes, fondos/recursos de envío para el procesamiento de muestras,
+    gastos operativos, supervisión y mantenimiento).
+  descriptores:
+    - El nivel municipal/distrito **no tiene un proceso de planificación y seguimiento**
+      para liberar fondos y adquirir suministros del PAI durante el año fiscal en
+      curso.
+    - El nivel municipal/distrito **está desarrollando un proceso de planificación
+      y seguimiento** para liberar fondos y adquirir suministros del PAI durante el
+      año fiscal en curso.
+    - El nivel municipal/distrito **desarrolló un proceso de planificación y seguimiento**
+      para liberar fondos y adquirir suministros del PAI durante el año fiscal en
+      curso, **pero aún no lo ha implementado.**
+    - El nivel municipal/distrito **desarrolló e implementó un proceso de planificación
+      para** liberar fondos y adquirir suministros del PAI durante el año fiscal en
+      curso, **pero el mecanismo de seguimiento aún no se ha implementado.**
+    - El nivel municipal/distrito **desarrolló e implementó un proceso de planificación
+      y seguimiento** para liberar fondos y adquirir suministros del PAI durante el
+      año fiscal en curso.
+- id: S-0025
+  componente: C05
+  subcomponente: S-C05-S01
+  orden: 25
+  pregunta: El gobierno, tanto a nivel provincial/ departamental/estatal como a nivel
+    municipal/distrital, proporciona fondos para la implementación de diferentes componentes
+    del PAI (con excepción de la adquisición de vacunas y recursos humanos permanentes)
+  descriptores:
+    - El gobierno del nivel Provincial/Departamental/Estatal y del nivel Municipal/
+      Distrital, No P**roporcionan financiación para la implementación de diferentes
+      componentes del PAI.**
+    - '**El gobierno** del nivel Provincial/ Departamental/Estatal y el del nivel
+      Municipal/Distrito, **proporcionan financiamiento para la implementación del
+      PAI, pero no toma en cuenta los requisitos de los diferentes componentes y el
+      financiamiento es ocasional.**'
+    - '**El gobierno** del nivel Provincial/ Departamental/Estatal y del nivel Municipal/Distrito,
+      **proporcionan financiamiento para la implementación de los diferentes componentes
+      del PAI, pero el financiamiento no se implementa para todos los componentes.**'
+    - '**El gobierno** del nivel Provincial/ Departamental/Estatal y el del nivel
+      Municipal/Distrito, **proporcionan financiamiento para la implementación de
+      los diferentes componentes del PAI, y el financiamiento se implementa para todos
+      los componentes, pero no de manera regular.**'
+    - '**El gobierno**el nivel Provincial/ Departamental/Estatal y el del nivel Municipal/Distrito,
+      **proporcionan financiamiento para la implementación de los diferentes componentes
+      del PAI, y el financiamiento se implementa periódicamente para todos los componentes.**'
+- id: S-0026
+  componente: C05
+  subcomponente: S-C05-S01
+  orden: 26
+  pregunta: Durante los últimos 12 meses, ha existido un sistema que garantiza la
+    distribución y recepción oportuna de fondos entre niveles y se realiza un seguimiento
+    de las transacciones.
+  descriptores:
+    - '**No hay ningún sistema** implementado que garantice la distribución y recepción
+      oportuna de fondos entre niveles.'
+    - Durante los últimos 12 meses, **ha habido un sistema** que garantiza la distribución
+      y recepción de fondos, **pero se ha retrasado el traspaso del nivel Nacional
+      al nivel Provincial/ Departamental/Estatal,** y por ende a los niveles Municipal/Distrital
+      y local.
+    - Durante los últimos 12 meses, **ha habido un sistema** que garantiza la distribución
+      y recepción de fondos, **pero se ha retrasado el traspaso del nivel Provincial/Departamental/Estatal
+      al Municipal/Distrital** y por ende a los niveles locales.
+    - Durante los últimos 12 meses, **ha habido un sistema** que garantiza la distribución
+      y recepción de fondos, **pero la transferencia se ha retrasado del nivel Municipal/Distrital
+      al nivel local.**
+    - Durante los últimos 12 meses, **ha habido un sistema** que **asegura la distribución
+      y recepción oportuna de fondos entre niveles, y existe seguimiento entre los
+      diferentes niveles.**
+- id: S-0027
+  componente: C05
+  subcomponente: S-C05-S02
+  orden: 27
+  pregunta: 'El PAI cuenta con un equipo de soporte técnico calificado que cubre todos
+    los puestos a nivel Provincial/ Departamental/Estatal para todos los componentes
+    del PAI: 1. Gestión del PAI 2. Vigilancia Epidemiológica 3. Cadena de Frío 4.
+    Sistemas de Información 5. Seguridad de las vacunas 6. Evaluación de riesgo 7.
+    Comunicación social.'
+  descriptores:
+    - El PAI tiene **déficit de recursos humanos en los 7 componentes del PAI** a
+      nivel Provincial/ Departamental/Estatal.
+    - El PAI tiene déficit de recursos humanos **en 5 a 6 componentes** a nivel Provincial/
+      Departamental/Estatal.
+    - El PAI tiene déficit de recursos humanos **en 3 a 4 componentes** a nivel Provincial/
+      Departamental/Estatal.
+    - El PAI tiene déficit de recursos humanos **en 1 a 2 componentes** a nivel Provincial/
+      Departamental/Estatal.
+    - El PAI tiene **No tiene déficit de recursos humanos en ningún componente** a
+      nivel Provincial/ Departamental/Estatal.
+- id: S-0028
+  componente: C05
+  subcomponente: S-C05-S02
+  orden: 28
+  pregunta: El nivel Municipal/Distrito cuenta con el número requerido de personal
+    técnico y de apoyo para realizar todas las funciones del PAI que se enumeran en
+    su organigrama.
+  descriptores:
+    - El nivel Municipal/Distrito tiene **menos del 25%** del número requerido de
+      personal técnico y de apoyo para realizar todas las funciones del PAI que se
+      enumeran en su organigrama.
+    - El nivel Municipal/Distrito tiene **entre 26% y 50%** del número requerido de
+      personal técnico y de apoyo para realizar todas las funciones del PAI que se
+      enumeran en su organigrama.
+    - El nivel Municipal/Distrito tiene **entre 51% y 75%** del número requerido de
+      personal técnico y de apoyo para realizar todas las funciones del PAI que se
+      enumeran en su organigrama.
+    - El nivel Municipal/Distrito tiene **entre 76% y 99%** del número requerido de
+      personal técnico y de apoyo para realizar todas las funciones del PAI que se
+      enumeran en su organigrama.
+    - El nivel municipal/distrito **tiene el 100% del número requerido** de personal
+      técnico y de apoyo para realizar todas las funciones del PAI que se enumeran
+      en su organigrama.
+- id: S-0029
+  componente: C06
+  subcomponente: S-C06-S01
+  orden: 29
+  pregunta: Si existe un plan nacional de capacitación anual, el nivel Provincial/
+    Departamental/ Estatal recibió capacitación sobre todos los componentes del PAI
+    del nivel nacional durante el año en curso.
+  descriptores:
+    - El nivel Provincial/ Departamental/ Estatal **no ha recibido ninguna** capacitación
+      sobre los componentes del PAI este año.
+    - '**Se difunden cronogramas de capacitación en componentes del PAI** al nivel
+      Provincial/Departamental/Estatal para este año, **pero las sesiones aún no se
+      han implementado.**'
+    - El nivel Provincial/Departamental/Estatal ha **recibió capacitación, pero no
+      se llevaron a cabo todas las capacitaciones planificadas para los componentes
+      del PAI.**
+    - El nivel Provincial/ Departamental/ Estatal **ha recibido capacitación sobre
+      todos los componentes del PAI planificados para el año en curso, pero no ha
+      recibido retroalimentación a nivel nacional.**
+    - Este año, el nivel Provincial/ Departamental/Estatal **ha recibido todas las
+      capacitaciones sobre los componentes del PAI planeadas hasta la fecha, se ha
+      monitoreado su implementación y se ha brindado retroalimentación a nivel nacional.**
+  documentos_referencia: OMS - guía práctica para el personal de saludhttps://iris.who.int/bitstream/handle/10665/193412/9789241549097_eng.pdf?sequence=1
+    OMS - Manual sobre AEFIhttps://iris.who.int/bitstream/handle/10665/206144/9789241507769_eng.pdf?sequence=1
+    8 módulos para capacitaciones de MLM:https://www.who.int/teams/immunization-vaccines-and-biologicals/essential-programme-on-immunization/training/general
+- id: S-0030
+  componente: C06
+  subcomponente: S-C06-S01
+  orden: 30
+  pregunta: El PAI Provincial/Departamental/Estatal cuenta con un programa de capacitación
+    sobre todos los componentes del PAI para el nivel distrital y local, el cual ha
+    sido implementado en todos los Municipios/ Distritos y niveles locales.
+  descriptores:
+    - El PAI Provincial/ Departamental/ Estatal n**o tiene un programa de capacitación.**
+    - Un programa de capacitación Provincial/Departamental/Estatal para el PAI a nivel
+      Municipal/Distrito y local **está en desarrollo.**
+    - Un programa de capacitación Provincial/Departamental/Estatal para el PAI **ha
+      sido desarrollado y está siendo difundido** a nivel Municipal/Distrito y local.
+    - Un programa de capacitación Provincial/Departamental/Estatal para el PAI **ha
+      sido desarrollado y ha sido parcialmente implementado** en todos los niveles
+      municipales/distritales y locales.
+    - Se ha desarrollado un programa sistemático de capacitación Provincial/Departamental/Estatal
+      para el PAI, **ha sido completamente implementado** en todos los niveles municipales/distritales
+      y locales, y es monitoreado.
+  documentos_referencia: 8 módulos de formación MLM:https://www.who.int/teams/immunization-vaccines-and-biologicals/essential-programme-on-immunization/training/general
+- id: S-0031
+  componente: C06
+  subcomponente: S-C06-S01
+  orden: 31
+  pregunta: Existe un plan de supervisión a nivel Provincial/Departamental/Estatal
+    para monitorear las actividades del PAI a nivel Municipal/Distrito y local, que
+    incluye calendarios de actividades, lineamientos, plantillas para informes.
+  descriptores:
+    - El PAI Provincial/ Departamental/ Estatal **no cuenta con un plan de supervisión
+      de apoyo.**
+    - Un plan provincial/departamental/estatal para la supervisión de apoyo a nivel
+      municipal/distrital y local **está en desarrollo**
+    - Un plan provincial/departamental/estatal para la supervisión de apoyo a nivel
+      municipal/distrital y local **está aprobado pero no implementado.**
+    - El plan Provincial/ Departamental/ Estatal de supervisión de apoyo **se ha implementado
+      parcialmente** a nivel Municipal/Distrito y local.
+    - El plan Provincial/ Departamental/Estatal de supervisión de apoyo está **totalmente
+      implementado** a nivel Municipal/Distrito y local, y **la implementación es
+      monitoreada.**
+  documentos_referencia: Formación para MLM = seguimiento del sistema de inmunizaciónhttps://iris.who.int/bitstream/handle/10665/337057/9789240015715-eng.pdf?sequence=1
+- id: S-0032
+  componente: C06
+  subcomponente: S-C06-S01
+  orden: 32
+  pregunta: El nivel Provincial /Departamental/ Estatal ha realizado visitas de supervisión
+    de apoyo del programa de vacunación de rutina a nivel Municipal/Distrito y local
+    en los últimos 12 meses, brindando retroalimentación y recomendaciones prácticas.
+  descriptores:
+    - El nivel Provincial/ Departamental/ Estatal **no realizó ninguna visita de supervisión
+      de apoyo** a nivel Municipal/Distrito en los últimos 12 meses.
+    - '**Las visitas de supervisión de apoyo se realizaron sobre una base ad hoc.**en
+      los últimos 12 meses.'
+    - Se realizaron visitas de supervisión de apoyo en los últimos 12 meses, **pero
+      no se realizaron todas las visitas programadas.**
+    - Se realizaron todas las visitas de supervisión de apoyo planificadas para los
+      últimos 12 meses, **pero no se proporcionaron comentarios documentados con recomendaciones
+      prácticas de manera consistente.**
+    - Se realizaron todas las visitas de supervisión de apoyo planificadas para los
+      últimos 12 meses, **y se proporcionaron comentarios documentados con recomendaciones
+      prácticas de manera consistente y son monitoreadas**
+  documentos_referencia: Formación para MLM = seguimiento del sistema de inmunizaciónhttps://iris.who.int/bitstream/handle/10665/337057/9789240015715-eng.pdf?sequence=1
+- id: S-0033
+  componente: C07
+  orden: 33
+  pregunta: El nivel Provincial/Departamental/Estatal realiza un análisis periódico
+    de la cobertura vacunal y la vigilancia de las EPV, y toma decisiones en respuesta
+    a situaciones de emergencia.
+  descriptores:
+    - El nivel Provincial/ Departamental/ Estatal **no realiza el análisis de indicadores**
+      para la cobertura de vacunación y la vigilancia de las EPV.
+    - El nivel Provincial/Departamental/Estatal **lleva a cabo el análisis de la cobertura
+      de vacunación y la vigilancia de las EPV de forma ad hoc,**y no utiliza estos
+      datos para la toma de decisiones.
+    - El nivel Provincial/ Departamental/ Estatal **realiza periódicamente el análisis
+      de cobertura vacunal y vigilancia de las EPV**, pero no utiliza estos datos
+      para la toma de decisiones.
+    - El nivel Provincial/ Departamental/ Estatal **realiza un análisis periódico
+      de la cobertura vacunal y la vigilancia de las EPV y toma decisiones en respuesta
+      a posibles vacíos o situaciones de emergencia, pero estas decisiones se retrasan
+      en su implementación.**
+    - El nivel Provincial/ Departamental/ Estatal realiza **análisis periódicos de
+      la cobertura de vacunación y la vigilancia de las EPV, y toma decisiones oportunas
+      en respuesta a posibles lagunas o situaciones de emergencia.**
+- id: S-0034
+  componente: C07
+  orden: 34
+  pregunta: |-
+    El nivel Provincial/ Departamental/ Estatal cuenta con una sala de situación que incluye los siguientes apartados de información actualizada a la fecha:
+    1.- Análisis mensual de indicadores de cobertura de vacunación para todos los biológicos.
+    2.- Análisis mensual de indicadores de vigilancia de EPV,
+    3.- Informe semanal de casos de EPV,
+    4.- Gráficos y mapas actualizados sobre el estado de la cobertura de vacunación y vigilancia en su zona.
+    5.-Identificación de áreas prioritarias.
+    6.- Planes de respuesta y seguimiento.
+  descriptores:
+    - El nivel Provincial/ Departamental/ Estatal **No dispone de sala de situación.**
+    - El nivel Provincial/ Departamental/ Estatal, t**iene una sala de situación con
+      1 o 2 secciones de información que no han sido actualizadas.**
+    - El nivel Provincial/ Departamental/ Estatal, d**ispone de una sala de situación
+      con 3 secciones de información actualizada.**
+    - El nivel Provincial/ Departamental/ Estatal, d**ispone de una sala de situación
+      con 4 a 5 secciones informativas de información actualizada.**
+    - El nivel Provincial/ Departamental/ Estatal, d**ispone de una sala de situación
+      con las 6 secciones de información actualizada.**
+- id: S-0035
+  componente: C07
+  orden: 35
+  pregunta: El nivel Provincial/Departamental/Estatal cuenta con un análisis de poblaciones
+    no vacunadas o subvacunadas, actualizado en los últimos 12 meses.
+  descriptores:
+    - El nivel Provincial/ Departamental/ Estatal **no tiene datos de cobertura de
+      vacunación.**
+    - El nivel Provincial/Departamental/Estatal **tiene datos de cobertura de vacunación
+      desactualizados** o **si tienen datos de cobertura actualizados, no realizan
+      análisis** de áreas no vacunadas o insuficientemente vacunadas.
+    - El nivel Provincial/Departamental/Estatal **ha actualizado los datos de cobertura
+      de vacunación** y **ha identificado población no vacunada o insuficientemente
+      vacunada en algunas áreas.**
+    - El nivel Provincial/ Departamental/ Estatal, **ha actualizado los datos de cobertura
+      de vacunación** y s**e identificó población no vacunada o insuficientemente
+      vacunada en todas las áreas**, pero **No han desarrollado planes de acción para
+      abordar esto.**
+    - El nivel Provincial/ Departamental/ Estatal, **ha actualizado los datos de cobertura
+      de vacunación** e **Identificaron población no vacunada o insuficientemente
+      vacunada en todas las áreas y han desarrollado planes de acción para abordar
+      esto.**
+- id: S-0036
+  componente: C08
+  orden: 36
+  pregunta: La recepción de vacunas ha sido postergada por el nivel Provincial/ Departamental/Estatal
+    en los últimos 12 meses por falta de espacio (capacidad) para almacenar todas
+    las vacunas, esto incluye stock de reserva (emergencia, campañas u otros).
+  descriptores:
+    - La recepción de vacunas ha sido **pospuesta más de 4 veces en los últimos 12
+      meses** por falta de espacio.
+    - La recepción de vacunas ha sido **pospuesta 3 veces en los últimos 12 meses**
+      por falta de espacio.
+    - La recepción de vacunas ha sido **pospuesto 2 veces en los últimos 12 meses**
+      es por falta de espacio.
+    - La recepción de vacunas ha sido **pospuesto una vez en los últimos 12 meses**
+      por falta de espacio.
+    - La recepción de vacunas ha **no ha sido pospuesta** por falta de espacio en
+      los últimos 12 meses.
+- id: S-0037
+  componente: C08
+  orden: 37
+  pregunta: 'Ha habido pérdidas de vacunas en los últimos 12 meses por diversas razones,
+    entre ellas, entre otras: - daños causados por la exposición a temperaturas fuera
+    de los rangos recomendados (validados mediante monitoreo de temperatura)* - fallas
+    en el manejo - vacunas vencidas'
+  descriptores:
+    - En los últimos 12 meses Si hubo **pérdida de más del 50% de las vacunas.**
+    - En los últimos 12 meses hubo **pérdida del 50% - 26% de las vacunas.**
+    - En los últimos 12 meses hubo **pérdida del 25% - 16% de las vacunas**
+    - En los últimos 12 meses hubo **pérdida del 15% - 1% de las vacunas**
+    - En los últimos 12 meses No hubo **pérdida de vacunas.**
+  documentos_referencia: Presentación sobre cómo manejar correctamente las vacunas
+    y monitorear los datos de la cadena de frío https://www3.paho.org/disasters/dmdocuments/ColdChainManagement.pdf
+- id: S-0038
+  componente: C08
+  orden: 38
+  pregunta: 'En la cámara frigorífica está disponible lo siguiente para el control
+    de la temperatura: - los registros de temperatura están disponibles para los últimos
+    12 meses - los registros de temperatura diarios son accesibles y están actualizados.
+    - se registra el nombre de la persona responsable de controlar la temperatura'
+  descriptores:
+    - No hay **registros de monitoreo de temperatura** durante los últimos 12 meses.
+    - Existen registros de monitoreo de temperatura de los últimos 12 meses, **pero
+      la temperatura no se registra los fines de semana ni festivos.**
+    - Hay registros de monitoreo de temperatura de los últimos 12 meses, **pero la
+      temperatura no se registra todos los días.**
+    - Existen registros de monitoreo de temperatura de los últimos 12 meses. **La
+      temperatura se registra diariamente y los registros son accesibles.**
+    - Existen registros de monitoreo de temperatura de los últimos 12 meses. **La
+      temperatura se registra dos veces al día.** **Los registros son accesibles y
+      se menciona el nombre de la persona responsable de monitorear la temperatura.**
+  documentos_referencia: Presentación sobre cómo manejar correctamente las vacunas
+    y monitorear los datos de la cadena de fríohttps://www3.paho.org/disasters/dmdocuments/ColdChainManagement.pdf
+    Orientación sobre la cadena de frío y su gestión (página 102 para el formato del
+    libro de registro de temperaturas) https://www.who.int/docs/default-source/searo/india/publications/immunization-handbook-107-198-part2.pdf
+- id: S-0039
+  componente: C08
+  orden: 39
+  pregunta: Las cámaras frigoríficas están equipadas con dispositivos de control y
+    respaldo de la temperatura.
+  descriptores:
+    - Las cámaras frigoríficas **no están equipadas con dispositivos de monitoreo
+      de temperatura o dispositivos de respaldo.**
+    - Las cámaras frigoríficas tienen **dispositivos de monitoreo de temperatura y/o
+      dispositivos de respaldo pero no están operativos.**
+    - Los cuartos fríos tienen **dispositivos de monitoreo de temperatura operativa,**
+      pero ellos **no tienen dispositivos de respaldo.**
+    - Las cámaras frigoríficas están equipadas con ambos **dispositivos de monitoreo
+      de temperatura y dispositivos de respaldo,** pero **sólo el dispositivo de control
+      de temperatura está operativo.**
+    - Las cámaras frigoríficas están equipadas con d**ispositivos de monitoreo de
+      temperatura y dispositivos de respaldo que estén operativos.**
+  documentos_referencia: Orientación sobre la gestión de la cadena de frío. https://www.who.int/docs/default-source/searo/india/publications/immunization-handbook-107-198-part2.pdf
+- id: S-0040
+  componente: C08
+  orden: 40
+  pregunta: Las cámaras frigoríficas están equipadas con un sistema de alarma de alta
+    y baja temperatura (auditiva, visual, marcación telefónica).
+  descriptores:
+    - Las cámaras frigoríficas **no están equipadas con un sistema de alarma.**
+    - Las cámaras frigoríficas cuentan con **sistema de alarma pero no está operativo.**
+    - Las cámaras frigoríficas cuentan con un sistema de alarma, que es **operacional
+      pero no se toman medidas inmediatas.**
+    - Las cámaras frigoríficas cuentan con un sistema de alarma que está **operativo,
+      la respuesta es inmediata, pero no hay documentación**.
+    - Las cámaras frigoríficas están equipadas con un sistema de alarma que es **operativa,
+      la respuesta a la acción es inmediata y está documentada.**
+  documentos_referencia: Orientación sobre la gestión de la cadena de frío, páginas
+    101-103 https://www.who.int/docs/default-source/searo/india/publications/immunization-handbook-107-198-part2.pdf
+- id: S-0041
+  componente: C08
+  orden: 41
+  pregunta: Hay suficientes cajas frías y paquetes de refrigerantes precalificados
+    para satisfacer la demanda de envíos de vacunas a nivel Provincial/Departamental/Estatal,
+    Municipal/Distrito y local.
+  descriptores:
+    - '**No hay suficientes cajas frías y paquetes refrigerantes precalificados**
+      para satisfacer la demanda de envíos de vacunas e**n todos los niveles.**'
+    - '**Hay suficientes cajas frías y paquetes refrigerantes** para satisfacer la
+      demanda de envíos de vacunas a nivel municipal/distrito y a nivel local, **pero
+      no están precalificados.**'
+    - Hay **suficientes cajas frías y paquetes refrigerantes** para satisfacer la
+      demanda de envíos de vacunas a nivel municipal/distrital y local. **Pero sólo
+      algunos están precalificados.**
+    - '**Hay suficientes cajas frías y paquetes refrigerantes precalificados** para
+      satisfacer la demanda de envíos de vacunas **en el Nivel municipal/distrito
+      y local.**'
+    - Hay **suficientes cajas frías y paquetes refrigerantes precalificados** para
+      satisfacer la demanda de envíos de vacunas **En todos los niveles** de forma
+      permanente.
+  documentos_referencia: https://apps.who.int/immunization_standards/vaccine_quality/pqs_catalogue/categorylist.aspx?cat_type=device
+- id: S-0042
+  componente: C08
+  orden: 42
+  pregunta: Se cuenta con un plan integral de mantenimiento y reposición de la cadena
+    de frío que se sustenta con un presupuesto para este ejercicio fiscal.
+  descriptores:
+    - No hay **un plan de mantenimiento y reemplazo de cadena de frío** para este
+      año fiscal.
+    - Un plan integral de mantenimiento y reposición de la cadena de frío **está en
+      desarrollo.**
+    - '**Hay un plan de** mantenimiento y sustitución integral de la cadena de frío
+      para este año fiscal que se apoya **con un presupuesto para el corto plazo (3
+      meses).**'
+    - '**Hay un plan de** mantenimiento y sustitución integral de la cadena de frío
+      para este año fiscal que se apoya **con un presupuesto a medio plazo (6 meses).**'
+    - '**Hay un** plan de mantenimiento y sustitución integral de la cadena de frío
+      para este año fiscal que se apoya **con un presupuesto a largo plazo (12 meses).**'
+- id: S-0043
+  componente: C08
+  orden: 43
+  pregunta: Se cuenta con vehículos frigoríficos y no frigoríficos para la distribución
+    de vacunas y se cuenta con un presupuesto para mantenimiento y pago de combustible
+    de forma continua (incluido en los planes anuales del PAI).
+  descriptores:
+    - '**No tiene vehiculo** para la distribución de vacunas'
+    - '**hay vehiculos** (refrigerados y/o no refrigerados) **pero no son operativos**;
+      **no hay evidencia de presupuesto para g**estión de gastos de combustible y
+      mantenimiento.'
+    - Vehículos (refrigerados y/o no refrigerados) **son operativos,** y **hay presupuesto
+      para mantenimiento** o pago de combustible **en el corto plazo (3 meses).**
+    - Vehículos (refrigerados y/o no refrigerados) **son operativos,** y **hay un
+      presupuesto** para mantenimiento y pago de combustible **en el mediano plazo
+      (6 meses).**
+    - Los vehículos refrigerados y no refrigerados son operativos**,** y **hay un
+      presupuesto** para mantenimiento y pago de combustible **de forma continua (incluido
+      en los planes anuales del PAI).**
+- id: S-0044
+  componente: C09
+  orden: 44
+  pregunta: Los niveles Provincial/ Departamental/ Estatal y Municipal/Distrito no
+    han reportado desabasto de vacunas y/o jeringas en los últimos 12 meses.
+  descriptores:
+    - Ha habido escasez de vacunas y/o jeringas **durante 6 o más meses** en los últimos
+      12 meses.
+    - Ha habido escasez de vacunas y/o jeringas **durante 3 - 6 meses**en los últimos
+      12 meses.
+    - Ha habido escasez de vacunas y/o jeringas **durante 1 - 3 meses** en los últimos
+      12 meses.
+    - Ha habido escasez de vacunas y/o jeringas **por menos de 1 mes** en los últimos
+      12 meses.
+    - No ha habido **escasez** de vacunas y/o jeringas en los últimos 12 meses.
+- id: S-0045
+  componente: C09
+  orden: 45
+  pregunta: 'El nivel provincial/departamental/estatal tiene suficientes reservas
+    de estabilización para los próximos 3 a 6 meses. Esto debe incluir: 1. Vacunas,
+    jeringas y suministros 2. Almacenamiento en seco 3. Cadena de frío.'
+  descriptores:
+    - La reserva de estabilización **No se ha planificado para los próximos 3 a 6
+      meses.**
+    - La reserva de estabilización se ha previsto para **al menos los próximos 1-2
+      meses** y eso **incluye 1 de 3 criterios**
+    - La reserva de estabilización se ha previsto para **al menos los próximos 1-2
+      meses** y **Incluye al menos 2 de 3 criterios.**
+    - La reserva de estabilización ha sido planificada **durante al menos los próximos
+      3 meses** y **incluye 2 de 3 criterios.**
+    - La reserva de estabilización se ha previsto para **al menos los próximos 3 meses**
+      y **incluye 3 de 3 criterios.**
+- id: S-0046
+  componente: C09
+  orden: 46
+  pregunta: Existen procedimientos utilizados a todos los niveles para analizar la
+    pérdida de dosis de vacunas y jeringas no utilizadas.
+  descriptores:
+    - No hay **procedimientos para** analizar la pérdida de dosis de vacunas y jeringas
+      no utilizadas
+    - Existen procedimientos para analizar la pérdida de dosis de vacunas y jeringas
+      no utilizadas. **Se actualiza pero no se difunde.**
+    - Existen procedimientos para analizar la pérdida de dosis de vacunas y jeringas
+      no utilizadas, **Los trabajadores de la salud no saben calcular** el porcentaje
+      de dosis no utilizadas **e interpretar los resultados** (no saben aplicar la
+      fórmula).
+    - Existen procedimientos para analizar la pérdida de dosis de vacunas y jeringas
+      no utilizadas, los **trabajadores de la salud siguen los procedimientos** y
+      tiene **conocimiento de como calcular** el porcentaje de dosis no utilizadas
+      (saben cómo aplicar la fórmula) **pero no han sido supervisados y evaluados.**
+    - Existen procedimientos para analizar la pérdida de dosis de vacunas y jeringas
+      no utilizadas, **los trabajadores de la salud siguen los procedimientos** y
+      **utilizan los resultados para establecer medidas para la gestión eficiente**
+      de vacunas y jeringas.
+- id: S-0047
+  componente: C09
+  orden: 47
+  pregunta: Se adoptan medidas para reducir el desperdicio de vacunas en viales multidosis
+    abiertos por tipo de vacuna, sin aumentar las oportunidades perdidas (de no vacunar
+    a las personas).
+  descriptores:
+    - '**No se han tomado medidas** para reducir el desperdicio de vacunas en viales
+      multidosis abiertos.'
+    - Se están adoptando medidas para reducir el desperdicio de viales abiertos de
+      vacunas multidosis, **en desarrollo o en actualización.**
+    - '**Hay medidas actualizadas** para reducir el desperdicio de viales abiertos
+      de vacunas multidosis, **pero los profesionales de la salud no han sido capacitados
+      en ello.**'
+    - Hay medidas actualizadas para reducir el desperdicio de viales abiertos de vacunas
+      multidosis, los profesionales de la salud han sido **entrenados** en ello, **pero
+      no supervisados y evaluados**
+    - Hay medidas actualizadas para reducir el desperdicio de viales abiertos de vacunas
+      multidosis, los profesionales de la salud han sido **entrenados** en ello, **se
+      han supervisado** y evaluado y **el desperdicio se mantiene por debajo de las
+      pautas nacionales para cada vacuna.**
+  documentos_referencia: 'Manipulación del vial multidosis después de su apertura:
+    https://iris.who.int/bitstream/handle/10665/135972/WHO_IVB_14.07_eng.pdf?sequence=1'
+- id: S-0048
+  componente: C09
+  orden: 48
+  pregunta: Se toman medidas para reducir el desperdicio de vacunas en viales multidosis
+    sin abrir por tipo de vacuna.
+  descriptores:
+    - '**No se han tomado medidas** para reducir el desperdicio de vacunas en viales
+      de vacunas sin abrir.'
+    - Existen medidas para reducir el desperdicio de vacunas en viales multidosis
+      sin abrir, pero **no estan actualizados.**
+    - '**Hay medidas actualizadas** para reducir el desperdicio de vacunas en viales
+      multidosis sin abrir, **pero los profesionales de la salud no han sido capacitados
+      en ello.**'
+    - Existen medidas actualizadas para reducir el desperdicio de vacunas en viales
+      multidosis sin abrir, los profesionales de la salud **han sido entrenados**
+      en ello, **pero no supervisados y evaluados.**
+    - Existen medidas actualizadas para reducir el desperdicio de vacunas en viales
+      multidosis sin abrir los profesionales de la salud han sido **entrenados** en
+      ello, y son **supervisados y evaluados**. El **desperdicio se mantiene por debajo
+      de las pautas nacionales para cada vacuna.**
+- id: S-0049
+  componente: C10
+  orden: 49
+  pregunta: 'Durante los últimos 12 meses se realizaron reuniones de evaluación y
+    seguimiento del PAI Provincial/ Departamental/ Estadual. Las reuniones incluyeron:
+    1. Participación de los funcionarios del PAI, Director Municipal y socios involucrados
+    en las operaciones del PAI. 2. Discusión sobre todos los componentes del PAI,
+    3. Tasas de cobertura de vacunación y desempeño de los indicadores de vigilancia
+    de EPV. 4. Establecimiento y seguimiento del compromiso a nivel provincial y local.'
+  descriptores:
+    - '**No se celebraron reuniones de** evaluación y seguimiento del PAI provincial/
+      departamental/ estatal'
+    - Se realizó al menos una reunión de evaluación y seguimiento del PAI Provincial/Departamental/Estatal,
+      **e incluía 1 de los 4 elementos.**
+    - Se realizó al menos una reunión de evaluación y seguimiento del PAI Provincial/Departamental/Estadual,
+      y **Incluía 2 de los 4 elementos.**
+    - Se realizó al menos una reunión de evaluación y seguimiento del PAI Provincial/Departamental/Estadual,
+      **e incluía 3 de los 4 elementos.**
+    - Se realizó al menos una reunión de evaluación y seguimiento del PAI Provincial/Departamental/Estadual,
+      e **Incluía los 4 elementos.**
+- id: S-0050
+  componente: C10
+  orden: 50
+  pregunta: Los resultados de la reunión de evaluación y seguimiento del PAI fueron
+    - documentados - difundidos a todos los niveles locales - se implementaron las
+    acciones recomendadas - se monitorearon las acciones implementadas.
+  descriptores:
+    - '**No** se celebrarón reuniones de evaluación y seguimiento del PAI provincial/
+      departamental/ estatal'
+    - '**Los resultados** de la reunión de evaluación y seguimiento del PAI **fueron
+      documentados.**'
+    - Los resultados de la reunión de evaluación y seguimiento del PAI **fueron documentados
+      y difundidos al nivel local.**
+    - Los resultados de la reunión de evaluación y seguimiento del PAI fueron documentados
+      y **difundida al nivel local. Se implementaron las acciones recomendadas.**
+    - Los resultados de la reunión de evaluación y seguimiento del PAI fueron documentados
+      y difundidos a nivel local. **Se implementaron las acciones recomendadas y se
+      monitorea su implementación.**
+- id: S-0051
+  componente: C11
+  orden: 51
+  pregunta: En los últimos 12 meses, el nivel Provincial/Departamental/Estatal realizó
+    jornadas de orientación y sensibilización a nivel Municipal/Distrito y local sobre
+    los objetivos, metas, estrategias e importancia de cada uno de los componentes
+    del PAI.
+  descriptores:
+    - Las sesiones de orientación y sensibilización no fueron **realizadas**
+    - '**Menos del 25% de los trabajadores sanitarios** asistió a las sesiones.'
+    - '**Entre el 25% - 50% de los trabajadores de la salud** asistió a las sesiones.'
+    - '**Entre el 50% - 75% de los trabajadores de la salud** asistió a las sesiones.'
+    - '**Más del 75% de los trabajadores de la salud** asistió a las sesiones **y
+      se monitorea su implementación.**'
+- id: S-0052
+  componente: C11
+  orden: 52
+  pregunta: En los últimos 12 meses se implementó un plan de comunicación para promover
+    y educar a la población sobre la inmunización (excluyendo COVID-19) que incluye
+    lo siguiente 1. actividades de comunicación (p. ej., radio, televisión, periódicos,
+    redes sociales) 2. comunicaciones locales/comunidad actividades de participación
+    (comunicación en la aldea o vecindario, grupos comunitarios, grupos religiosos,
+    organizaciones educativas, organismos profesionales médicos).
+  descriptores:
+    - '**No** **se han implementado actividades de comunicación o comunicaciones locales/
+      participación comunitaria** en los últimos 12 meses'
+    - '**Algunos actividades ad hoc de comunicación** han sido implementadas, **que
+      no formaban parte de ninguna estrategia.**'
+    - Las actividades de comunicación y participación de la comunidad local se implementaron
+      a través de algunos medios disponibles.
+    - Las actividades de comunicación y participación de la comunidad local se implementaron
+      a través de todos los medios disponibles.
+    - Se implementaron actividades de comunicación y participación de la comunidad
+      local a través de todos los medios disponibles y se planea continuar en los
+      próximos 12 meses.
+  documentos_referencia: 'Llevar a cabo la participación comunitaria en materia de
+    vacunas contra la COVID-19: orientación provisionalhttps://www.who.int/publications/i/item/WHO-2019-nCoV-vaccination-community-engagement-2021.1
+    Cómo responder a quienes niegan abiertamente las vacunas en público: guía de mejores
+    prácticashttps://iris.who.int/handle/10665/343301'
+- id: S-0053
+  componente: C12
+  subcomponente: S-C12-S01
+  orden: 53
+  pregunta: El nivel provincial/departamental/estatal y los trabajadores de la salud
+    conocen los procedimientos de respuesta a la crisis para informar sobre la seguridad
+    de las vacunas al público.
+  descriptores:
+    - No hay **procedimientos de respuesta a crisis** a nivel Provincial/Departamental/Estatal.
+    - '**Existen procedimientos de respuesta a crisis** para informar sobre la seguridad
+      de las vacunas al público, pero a nivel provincial/ departamental/estatal **y
+      los trabajadores de la salud no los conocen.**'
+    - '**Existen procedimientos de respuesta a crisis** para informar sobre la seguridad
+      de las vacunas al público, a nivel provincial/departamental/estatal y l**os
+      trabajadores de la salud los conocen pero no han sido capacitados.**'
+    - '**Existen procedimientos de respuesta a crisis** para informar sobre la seguridad
+      de las vacunas al público, a nivel provincial/ departamental/ estatal y l**os
+      trabajadores de la salud los conocen y han sido capacitados, pero no los están
+      poniendo en práctica.**'
+    - '**Existen procedimientos de respuesta a crisis** para informar sobre la seguridad
+      de las vacunas al público, a nivel provincial/ departamental/estatal y **los
+      trabajadores de la salud los conocen, han sido capacitados y los están poniendo
+      en práctica.**'
+  documentos_referencia: Respuesta a la crisis relacionada con la seguridad de las
+    vacunas:https://iris.paho.org/bitstream/handle/10665.2/53221/9789275123126_eng.pdf?sequence=5&isAllowed=y
+- id: S-0054
+  componente: C12
+  subcomponente: S-C12-S01
+  orden: 54
+  pregunta: El PAI Provincial/Departamental/Estatal cuenta con un plan sistemático
+    de capacitación sobre los procedimientos y herramientas para notificar e investigar
+    casos de ESAVI a nivel Municipal/Distrito y local.
+  descriptores:
+    - El PAI Provincial/Departamental/Estatal **no cuenta con un plan de capacitación
+      en vigilancia de ESAVI.**
+    - Se está implementando un programa sistemático de capacitación sobre notificación
+      e investigación de ESAVI para el PAI a nivel Municipal/Distrito y local **en
+      desarrollo**
+    - Se aprueba y se implementa un programa sistemático de capacitación para la notificación
+      e investigación de ESAVI.**está iniciando su implementación a nivel Municipal/Distrito
+      y local.**
+    - Se aprueba y se implementa un programa sistemático de capacitación para la notificación
+      e investigación de ESAVI.**se implementa parcialmente a nivel municipal/distrito
+      y local.**
+    - Se aprueba y se implementa un programa sistemático de capacitación para la notificación
+      e investigación de ESAVI. **está completamente implementado a nivel municipal/distrito
+      y local y está siendo monitoreado**
+- id: S-0055
+  componente: C12
+  subcomponente: S-C12-S01
+  orden: 55
+  pregunta: El PAI Provincial/Departamental/Estatal cuenta con un programa de capacitación
+    sobre los procedimientos y herramientas para el monitoreo de errores programáticos
+    a nivel Municipal/Distrito y local.
+  descriptores:
+    - El PAI Provincial/ Departamental/ Estatal **no tiene un programa de capacitación**
+      sobre el sistema de seguimiento para la vigilancia de errores programáticos.
+    - Un programa de capacitación sistemático sobre los procedimientos y herramientas
+      para informar errores programáticos a nivel municipal/distrito y local **está
+      en desarrollo**
+    - Se aprueba y se implementa un programa sistemático de capacitación sobre los
+      procedimientos y herramientas para reportar errores programáticos, **iniciando
+      la implementación** a nivel municipal/ distrito y local.
+    - Un programa de capacitación sistemático sobre los procedimientos y herramientas
+      para informar errores programáticos **está parcialmente implementado** a nivel
+      municipal/ distrito y local.
+    - Un programa de capacitación sistemático sobre los procedimientos y herramientas
+      para informar errores programáticos **está plenamente implementado** en los
+      niveles municipal/distrito y local, **y está siendo monitoreado.**
+- id: S-0056
+  componente: C13
+  subcomponente: S-C13-S01
+  orden: 56
+  pregunta: 'Se encuentran disponibles y se han implementado directrices técnicas
+    para definir los límites geográficos a nivel local para la prestación de servicios
+    de atención primaria de salud, incluida la vacunación. C2: Planificación y programación'
+  descriptores:
+    - Las directrices técnicas **No están disponibles.**
+    - Hay directrices técnicas disponibles **en la fase de adaptación.**
+    - Las directrices técnicas están disponibles, han sido adaptadas y **están en
+      proceso de difusión hacia los niveles locales.**
+    - Las directrices técnicas están disponibles, han sido adaptadas y **se han implementado
+      parcialmente a nivel local.**
+    - Las directrices técnicas están disponibles, han sido adaptadas, están **totalmente
+      implementado** a nivel local y **la implementación es monitoreada.**
+- id: S-0057
+  componente: C13
+  subcomponente: S-C13-S01
+  orden: 57
+  pregunta: 'Existen lineamientos técnicos para realizar actividades de microplanificación
+    para las actividades de vacunación de rutina. Estas directrices fueron actualizadas
+    en los últimos 5 años C2: Planificación y programación'
+  descriptores:
+    - Los lineamientos técnicos para la microplanificación de las actividades rutinarias
+      de vacunación **No están disponibles.**
+    - Las directrices técnicas para la microplanificación de las actividades rutinarias
+      de vacunación están disponibles, pero **no se han actualizado en los últimos
+      5 años.**
+    - Las directrices técnicas para la microplanificación de las actividades rutinarias
+      de vacunación están disponibles **y se están actualizando.**
+    - Se han actualizado las directrices técnicas para la microplanificación de las
+      actividades rutinarias de vacunación y **han sido parcialmente difundidos a
+      los niveles locales.**
+    - Se han elaborado directrices técnicas para la microplanificación de las actividades
+      rutinarias de vacunación, están **completamente actualizadas y difundidas a
+      todos los niveles locales y están siendo monitoreados.**
+  documentos_referencia: Microplan para llegar a todos los distritos https://cdn.who.int/media/docs/default-source/immunization/reaching-every-district-red/microplanning-for-immunization-service-delivery-using-the-reaching-every-district-(red)-estrategia.pdf?sfvrsn=6f8bee06_3
+- id: S-0058
+  componente: C13
+  subcomponente: S-C13-S02
+  orden: 58
+  pregunta: |-
+    El sector de seguridad social ofrece servicios de vacunación e incluye los siguientes elementos:
+    1.- Mantener la coordinación con el PAI
+    2.- Seguir las regulaciones y políticas del PAI
+    3.- reportar datos sobre las dosis administradas al PAI
+    4.- El PAI proporciona vacunas del esquema nacional
+  descriptores:
+    - El sector de la seguridad social **ofrece servicios de vacunación sin implementar
+      ningún mecanismo de coordinación con el PAI.**
+    - El sector de la seguridad social ofrece servicios de vacunación e incluye **1
+      de los 4 elementos.**
+    - El sector de la seguridad social ofrece servicios de vacunación e incluye **2
+      de los 4 elementos.**
+    - El sector de la seguridad social ofrece servicios de vacunación e incluye **3
+      de los 4 elementos.**
+    - El sector de la seguridad social ofrece servicios de vacunación e incluye los
+      **4 elementos.**
+- id: S-0059
+  componente: C13
+  subcomponente: S-C13-S02
+  orden: 59
+  pregunta: |-
+    El sector privado/sociedad civil (con y sin fines de lucro) ofrece servicios de vacunación e incluye los siguientes elementos:
+    1. - Mantener la coordinación con el PAI
+    2. - seguir las regulaciones y políticas del PAI
+    3. - reportar datos sobre las dosis administradas al PAI o vacunas comparables
+    4.- El PAI proporciona vacunas del calendario nacional
+  descriptores:
+    - El sector privado/sociedad civil (con y sin fines de lucro) **ofrece servicios
+      de vacunación sin implementar ningún mecanismo de coordinación con el PAI**
+    - El sector privado/sociedad civil ofrece servicios de vacunación e **Incluye
+      1 de los 4 elementos.**
+    - El sector privado/sociedad civil ofrece servicios de vacunación e incluye **2
+      de los 4 elementos.**
+    - El sector privado/sociedad civil ofrece servicios de vacunación e incluye **3
+      de los 4 elementos.**
+    - El sector privado/sociedad civil ofrece servicios de vacunación e incluye los
+      **4 elementos.**
+- id: S-0060
+  componente: C13
+  subcomponente: S-C13-S03
+  orden: 60
+  pregunta: Existe una estrategia de seguimiento de rezagados para niños y otros grupos
+    poblacionales que están clasificados como dosis cero o tienen esquemas de vacunación
+    incompletos.
+  descriptores:
+    - No hay **una estrategia de seguimiento de rezagados.**
+    - La estrategia de seguimiento de rezagados para niños y otros grupos de población
+      **está en desarrollo.**
+    - La estrategia de seguimiento de rezagados para niños y otros grupos de población
+      **se está difundiendo a nivel local.**
+    - La estrategia de seguimiento de rezagados para niños y otros grupos de población
+      **se ha implementado parcialmente a nivel local.**
+    - La estrategia de seguimiento de rezagados para niños y otros grupos de población**se
+      ha implementado plenamente a nivel local y está siendo monitoreada.**
+  documentos_referencia: Microplan para llegar a todos los distritos https://cdn.who.int/media/docs/default-source/immunization/reaching-every-district-red/microplanning-for-immunization-service-delivery-using-the-reaching-every-district-(red)-estrategia.pdf?sfvrsn=6f8bee06_3
+- id: S-0061
+  componente: C13
+  subcomponente: S-C13-S03
+  orden: 61
+  pregunta: El nivel Municipal/Distrito ha identificado grupos de población vulnerables
+    dentro de su territorio y ha planificado recursos y servicios de vacunación para
+    ellos.
+  descriptores:
+    - El nivel municipal/distrito **no ha identificado grupos de población vulnerables**
+      dentro de su territorio
+    - El nivel Municipal/Distrito ha identificado grupos poblacionales vulnerables
+      dentro de su territorio, **pero no ha previsto ningún recurso de vacunación
+      para ellos.**
+    - El nivel Municipal/Distrito ha identificado grupos poblacionales vulnerables
+      dentro de su territorio,**ha planificado recursos de vacunación para ellos,
+      pero estos recursos están disponibles ad hoc.**
+    - El nivel Municipal/Distrito ha identificado grupos poblacionales vulnerables
+      dentro de su territorio, **ha planificado recursos de vacunación para ellos
+      según un plan programado. Sin embargo, los resultados de estas actividades no
+      son monitoreados.**
+    - El nivel Municipal/Distrito ha identificado a los grupos poblacionales vulnerables
+      dentro de su territorio, ha planificado recursos de vacunación para ellos de
+      acuerdo a un plan programado. **Los resultados de estas actividades son monitoreados.**
+  documentos_referencia: Microplan para llegar a todos los distritos https://cdn.who.int/media/docs/default-source/immunization/reaching-every-district-red/microplanning-for-immunization-service-delivery-using-the-reaching-every-district-(red)-estrategia.pdf?sfvrsn=6f8bee06_3
+- id: S-0062
+  componente: C13
+  subcomponente: S-C13-S03
+  orden: 62
+  pregunta: La política de viales multidosis abiertos recomendada por la OPS/OMS está
+    disponible y se aplica a nivel municipal/distrital y local.
+  descriptores:
+    - La política de viales abiertos multidosis de la OMS**no ha sido difundido a
+      nivel municipal/distrital y local.**
+    - La política de viales abiertos multidosis de la OMS **ha sido difundido** a
+      los niveles Municipal/Distrito y local, **pero aún no se ha implementado.**
+    - La política de la OMS sobre viales abiertos multidosis se ha difundido a nivel
+      municipal/distrito y local, **se ha implementado, pero no se monitorea su implementación.**
+    - La política de viales abiertos multidosis de la OMS se ha difundido a nivel
+      municipal/distrito y local, **se ha implementado, se monitorea su implementación
+      y hay informes de que el cumplimiento es deficiente. (se puede verificar a través
+      de informes de supervisión)**
+    - La política de viales abiertos multidosis de la OMS se ha difundido a nivel
+      municipal/distrito y local, **se ha implementado, se monitorea su implementación
+      y hay reportes de que el cumplimiento es eficiente. (se puede verificar a través
+      de informes de supervisión)**
+  documentos_referencia: https://iris.who.int/bitstream/handle/10665/135972/WHO_IVB_14.07_eng.pdf
+- id: S-0063
+  componente: C13
+  subcomponente: S-C13-S04
+  orden: 63
+  pregunta: El nivel Municipal/Distrito realizó visitas de supervisión de apoyo al
+    nivel local en los últimos 12 meses.
+  descriptores:
+    - '**No se realizaron visitas de supervisión de apoyo** a nivel local por el nivel
+      Municipal/Distrito en los últimos 12 meses.'
+    - '**Se realizaron visitas de supervisión de apoyo** a nivel local por el nivel
+      Municipal/Distrito **sobre una base ad hoc** en los últimos 12 meses.'
+    - '**Se realizaron visitas de supervisión de apoyo** a nivel local por el nivel
+      Municipal/Distrito **según un calendario definido.** Sin embargo, **sólo una
+      parte de las visitas planificadas se completaron en los últimos 12 meses.**'
+    - '**Se realizaron visitas de supervisión de apoyo** a nivel local por el nivel
+      Municipal/Distrito **de acuerdo con un calendario definido y se completaron
+      todas las visitas planificadas** en los últimos 12 meses. **Se proporcionaron
+      recomendaciones pero no se implementaron.**'
+    - '**Se realizaron visitas de supervisión de apoyo** a nivel local por el nivel
+      Municipal/Distrito **de acuerdo con un calendario definido y se completaron
+      todas las visitas planificadas** en los últimos 12 meses. **Se proporcionaron
+      e implementaron recomendaciones, y son monitoreadas**'
+- id: S-0064
+  componente: C13
+  subcomponente: S-C13-S04
+  orden: 64
+  pregunta: Se implementó un plan de monitoreo rápido de vacunación (RVM) a nivel
+    municipal/distrital y local para el programa de vacunación de rutina en los últimos
+    12 meses.
+  descriptores:
+    - Un plan de Monitoreo Rápido de Vacunación (RVM) para el programa de vacunación
+      de rutina **nunca se realizó.**
+    - El plan para realizar Monitoreo Rápido de Vacunación (RVM) para el programa
+      de vacunación de rutina **se está adaptando** por el nivel Municipal/Distrito
+      y local.
+    - El plan de realización de Monitoreo Rápido de Vacunación (RVM) para el programa
+      de vacunación rutinaria **ha sido adaptado por el** Nivel municipal/distrito
+      y local **y se encuentra en proceso de difusión.**
+    - El plan de realización del Monitoreo Rápido de Vacunación (RVM) para el programa
+      de vacunación rutinaria **ha sido adaptado** por el nivel Municipal/Distrito
+      y local, **ha sido difundido e implementado parcialmente.**
+    - El plan de realización de Monitoreo Rápido de Vacunación (RVM) para el programa
+      de vacunación rutinaria **ha sido adaptado** por el nivel Municipal/Distrito
+      y local, se ha difundido, **se ha aplicado plenamente y se está monitoreando.**
+  documentos_referencia: Tabla 4, página 18https://iris.paho.org/handle/10665.2/34510
+- id: S-0065
+  componente: C13
+  subcomponente: S-C13-S04
+  orden: 65
+  pregunta: |-
+    El PAI provincial/departamental/estatal utiliza datos de inmunización para:
+    1- Identificar brechas en la calidad de los datos de los informes a nivel local.
+    2. - Planificar estrategias e intervención de vacunación.
+    3. -Identificar zonas donde viven personas con dosis cero y subvacunadas.
+    4. - Triangular con otras fuentes de datos para identificar áreas donde viven personas con dosis cero y personas insuficientemente vacunadas; indicadores de desempeño deficientes para las operaciones de vigilancia; baja proporción de atención prenatal (ANC), baja proporción de asistencia calificada en el parto (SBA) y parto institucional, etc.)
+  descriptores:
+    - El PAI Provincial/ Departamental/ Estatal **no utiliza datos de vacunación para
+      ningún propósito.**
+    - El PAI Provincial/ Departamental/ Estatal utiliza datos de vacunación **para
+      completar 1 de las 4 actividades.**
+    - El PAI Provincial/ Departamental/ Estatal utiliza datos de vacunación **para
+      completar 2 de las 4 actividades.**
+    - El PAI Provincial/ Departamental/ Estatal utiliza datos de vacunación **para
+      completar 3 de las 4 actividades.**
+    - El PAI Provincial/ Departamental/ Estatal utiliza datos de vacunación **para
+      completar las 4 actividades.**
+- id: S-0066
+  componente: C13
+  subcomponente: S-C13-S04
+  orden: 66
+  pregunta: 'Existe una estrategia a nivel Provincial/Departamental/Estatal para identificar
+    personas de alto riesgo que no están vacunadas o subvacunadas contra el COVID-19,
+    influenza u otras vacunas del calendario nacional de vacunación. Grupos prioritarios
+    de alto riesgo: - adultos mayores (de 65 años o más) - mujeres embarazadas - trabajadores
+    de la salud - personas con comorbilidades - personas inmunocomprometidas.'
+  descriptores:
+    - '**No hay una estrategia** a nivel provincial/departamental/estatal para identificar
+      a las personas no vacunadas o Subvacunadas ontra el COVID-19, influenza u otras
+      vacunas del calendario nacional de vacunación entre los grupos de alto riesgo.'
+    - '**Existe una estrategia** a nivel provincial/ departamental/estatal para identificar
+      a las personas no vacunadas o insuficientemente vacunadas ontra el COVID-19,
+      influenza u otras vacunas del calendario nacional de vacunación entre los grupos
+      de alto riesgo **y los documentos de orientación se están actualizando.**'
+    - '**Existe una estrategia** a nivel provincial/ departamental/estatal para identificar
+      a las personas no vacunadas o insuficientemente vacunadas ontra el COVID-19,
+      influenza u otras vacunas del calendario nacional de vacunación entre los grupos
+      de alto riesgo, **se han actualizado los documentos de orientación y se difunde
+      parcialmente a los establecimientos de salud.**'
+    - '**Existe una estrategia** a nivel provincial/ departamental/estatal para identificar
+      a las personas no vacunadas o insuficientemente vacunadas ontra el COVID-19,
+      influenza u otras vacunas del calendario nacional de vacunación entre los grupos
+      de alto riesgo, **se han actualizado los documentos de orientación y está completamente
+      difundido a todos los establecimientos de salud.**'
+    - '**Existe una estrategia** a nivel provincial/departamental/estatal para identificar
+      a las personas no vacunadas o insuficientemente vacunadas ontra el COVID-19,
+      influenza u otras vacunas del calendario nacional de vacunación entre los grupos
+      de alto riesgo. **Todos los establecimientos de salud han recibido documentos
+      de directrices actualizados. y están siendo implementados y monitoreados por
+      el centro de salud.**'
