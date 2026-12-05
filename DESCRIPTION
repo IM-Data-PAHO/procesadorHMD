@@ -31,8 +31,10 @@ Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.2
 Collate: 
-    'adaptaciones.R'
+    'v3.R'
     'utils.R'
+    'adaptaciones.R'
+    'adaptacion_v3.R'
     'catalogo_formato.R'
     'catalogo_generar.R'
     'catalogo_leer.R'
@@ -42,6 +44,5 @@ Collate:
     'libro_generar.R'
     'libro_leer.R'
     'texto_enriquecido.R'
-    'v3.R'
     'validar.R'
     'yaml_io.R'

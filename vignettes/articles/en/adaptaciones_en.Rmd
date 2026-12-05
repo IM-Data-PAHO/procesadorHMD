@@ -1,0 +1,150 @@
+---
+title: "Country adaptations"
+subtitle: "From an adapted V3 workbook to the V4 answer workbook"
+author: "HMD-PAI technical team"
+date: "December 4, 2026"
+output:
+  html_document:
+    self_contained: true
+    theme: cosmo
+    highlight: tango
+    code_folding: show
+    code_download: true
+    toc: true
+    toc_depth: 2
+---
+
+```{=html}
+<div class="d-grid gap-2 d-sm-flex mb-3">
+  <a href="../es/adaptaciones_es.html" class="btn btn-outline-primary" role="button">🌐 Lea esto en español</a>
+</div>
+```
+
+```{r setup, include = FALSE, message = FALSE, warning = FALSE}
+library(procesadorHMD)
+```
+
+# Purpose
+
+An adaptation is one country's copy of a tool version. The base version, in `definiciones/`, stays unchanged. The country proposes wording changes, new questions and glossary substitutions, and the answer workbook is generated with those changes already filled in.
+
+The score is not part of the adaptation. The team records it on the question row. The row below carries the adapted wording and the reason.
+
+> **Note**
+>
+> The import is documented in `?leer_adaptacion_v3`. The object is documented in `?nueva_adaptacion`.
+
+# The object
+
+`nueva_adaptacion()` builds the object. It holds the country's identity and four tables. An empty table means the country proposed nothing of that kind.
+
+<details class="params">
+<summary>Contents of an adaptation</summary>
+
+- `id`: adaptation id, for example `CRI-v4-2d910e`.
+- `pais`: three-letter country code.
+- `nombre_pais`: country name.
+- `version_base`: id of the tool version, for example `HMD-PAI-v4.0`.
+- `territorios`: subnational units and facilities. The columns are `nivel`, `codigo`, `nombre`, `tipo` and `codigo_superior`.
+- `preguntas`: base questions whose text changed. `id_pregunta` is the V4 id. Empty text fields mean "unchanged". `motivo` is required.
+- `preguntas_nuevas`: questions the country adds. `id` is provisional and must not already be in the ID registry.
+- `glosario`: a reworded term, or a new term. An `id` that already exists in the base glossary is a substitution. Any other id is a new term and needs a definition.
+
+</details>
+
+`escribir_adaptacion()` writes the object to YAML and `leer_adaptacion()` reads it back. The Costa Rica and Bolivia files are in `adaptaciones/`.
+
+# The check
+
+`validar_adaptacion()` checks the four tables against the base version and stops with every problem at once. `generar_libro_respuestas()` runs it before writing the workbook.
+
+A changed question must name a question of the version, once only, and carry some text and a reason. A new question needs a level, a text and five descriptors, and a component when it is national or subnational. A new term must not repeat a term of the base glossary.
+
+```{r check, error = TRUE}
+def <- nueva_definicion(
+  version = list(id = "HMD-PAI-prueba"),
+  preguntas = data.frame(id = "N-0001", nivel = "nacional", orden = 1, pregunta = "Question",
+                         nivel_1 = "a", nivel_2 = "b", nivel_3 = "c", nivel_4 = "d", nivel_5 = "e"),
+  registro_ids = data.frame(id = "N-0001", tipo = "pregunta nacional", estado = "vigente",
+                            version_alta = "HMD-PAI-prueba")
+)
+a <- nueva_adaptacion(version_base = "HMD-PAI-prueba",
+                      preguntas = data.frame(id_pregunta = "N-9999", pregunta = "Other", motivo = ""))
+validar_adaptacion(a, def)
+```
+
+# Generating the workbooks
+
+`generar_libro_respuestas()` writes one workbook. Without an adaptation, it is the template. With an adaptation, it is that country's workbook: territory sheets come from the list, the adapted wording is on the adaptation row, new questions are at the top of their sheet, and the glossary shows the substitutions.
+
+`generar_libros_respuestas()` repeats that for a list: the template first, then one file per country. This is not an `"all"` argument of `generar_libro_respuestas()`, which still writes one workbook.
+
+```{r generate, eval = FALSE}
+def <- leer_definiciones("definiciones")
+countries <- lapply(c("CRI", "BOL"), function(pais) leer_adaptacion(file.path("adaptaciones", paste0(pais, ".yaml"))))
+generar_libros_respuestas(def, "salidas", countries, fecha = as.Date("2026-12-04"))
+```
+
+On each territory sheet, the "Tipo de fila" column tells an empty adaptation row from one that has text. Filtering that column shows only the adaptations. The question rows stay in the file: the score is there, and consolidation will read them even when the filter hides them.
+
+# Importing an adaptation from V3
+
+`leer_adaptacion_v3()` builds the `preguntas` and `glosario` lists from the V3 workbook the country adapted. It does not read scores, and it does not read the territory list.
+
+## What it is given
+
+- The country's adapted V3 workbook.
+- The original V3 workbook the V4 was converted from, the one from September 2025.
+- The V4 definition, read from `definiciones/`.
+- `definiciones/mapeos/v3_v4.csv`.
+
+The mapping does not contain the adaptation. Each row says which V4 question corresponds to which sheet and which row of the V3 workbook. For example, `N-0001` is row 5 of "Nivel nacional". Without that, the adapted text has no V4 id to attach to.
+
+## What counts as a country change
+
+For each mapped question, and for each glossary row, a text is kept when it passes three tests:
+
+1. It differs from the original V3 text.
+2. It differs from the V4 text.
+3. It still differs after the bold markers are removed.
+
+The first test separates a country change from a correction made while converting V3 to V4. The third test drops differences that only move where the bold starts and ends: in these workbooks a bold run sometimes splits a word. An empty cell in the country file is not treated as a deletion.
+
+Changed questions get the reason "Texto distinto del de la V4 en el libro V3 adaptado del país.", because the V3 workbook has no cell where the country wrote a reason.
+
+## What is reported and not imported
+
+A row of the country file that has all five descriptors and is not in the mapping does not become a new question. It is reported in the `informe` attribute, under `sin_mapeo`, and skipped. A mapped question the country file does not have is reported under `no_encontradas`.
+
+The glossary is read at the fixed V3 rows, 2 to 35. A term added below that range is not seen. A term on a row that has no term in the original V3 is numbered as a new term, with an id that starts with the country code.
+
+The territory list is passed separately. The V3 sheets named A to E are the units visited in one application, not the country's list.
+
+```{r import, eval = FALSE}
+def <- leer_definiciones("definiciones")
+a <- leer_adaptacion_v3(
+  archivo = "country-adapted-workbook.xlsx",
+  archivo_base = "HMD-PAI-v2.3.xlsx",
+  def = def,
+  mapeo = "definiciones/mapeos/v3_v4.csv",
+  id = "CRI-v4-2d910e", pais = "CRI", nombre_pais = "Costa Rica"
+)
+attr(a, "informe")
+```
+
+## Costa Rica and Bolivia
+
+Both adapted workbooks have the V3 grid, the same one the mapping describes. The name `v2.BOL` refers to tool version 2.3, which is V3 in this package.
+
+| Country | File that is imported | What is not imported |
+|---------|----------------------|----------------------|
+| Costa Rica | The adapted workbook from November 2026, next to this package | The scores and the output sheets |
+| Bolivia | `versión adaptada BOLIVIA` in the dashboard `test_data` | `v2.BOL sr`, which is that adaptation already filled for a 2025 visit, and the pre-alpha draft in `Borradores V4` |
+
+This run left Costa Rica with 86 questions and 4 terms (`T-001`, `T-002`, `T-003`, `T-012`), and Bolivia with 88 questions and no terms. No row fell outside the mapping. The territory lists are empty until the full lists are available: the generated workbooks use the template sheets until then. Costa Rica's glossary is worth a review, because a V3 cell sometimes holds the term and a variant in the same cell.
+
+`data-raw/importar_adaptaciones.R` repeats this run. It writes `adaptaciones/CRI.yaml` and `adaptaciones/BOL.yaml`, the reports in `salidas/`, and the three workbooks: the template, Costa Rica and Bolivia.
+
+# Summary
+
+An adaptation stores what belongs to the country and leaves the base version untouched. `leer_adaptacion_v3()` builds it from a V3 workbook with the same grid, using the mapping only to know which row is which V4 question. `generar_libro_respuestas()` writes one country's workbook, and `generar_libros_respuestas()` writes the template and one workbook per country.

@@ -9,7 +9,10 @@ nueva_adaptacion(
   pais = "",
   nombre_pais = "",
   version_base = "",
-  territorios = NULL
+  territorios = NULL,
+  preguntas = NULL,
+  preguntas_nuevas = NULL,
+  glosario = NULL
 )
 }
 \arguments{
@@ -24,13 +27,30 @@ nueva_adaptacion(
 \item{territorios}{Data frame with columns \code{nivel} (\code{"subnacional"} or
 \code{"local"}), \code{codigo}, \code{nombre}, \code{tipo} and \code{codigo_superior} (for
 facilities, the code of their subnational unit).}
+
+\item{preguntas, preguntas_nuevas, glosario}{Data frames with the columns
+described above. \code{NULL} gives an empty list.}
 }
 \value{
 An object of class \code{hmd_adaptacion}.
 }
 \description{
-For now an adaptation holds the country and its territory list, which the
-answer workbook generator uses to write the Metadatos list and one sheet
-per subnational unit, with one block per facility on the local sheets.
-Question changes and term substitutions are added in the adaptations stage.
+An adaptation is the country's copy of one tool version. It holds the
+territory list and three lists that start empty and are filled from the
+country's V3 workbook by \code{\link[=leer_adaptacion_v3]{leer_adaptacion_v3()}}, or by hand:
+}
+\details{
+\itemize{
+\item \code{preguntas}: one row per base question whose wording or descriptors
+differ. \code{id_pregunta} is the base question's ID. Empty text fields mean
+"unchanged". \code{motivo} says why the country changed it.
+\item \code{preguntas_nuevas}: questions the country adds. \code{id} is provisional and
+must not be an ID already in the registry.
+\item \code{glosario}: one row per term the country rewords, or a new term. An \code{id}
+that already exists in the base glossary is a substitution; any other id
+is a new term.
+}
+
+The score of a question is not part of the adaptation. Teams record it on
+the question row of the answer workbook.
 }

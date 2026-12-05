@@ -16,7 +16,11 @@ generar_libro_respuestas(
 \arguments{
 \item{def}{An \code{hmd_definicion} object.}
 
-\item{archivo}{Destination \code{.xlsx} path.}
+\item{archivo}{Destination \code{.xlsx} path.
+Changed questions are written on the adaptation row under the question.
+The score stays on the question row. New questions are written at the top
+of the "Preguntas nuevas" sheet, and glossary substitutions replace the
+term in the "Glosario" sheet. The base definition is not modified.}
 
 \item{adaptacion}{An \code{hmd_adaptacion} object, or \code{NULL} for the golden copy.}
 

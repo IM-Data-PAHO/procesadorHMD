@@ -1,0 +1,150 @@
+---
+title: "Adaptaciones de país"
+subtitle: "Del libro V3 adaptado al libro de respuestas V4"
+author: "Equipo técnico HMD-PAI"
+date: "4 de diciembre de 2026"
+output:
+  html_document:
+    self_contained: true
+    theme: cosmo
+    highlight: tango
+    code_folding: show
+    code_download: true
+    toc: true
+    toc_depth: 2
+---
+
+```{=html}
+<div class="d-grid gap-2 d-sm-flex mb-3">
+  <a href="../en/adaptaciones_en.html" class="btn btn-outline-primary" role="button">🌐 Read this in English</a>
+</div>
+```
+
+```{r setup, include = FALSE, message = FALSE, warning = FALSE}
+library(procesadorHMD)
+```
+
+# Para qué sirve
+
+Una adaptación es la copia de un país de una versión de la herramienta. La versión base, en `definiciones/`, no se modifica. El país propone cambios de redacción, preguntas nuevas y sustituciones del glosario, y el libro de respuestas se genera con esos cambios ya escritos.
+
+El puntaje no forma parte de la adaptación. El equipo lo anota en la fila de la pregunta. La fila de debajo lleva la redacción adaptada y el motivo.
+
+> **Nota**
+>
+> La referencia de la importación está en `?leer_adaptacion_v3`. La del objeto está en `?nueva_adaptacion`.
+
+# El objeto
+
+`nueva_adaptacion()` arma el objeto. Lleva la identidad del país y cuatro tablas. Una tabla vacía significa que el país no propuso nada de ese tipo.
+
+<details class="params">
+<summary>Contenido de una adaptación</summary>
+
+- `id`: identificador de la adaptación, por ejemplo `CRI-v4-2d910e`.
+- `pais`: código de tres letras.
+- `nombre_pais`: nombre del país.
+- `version_base`: id de la versión de la herramienta, por ejemplo `HMD-PAI-v4.0`.
+- `territorios`: unidades subnacionales y establecimientos. Las columnas son `nivel`, `codigo`, `nombre`, `tipo` y `codigo_superior`.
+- `preguntas`: preguntas de la versión base cuyo texto cambió. `id_pregunta` es el id V4. Los campos de texto vacíos significan «sin cambio». `motivo` es obligatorio.
+- `preguntas_nuevas`: preguntas que el país agrega. `id` es provisional y no puede existir en el registro de ids.
+- `glosario`: un término reescrito, o un término nuevo. Si el `id` ya está en el glosario base, es una sustitución. Si no, es un término nuevo y lleva definición.
+
+</details>
+
+`escribir_adaptacion()` guarda el objeto en un YAML y `leer_adaptacion()` lo lee. Los archivos de Costa Rica y Bolivia están en `adaptaciones/`.
+
+# La comprobación
+
+`validar_adaptacion()` revisa las cuatro tablas contra la versión base y se detiene con todos los problemas juntos. `generar_libro_respuestas()` la ejecuta antes de escribir el libro.
+
+Una pregunta adaptada tiene que nombrar una pregunta de la versión, una sola vez, llevar algún texto y un motivo. Una pregunta nueva necesita nivel, texto y cinco descriptores, y componente si es nacional o subnacional. Un término nuevo no puede repetir un término del glosario base.
+
+```{r comprobacion, error = TRUE}
+def <- nueva_definicion(
+  version = list(id = "HMD-PAI-prueba"),
+  preguntas = data.frame(id = "N-0001", nivel = "nacional", orden = 1, pregunta = "Pregunta",
+                         nivel_1 = "a", nivel_2 = "b", nivel_3 = "c", nivel_4 = "d", nivel_5 = "e"),
+  registro_ids = data.frame(id = "N-0001", tipo = "pregunta nacional", estado = "vigente",
+                            version_alta = "HMD-PAI-prueba")
+)
+a <- nueva_adaptacion(version_base = "HMD-PAI-prueba",
+                      preguntas = data.frame(id_pregunta = "N-9999", pregunta = "Otra", motivo = ""))
+validar_adaptacion(a, def)
+```
+
+# Generar los libros
+
+`generar_libro_respuestas()` escribe un libro. Sin adaptación, es la plantilla. Con una adaptación, es el libro de ese país: las hojas de territorio salen de la lista, la redacción adaptada queda en la fila de adaptación, las preguntas nuevas quedan al comienzo de su hoja y el glosario muestra las sustituciones.
+
+`generar_libros_respuestas()` repite eso para una lista: primero la plantilla y después un archivo por país. El argumento no es `"all"` dentro de `generar_libro_respuestas()`, que sigue escribiendo un solo libro.
+
+```{r generar, eval = FALSE}
+def <- leer_definiciones("definiciones")
+paises <- lapply(c("CRI", "BOL"), function(pais) leer_adaptacion(file.path("adaptaciones", paste0(pais, ".yaml"))))
+generar_libros_respuestas(def, "salidas", paises, fecha = as.Date("2026-12-04"))
+```
+
+En cada hoja de territorio, la columna «Tipo de fila» distingue la adaptación vacía de la que tiene texto. El autofiltro de esa columna deja a la vista solo las adaptaciones. Las filas de las preguntas siguen en el archivo: ahí está el puntaje, y la consolidación las va a leer aunque el filtro las oculte.
+
+# Importar una adaptación desde la V3
+
+`leer_adaptacion_v3()` arma las listas `preguntas` y `glosario` a partir del libro V3 que el país adaptó. No lee puntajes y no lee la lista de territorios.
+
+## Qué se le pasa
+
+- El libro V3 adaptado del país.
+- El libro V3 original del que salió la V4, el de septiembre de 2025.
+- La definición V4, leída de `definiciones/`.
+- `definiciones/mapeos/v3_v4.csv`.
+
+El mapeo no contiene la adaptación. Cada fila dice qué pregunta V4 corresponde a qué hoja y qué fila del libro V3. Por ejemplo, `N-0001` es la fila 5 de «Nivel nacional». Sin eso, el texto adaptado no tiene un id V4 al cual pegarse.
+
+## Qué cuenta como cambio del país
+
+Para cada pregunta mapeada, y para cada fila del glosario, el texto se conserva cuando pasa las tres pruebas:
+
+1. Es distinto del texto de la V3 original.
+2. Es distinto del texto de la V4.
+3. Sigue siendo distinto después de quitar las marcas de negrita.
+
+La primera prueba separa el cambio del país de una corrección hecha al convertir la V3 en V4. La tercera descarta las diferencias que solo mueven el inicio o el fin de la negrita: en estos libros la negrita a veces corta una palabra. Una celda vacía en el libro del país no se toma como un borrado.
+
+Las preguntas cambiadas reciben el motivo «Texto distinto del de la V4 en el libro V3 adaptado del país.», porque el libro V3 no tiene una celda donde el país haya escrito el motivo.
+
+## Qué se informa y no se importa
+
+Una fila del libro del país que tiene los cinco descriptores y no está en el mapeo no se convierte en pregunta nueva. Queda en el atributo `informe`, en `sin_mapeo`, y se omite. Una pregunta mapeada que el libro del país no tiene queda en `no_encontradas`.
+
+El glosario se lee en las filas fijas de la V3, de la 2 a la 35. Un término agregado debajo de ese rango no se ve. Un término en una fila que en la V3 original no tiene término se numera como término nuevo, con un id que empieza por el código del país.
+
+La lista de territorios se pasa aparte. Las hojas A a E de la V3 son las unidades visitadas en una aplicación, no la lista del país.
+
+```{r importar, eval = FALSE}
+def <- leer_definiciones("definiciones")
+a <- leer_adaptacion_v3(
+  archivo = "libro-adaptado-del-pais.xlsx",
+  archivo_base = "HMD-PAI-v2.3.xlsx",
+  def = def,
+  mapeo = "definiciones/mapeos/v3_v4.csv",
+  id = "CRI-v4-2d910e", pais = "CRI", nombre_pais = "Costa Rica"
+)
+attr(a, "informe")
+```
+
+## Costa Rica y Bolivia
+
+Los dos libros adaptados tienen la grilla de la V3, la misma que describe el mapeo. El nombre `v2.BOL` se refiere a la versión 2.3 de la herramienta, que es la V3 de este paquete.
+
+| País | Archivo que se importa | Qué no se importa |
+|------|------------------------|-------------------|
+| Costa Rica | El libro adaptado de noviembre de 2026, junto a este paquete | Los puntajes y las hojas de salida |
+| Bolivia | `versión adaptada BOLIVIA` en `test_data` del tablero | `v2.BOL sr`, que es esa adaptación ya llena en una visita de 2025, y el borrador pre-alfa de `Borradores V4` |
+
+En esta corrida, Costa Rica quedó con 86 preguntas y 4 términos (`T-001`, `T-002`, `T-003`, `T-012`), y Bolivia con 88 preguntas y ningún término. Ninguna fila quedó fuera del mapeo. Las listas de territorios están vacías hasta que se consigan las listas completas: los libros generados usan mientras tanto las hojas plantilla. Conviene revisar el glosario de Costa Rica, porque alguna celda de la V3 trae el término y una variante en la misma celda.
+
+`data-raw/importar_adaptaciones.R` repite esta corrida. Escribe `adaptaciones/CRI.yaml` y `adaptaciones/BOL.yaml`, los informes en `salidas/`, y los tres libros: la plantilla, Costa Rica y Bolivia.
+
+# Resumen
+
+La adaptación guarda lo que es propio del país y deja la versión base intacta. `leer_adaptacion_v3()` la obtiene de un libro V3 con la misma grilla, usando el mapeo solo para saber qué fila es qué pregunta V4. `generar_libro_respuestas()` escribe el libro de un país, y `generar_libros_respuestas()` escribe la plantilla y un libro por país.

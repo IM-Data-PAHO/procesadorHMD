@@ -14,12 +14,16 @@ navbar:
         href: articles/es/layout_libro_es.html
       - text: Archivos de definiciones
         href: articles/es/definiciones_es.html
+      - text: Adaptaciones de país
+        href: articles/es/adaptaciones_es.html
       - text: -------
       - text: English
       - text: Answer workbook layout reference
         href: articles/en/layout_libro_en.html
       - text: Definition files
         href: articles/en/definiciones_en.html
+      - text: Country adaptations
+        href: articles/en/adaptaciones_en.html
 
 reference:
   - title: File formats
@@ -47,11 +51,16 @@ reference:
       - generar_catalogo
       - leer_catalogo
 
-  - title: Answer workbooks
-    desc: Workbooks that Monitoreo teams fill in.
+  - title: Answer workbooks and country adaptations
+    desc: The workbooks Monitoreo teams fill in, and the country adaptations they are generated from.
     contents:
       - nueva_adaptacion
+      - validar_adaptacion
+      - leer_adaptacion
+      - escribir_adaptacion
+      - leer_adaptacion_v3
       - generar_libro_respuestas
+      - generar_libros_respuestas
       - leer_libro_respuestas
 
   - title: V3 conversion

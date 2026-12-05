@@ -27,6 +27,7 @@ not match the layout. Checks of the content against the definition (texts,
 IDs, dropdown values, required reasons) belong to the upload validator.
 
 Each question gives one answer row, answered or not, with the content of
-its adaptation row. On local sheets, blank facility blocks without answers
-are skipped.
+its adaptation row. Wording prepared in the adaptation is already there
+when the workbook is generated; the score is read from the question row.
+On local sheets, blank facility blocks without answers are skipped.
 }

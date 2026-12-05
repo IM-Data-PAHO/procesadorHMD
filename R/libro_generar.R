@@ -24,6 +24,11 @@ COLORES_LIBRO <- c(
 #'
 #' @param def An `hmd_definicion` object.
 #' @param archivo Destination `.xlsx` path.
+#' Changed questions are written on the adaptation row under the question.
+#' The score stays on the question row. New questions are written at the top
+#' of the "Preguntas nuevas" sheet, and glossary substitutions replace the
+#' term in the "Glosario" sheet. The base definition is not modified.
+#'
 #' @param adaptacion An `hmd_adaptacion` object, or `NULL` for the golden copy.
 #' @param bloques_plantilla Blank facility blocks in the local template.
 #' @param bloques_libres Blank facility blocks added after the listed ones.
@@ -35,8 +40,8 @@ generar_libro_respuestas <- function(def, archivo, adaptacion = NULL, bloques_pl
   stopifnot(inherits(def, "hmd_definicion"))
   if (is.null(adaptacion)) adaptacion <- nueva_adaptacion()
   stopifnot(inherits(adaptacion, "hmd_adaptacion"))
+  validar_adaptacion(adaptacion, def)
   tr <- adaptacion$territorios
-  validar_territorios(tr)
   lay <- layout_libro()
 
   wb <- openxlsx2::wb_workbook(creator = "procesadorHMD")
@@ -60,33 +65,61 @@ generar_libro_respuestas <- function(def, archivo, adaptacion = NULL, bloques_pl
     x
   }
   pais <- adaptacion$pais
-  libro_hoja_territorio(wb, lay, def, "nacional", nombre_hoja("Nacional"), notas,
+  libro_hoja_territorio(wb, lay, def, "nacional", nombre_hoja("Nacional"), notas, adaptacion,
                         list(codigo_territorio = pais, nombre_territorio = adaptacion$nombre_pais))
   sub <- tr[tr$nivel == "subnacional", , drop = FALSE]
   if (!nrow(sub)) {
-    libro_hoja_territorio(wb, lay, def, "subnacional", nombre_hoja("Subnacional - plantilla"), notas, list())
-    libro_hoja_territorio(wb, lay, def, "local", nombre_hoja("Local - plantilla"), notas, list(),
+    libro_hoja_territorio(wb, lay, def, "subnacional", nombre_hoja("Subnacional - plantilla"), notas, adaptacion, list())
+    libro_hoja_territorio(wb, lay, def, "local", nombre_hoja("Local - plantilla"), notas, adaptacion, list(),
                           establecimientos = normalizar_tabla(NULL, "territorios"), bloques_libres = bloques_plantilla)
   } else {
     for (i in seq_len(nrow(sub))) {
-      libro_hoja_territorio(wb, lay, def, "subnacional", nombre_hoja(paste("Subnacional", sub$codigo[i])), notas,
+      libro_hoja_territorio(wb, lay, def, "subnacional", nombre_hoja(paste("Subnacional", sub$codigo[i])), notas, adaptacion,
                             list(codigo_territorio = sub$codigo[i], nombre_territorio = sub$nombre[i]))
     }
     for (i in seq_len(nrow(sub))) {
       est <- tr[tr$nivel == "local" & tr$codigo_superior == sub$codigo[i], , drop = FALSE]
-      libro_hoja_territorio(wb, lay, def, "local", nombre_hoja(paste("Local", sub$codigo[i])), notas,
+      libro_hoja_territorio(wb, lay, def, "local", nombre_hoja(paste("Local", sub$codigo[i])), notas, adaptacion,
                             list(codigo_territorio = sub$codigo[i], nombre_territorio = sub$nombre[i]),
                             establecimientos = est, bloques_libres = bloques_libres)
     }
   }
 
-  libro_preguntas_nuevas(wb, lay, def)
-  libro_glosario(wb, lay, def)
+  libro_preguntas_nuevas(wb, lay, def, adaptacion$preguntas_nuevas)
+  libro_glosario(wb, lay, def, adaptacion$glosario)
   libro_registro_cargas(wb, lay)
 
   dir.create(dirname(archivo), recursive = TRUE, showWarnings = FALSE)
   wb$save(archivo)
   invisible(archivo)
+}
+
+#' Generate the vanilla workbook and one workbook per adaptation
+#'
+#' Calls [generar_libro_respuestas()] once without an adaptation and once for
+#' each element of `adaptaciones`. Each adaptation produces its own file.
+#'
+#' @param def An `hmd_definicion` object.
+#' @param directorio Folder for the workbooks. Created if needed.
+#' @param adaptaciones List of `hmd_adaptacion` objects.
+#' @param fecha Generation date, also used in the file names.
+#' @param bloques_plantilla,bloques_libres Passed to [generar_libro_respuestas()].
+#' @return The paths of the written files, invisibly. The vanilla workbook is first.
+#' @export
+generar_libros_respuestas <- function(def, directorio, adaptaciones = list(), fecha = Sys.Date(),
+                                      bloques_plantilla = 5L, bloques_libres = 2L) {
+  dir.create(directorio, recursive = TRUE, showWarnings = FALSE)
+  sufijo <- format(as.Date(fecha), "%Y%m%d")
+  ruta <- function(nombre) file.path(directorio, paste0(nombre, " ", sufijo, ".xlsx"))
+  archivos <- generar_libro_respuestas(def, ruta("HMD-PAI V4 - Libro de respuestas (plantilla)"),
+                                       fecha = fecha, bloques_plantilla = bloques_plantilla)
+  for (a in adaptaciones) {
+    stopifnot(inherits(a, "hmd_adaptacion"))
+    archivos <- c(archivos, generar_libro_respuestas(
+      def, ruta(paste("HMD-PAI V4 - Libro de respuestas", a$pais)), adaptacion = a,
+      fecha = fecha, bloques_libres = bloques_libres, bloques_plantilla = bloques_plantilla))
+  }
+  invisible(archivos)
 }
 
 #' Rows of one level's question table
@@ -98,11 +131,13 @@ generar_libro_respuestas <- function(def, archivo, adaptacion = NULL, bloques_pl
 #' @param def An `hmd_definicion` object.
 #' @param nivel Level.
 #' @param lay Workbook layout.
+#' @param adaptadas Changed-question table of the adaptation. Matching rows
+#'   are written on the adaptation row; other adaptation rows stay empty.
 #' @return Data frame with one column per layout column plus `clase`
 #'   (`"componente"`, `"subcomponente"`, `"pregunta"` or `"adaptacion"`).
 #' @keywords internal
 #' @noRd
-filas_tabla_nivel <- function(def, nivel, lay) {
+filas_tabla_nivel <- function(def, nivel, lay, adaptadas) {
   campos <- tabla_layout(lay$territorio$columnas)$campo
   p <- def$preguntas[def$preguntas$nivel == nivel, , drop = FALSE]
   p$no <- numeracion_visible(p)
@@ -140,7 +175,12 @@ filas_tabla_nivel <- function(def, nivel, lay) {
          nivel_1 = p$nivel_1[i], nivel_2 = p$nivel_2[i], nivel_3 = p$nivel_3[i], nivel_4 = p$nivel_4[i],
          nivel_5 = p$nivel_5[i], evidencia_sugerida = p$evidencia_sugerida[i],
          documentos_referencia = p$documentos_referencia[i])
-    fila("adaptacion", id_pregunta = p$id[i], tipo_fila = tipos$adaptacion_vacia)
+    k <- match(p$id[i], adaptadas$id_pregunta)
+    ad <- if (is.na(k)) list() else as.list(adaptadas[k, CAMPOS_TEXTO_PREGUNTA])
+    fila("adaptacion", id_pregunta = p$id[i], tipo_fila = tipos$adaptacion_vacia,
+         pregunta = ad$pregunta %||% "", nivel_1 = ad$nivel_1 %||% "", nivel_2 = ad$nivel_2 %||% "",
+         nivel_3 = ad$nivel_3 %||% "", nivel_4 = ad$nivel_4 %||% "", nivel_5 = ad$nivel_5 %||% "",
+         motivo = if (is.na(k)) "" else adaptadas$motivo[k])
   }
   if (!length(filas)) {
     return(as.data.frame(stats::setNames(rep(list(character()), length(campos) + 1), c(campos, "clase"))))
@@ -200,7 +240,7 @@ notas_glosario <- function(def) {
 #' @param bloques_libres Blank facility blocks after the listed ones.
 #' @keywords internal
 #' @noRd
-libro_hoja_territorio <- function(wb, lay, def, nivel, hoja, notas, encabezado,
+libro_hoja_territorio <- function(wb, lay, def, nivel, hoja, notas, adaptacion, encabezado,
                                   establecimientos = NULL, bloques_libres = 0L) {
   lt <- lay$territorio
   cols <- tabla_layout(lt$columnas)
@@ -208,7 +248,7 @@ libro_hoja_territorio <- function(wb, lay, def, nivel, hoja, notas, encabezado,
   n_cols <- length(campos)
   col <- function(campo) match(campo, campos)
   tipos <- lay$tipos_fila
-  base <- filas_tabla_nivel(def, nivel, lay)
+  base <- filas_tabla_nivel(def, nivel, lay, adaptacion$preguntas)
 
   if (nivel == "local") {
     est <- establecimientos
@@ -484,24 +524,33 @@ libro_metadatos <- function(wb, lay, def, adaptacion, fecha) {
 
 #' Write the "Preguntas nuevas" sheet
 #'
-#' A table with blank editable rows and dropdowns for level, component and
-#' score.
+#' A table with the adaptation's new questions first, then blank editable
+#' rows, and dropdowns for level, component and score.
 #'
 #' @param wb Workbook being built.
 #' @param lay Workbook layout.
 #' @param def An `hmd_definicion` object.
+#' @param nuevas New-question table of the adaptation.
 #' @keywords internal
 #' @noRd
-libro_preguntas_nuevas <- function(wb, lay, def) {
+libro_preguntas_nuevas <- function(wb, lay, def, nuevas) {
   lp <- lay$preguntas_nuevas
   hoja <- lay$hojas_fijas$preguntas_nuevas
   cols <- tabla_layout(lp$columnas)
   wb$add_worksheet(hoja)
   wb$add_data(hoja, "Preguntas nuevas propuestas durante el Monitoreo", dims = "A1", col_names = FALSE)
   wb$add_font(hoja, dims = "A1", bold = TRUE, size = 14, name = FUENTE_BASE)
-  datos <- as.data.frame(stats::setNames(rep(list(rep("", lp$filas_libres)), nrow(cols)), cols$etiqueta), check.names = FALSE)
+  n_filas <- max(lp$filas_libres, nrow(nuevas))
+  datos <- as.data.frame(stats::setNames(rep(list(rep("", n_filas)), nrow(cols)), cols$etiqueta), check.names = FALSE)
+  if (nrow(nuevas)) {
+    for (campo in cols$campo) {
+      origen <- if (campo == "id_temporal") "id" else campo
+      if (!origen %in% names(nuevas)) next
+      datos[[cols$etiqueta[cols$campo == campo]]][seq_len(nrow(nuevas))] <- nuevas[[origen]]
+    }
+  }
   wb$add_data(hoja, datos, start_row = lp$fila_encabezado, na.strings = "")
-  filas <- lp$fila_encabezado + seq_len(lp$filas_libres)
+  filas <- lp$fila_encabezado + seq_len(n_filas)
   enc <- openxlsx2::wb_dims(rows = lp$fila_encabezado, cols = seq_len(nrow(cols)))
   wb$add_font(hoja, dims = enc, bold = TRUE, size = TAMANO_BASE, name = FUENTE_BASE)
   wb$add_fill(hoja, dims = enc, color = openxlsx2::wb_color(COLORES_LIBRO[["encabezado_tabla"]]))
@@ -528,11 +577,11 @@ libro_preguntas_nuevas <- function(wb, lay, def) {
 #' @param def An `hmd_definicion` object.
 #' @keywords internal
 #' @noRd
-libro_glosario <- function(wb, lay, def) {
+libro_glosario <- function(wb, lay, def, sustituciones) {
   lg <- lay$glosario
   hoja <- lay$hojas_fijas$glosario
   cols <- tabla_layout(lg$columnas)
-  g <- def$glosario
+  g <- glosario_adaptado(def, sustituciones)
   clave <- tolower(chartr("áéíóúüñÁÉÍÓÚÜÑ", "aeiouunAEIOUUN", g$termino))
   g <- g[order(clave, method = "radix"), , drop = FALSE]
   datos <- as.data.frame(lapply(cols$campo, function(campo) {
