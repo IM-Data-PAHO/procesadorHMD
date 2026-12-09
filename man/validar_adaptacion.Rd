@@ -20,6 +20,7 @@ found, each one naming the row. A list with no rows passes.
 }
 \details{
 \itemize{
+\item \code{version_base} is required and has to be the definition's version id.
 \item A changed question must name a question of the base version, once only,
 carry some adapted text, and give a reason.
 \item A new question must have a provisional ID that is not in the registry, a

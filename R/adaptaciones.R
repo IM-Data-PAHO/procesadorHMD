@@ -143,6 +143,7 @@ validar_territorios <- function(tr) {
 #' Checks the territory list and the three lists. Stops with every problem
 #' found, each one naming the row. A list with no rows passes.
 #'
+#' * `version_base` is required and has to be the definition's version id.
 #' * A changed question must name a question of the base version, once only,
 #'   carry some adapted text, and give a reason.
 #' * A new question must have a provisional ID that is not in the registry, a
@@ -167,7 +168,9 @@ validar_adaptacion <- function(adaptacion, def) {
     if (any(vapply(list(...), length, integer(1)) == 0)) return()
     problemas <<- c(problemas, paste0(...))
   }
-  if (nzchar(adaptacion$version_base) && adaptacion$version_base != def$version$id) {
+  if (!nzchar(adaptacion$version_base %||% "")) {
+    anotar("La adaptación no tiene versión base.")
+  } else if (adaptacion$version_base != def$version$id) {
     anotar("La adaptación es de la versión «", adaptacion$version_base,
            "» y la definición es «", def$version$id, "».")
   }

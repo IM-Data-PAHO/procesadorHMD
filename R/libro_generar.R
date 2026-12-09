@@ -15,6 +15,8 @@ COLORES_LIBRO <- c(
 #' block for each of its listed facilities plus `bloques_libres` blank blocks.
 #' Without a list (the golden copy template), each level gets one template
 #' sheet and the local template gets `bloques_plantilla` blank blocks.
+#' `adaptacion = NULL` is the only way to write that vanilla workbook. An
+#' adaptation object has to name `version_base`.
 #'
 #' Each question row has an adaptation row below it. Questions and
 #' descriptors keep their bold; the question cell carries a note with the
@@ -54,10 +56,13 @@ COLORES_LIBRO <- c(
 generar_libro_respuestas <- function(def, archivo, adaptacion = NULL, respuestas = NULL,
                                      bloques_plantilla = 5L, bloques_libres = 2L, fecha = Sys.Date()) {
   stopifnot(inherits(def, "hmd_definicion"))
-  if (is.null(adaptacion)) adaptacion <- nueva_adaptacion()
-  stopifnot(inherits(adaptacion, "hmd_adaptacion"))
-  validar_adaptacion(adaptacion, def)
-  exigir_sin_rechazadas(adaptacion)
+  if (is.null(adaptacion)) {
+    adaptacion <- nueva_adaptacion()
+  } else {
+    stopifnot(inherits(adaptacion, "hmd_adaptacion"))
+    validar_adaptacion(adaptacion, def)
+    exigir_sin_rechazadas(adaptacion)
+  }
   tr <- adaptacion$territorios
   lay <- layout_libro()
 

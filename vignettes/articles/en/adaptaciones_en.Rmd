@@ -44,7 +44,7 @@ The score is not part of the adaptation. The team records it on the question row
 - `id`: adaptation id, in the form `CRI-v4-adap-` plus six characters. `escribir_adaptacion()` computes it from the territories, the questions, the new questions and their statuses. The glossary is not part of the computation.
 - `pais`: three-letter country code.
 - `nombre_pais`: country name.
-- `version_base`: id of the tool version, for example `HMD-PAI-v4.0`.
+- `version_base`: id of the tool version, for example `HMD-PAI-v4.0`. Required, and it has to be the definition the adaptation is checked against. The vanilla workbook is the one generated with `adaptacion = NULL`, not an adaptation that omits this field.
 - `territorios`: subnational units and facilities. The columns are `nivel`, `codigo`, `nombre`, `tipo` and `codigo_superior`. They have no status.
 - `preguntas`: base questions whose text changed. `id_pregunta` is the V4 id. Empty text fields mean "unchanged". `motivo` is required. `estado` is `propuesta`, `aprobada` or `rechazada`.
 - `preguntas_nuevas`: questions the country adds. `id` is provisional and must not already be in the ID registry. They carry the same `estado`.

@@ -62,3 +62,14 @@ test_that("cien territorios subnacionales se generan y se leen", {
   expect_equal(sum(startsWith(hojas, "Subnacional")), 100)
   expect_equal(l$metadatos$pais, "TST")
 })
+
+test_that("una versión en blanco rechaza la carga y el libro sin adaptación no admite una", {
+  def <- def_ejemplo()
+  f <- withr::local_tempfile(fileext = ".xlsx")
+  generar_libro_respuestas(def, f, fecha = as.Date("2026-12-03"))
+  expect_error(validar_carga(f, def, adaptacion = adaptacion_ejemplo()), "adaptacion = NULL")
+  wb <- openxlsx2::wb_load(f)
+  wb$add_data("Metadatos", "", dims = "B6", col_names = FALSE)
+  wb$save(f)
+  expect_error(validar_carga(f, def), "no tiene versión")
+})
