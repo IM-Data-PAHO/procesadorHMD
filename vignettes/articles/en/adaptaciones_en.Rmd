@@ -41,24 +41,24 @@ The score is not part of the adaptation. The team records it on the question row
 <details class="params">
 <summary>Contents of an adaptation</summary>
 
-- `id`: adaptation id, for example `CRI-v4-2d910e`.
+- `id`: adaptation id, in the form `CRI-v4-adap-` plus six characters. `escribir_adaptacion()` computes it from the territories, the questions, the new questions and their statuses. The glossary is not part of the computation.
 - `pais`: three-letter country code.
 - `nombre_pais`: country name.
 - `version_base`: id of the tool version, for example `HMD-PAI-v4.0`.
-- `territorios`: subnational units and facilities. The columns are `nivel`, `codigo`, `nombre`, `tipo` and `codigo_superior`.
-- `preguntas`: base questions whose text changed. `id_pregunta` is the V4 id. Empty text fields mean "unchanged". `motivo` is required.
-- `preguntas_nuevas`: questions the country adds. `id` is provisional and must not already be in the ID registry.
-- `glosario`: a reworded term, or a new term. An `id` that already exists in the base glossary is a substitution. Any other id is a new term and needs a definition.
+- `territorios`: subnational units and facilities. The columns are `nivel`, `codigo`, `nombre`, `tipo` and `codigo_superior`. They have no status.
+- `preguntas`: base questions whose text changed. `id_pregunta` is the V4 id. Empty text fields mean "unchanged". `motivo` is required. `estado` is `propuesta`, `aprobada` or `rechazada`.
+- `preguntas_nuevas`: questions the country adds. `id` is provisional and must not already be in the ID registry. They carry the same `estado`.
+- `glosario`: a reworded term, or a new term. An `id` that already exists in the base glossary is a substitution. Any other id is a new term and needs a definition. It carries the same `estado`. It lives in its own file.
 
 </details>
 
-`escribir_adaptacion()` writes the object to YAML and `leer_adaptacion()` reads it back. The Costa Rica and Bolivia files are in `adaptaciones/`.
+`escribir_adaptacion()` writes the object to YAML and computes the id. The glossary goes to `<name>-glosario.yaml` in the same folder, and only when `con_glosario = TRUE`. `leer_adaptacion()` reads both. The Costa Rica and Bolivia files are in `adaptaciones/`; Costa Rica's glossary is in `adaptaciones/CRI-glosario.yaml`.
 
 # The check
 
 `validar_adaptacion()` checks the four tables against the base version and stops with every problem at once. `generar_libro_respuestas()` runs it before writing the workbook.
 
-A changed question must name a question of the version, once only, and carry some text and a reason. A new question needs a level, a text and five descriptors, and a component when it is national or subnational. A new term must not repeat a term of the base glossary.
+A changed question must name a question of the version, once only, and carry some text, a reason and a status (`propuesta`, `aprobada` or `rechazada`). A new question needs a level, a text, five descriptors and a status, and a component when it is national or subnational. A new term must not repeat a term of the base glossary, and it also carries a status.
 
 ```{r check, error = TRUE}
 def <- nueva_definicion(
@@ -69,13 +69,16 @@ def <- nueva_definicion(
                             version_alta = "HMD-PAI-prueba")
 )
 a <- nueva_adaptacion(version_base = "HMD-PAI-prueba",
-                      preguntas = data.frame(id_pregunta = "N-9999", pregunta = "Other", motivo = ""))
+                      preguntas = data.frame(id_pregunta = "N-9999", pregunta = "Other", motivo = "",
+                                            estado = "aprobada"))
 validar_adaptacion(a, def)
 ```
 
 # Generating the workbooks
 
-`generar_libro_respuestas()` writes one workbook. Without an adaptation, it is the template. With an adaptation, it is that country's workbook: territory sheets come from the list, the adapted wording is on the adaptation row, new questions are at the top of their sheet, and the glossary shows the substitutions.
+`generar_libro_respuestas()` writes one workbook. Without an adaptation, it is the template. With an adaptation, it is that country's workbook: territory sheets come from the list, `aprobada` and `propuesta` wording is on the adaptation row with its status in "Estado de adaptación", new questions are at the top of their sheet with the same column, and the glossary shows the substitutions. One `rechazada` entry stops generation and names the entries: the authors and the country team agree on the wording, and the authors leave it `aprobada` or `propuesta`, before a workbook can be generated.
+
+`respuestas` pre-fills the workbook with the answers of a consolidated workbook. Pass the file path, or the list from `leer_libro_respuestas(archivo, con_bitacora = TRUE)`. It copies the Monitoreo id, the base date, the number of visited units and the upload log, and records that workbook's consolidation id in `id_consolidacion_origen`. The wording and the status come from the adaptation, not from the consolidated workbook. A question or a territory that the consolidated workbook has and the new workbook does not stops generation and names each one. A list without `bitacora` stops as well.
 
 `generar_libros_respuestas()` repeats that for a list: the template first, then one file per country. This is not an `"all"` argument of `generar_libro_respuestas()`, which still writes one workbook.
 
@@ -127,7 +130,7 @@ a <- leer_adaptacion_v3(
   archivo_base = "HMD-PAI-v2.3.xlsx",
   def = def,
   mapeo = "definiciones/mapeos/v3_v4.csv",
-  id = "CRI-v4-2d910e", pais = "CRI", nombre_pais = "Costa Rica"
+  pais = "CRI", nombre_pais = "Costa Rica"
 )
 attr(a, "informe")
 ```
@@ -141,10 +144,51 @@ Both adapted workbooks have the V3 grid, the same one the mapping describes. The
 | Costa Rica | The adapted workbook from November 2026, next to this package | The scores and the output sheets |
 | Bolivia | `versión adaptada BOLIVIA` in the dashboard `test_data` | `v2.BOL sr`, which is that adaptation already filled for a 2025 visit, and the pre-alpha draft in `Borradores V4` |
 
-This run left Costa Rica with 86 questions and 4 terms (`T-001`, `T-002`, `T-003`, `T-012`), and Bolivia with 88 questions and no terms. No row fell outside the mapping. The territory lists are empty until the full lists are available: the generated workbooks use the template sheets until then. Costa Rica's glossary is worth a review, because a V3 cell sometimes holds the term and a variant in the same cell.
+This run left Costa Rica with 86 questions and 4 terms (`T-001`, `T-002`, `T-003`, `T-012`), and Bolivia with 88 questions and no terms. Every one of those entries is `aprobada`. No row fell outside the mapping. The territory lists are empty until the full lists are available: the generated workbooks use the template sheets until then. Costa Rica's glossary is worth a review, because a V3 cell sometimes holds the term and a variant in the same cell. The id passed to the function is replaced on save: `escribir_adaptacion()` computes `CRI-v4-adap-` plus a fingerprint of the content.
 
 `data-raw/importar_adaptaciones.R` repeats this run. It writes `adaptaciones/CRI.yaml` and `adaptaciones/BOL.yaml`, the reports in `salidas/`, and the three workbooks: the template, Costa Rica and Bolivia.
 
+# From the consolidated workbook to the catalog
+
+Consolidation keeps the proposed wording on the adaptation row and writes `Propuesta` in "Estado de adaptación" when it accepts a change to that wording, its descriptors or its reason. It does the same on Preguntas nuevas. The workbook's glossary is locked: a Monitoreo does not propose terms.
+
+`extraer_adaptacion()` reads that workbook and returns the adaptation. It does not compare it with the adaptation already in the catalog. Each entry keeps the status in the cell; wording with an empty cell becomes `propuesta`. The same question with different wording on different territories stops the extraction. The result has no glossary.
+
+```{r extract, eval = FALSE}
+proposal <- extraer_adaptacion("monitoreo-consolidado.xlsx")
+escribir_adaptacion(proposal, "adaptaciones/CRI.yaml")
+```
+
+`con_glosario = TRUE` is refused for that result, because it would write an empty glossary over the country's. `CRI-glosario.yaml` stays as it is. To build the catalog, read the adaptation back: that reunites the glossary with the rest.
+
+```{r catalog-adaptations, eval = FALSE}
+def <- leer_definiciones("definiciones")
+countries <- lapply(c("CRI", "BOL"), function(pais) {
+  leer_adaptacion(file.path("adaptaciones", paste0(pais, ".yaml")))
+})
+generar_catalogo(def, "salidas/catalogo.xlsx", countries)
+```
+
+The catalog adds five sheets. "Adaptaciones registradas" has one row per country: the code, the name, the base version and the id, which is gray and is not edited. The other four are shared by every country, with a País column to filter on: "Adaptaciones - preguntas", "Adaptaciones - nuevas", "Adaptaciones - glosario" and "Adaptaciones - territorios". The authors change the status in Excel, among Propuesta, Aprobada and Rechazada. The country's glossary is edited only on its sheet.
+
+Reading the catalog back, one call per country writes both files. `con_glosario = TRUE` belongs here, because the catalog does carry the glossary:
+
+```{r read-catalog-adaptations, eval = FALSE}
+for (a in leer_adaptaciones_catalogo("salidas/catalogo.xlsx")) {
+  escribir_adaptacion(a, file.path("adaptaciones", paste0(a$pais, ".yaml")), con_glosario = TRUE)
+}
+```
+
+`leer_catalogo()` still returns only the tool version. Replacing `CRI.yaml` with what `extraer_adaptacion()` produced changes that country's questions, new questions and territories, and leaves the glossary in its file. A new id, computed on save, keeps workbooks printed from the previous adaptation from being consolidated with the ones generated afterwards.
+
+The authors' review happens outside the Monitoreo in progress and applies to the next one. To apply it during the Monitoreo, the technical team regenerates the workbook with the answers already consolidated and redistributes it:
+
+```{r prefill, eval = FALSE}
+a <- leer_adaptacion("adaptaciones/CRI.yaml")
+generar_libro_respuestas(def, "salidas/CRI-redistribuido.xlsx", adaptacion = a,
+                         respuestas = "monitoreo-consolidado.xlsx")
+```
+
 # Summary
 
-An adaptation stores what belongs to the country and leaves the base version untouched. `leer_adaptacion_v3()` builds it from a V3 workbook with the same grid, using the mapping only to know which row is which V4 question. `generar_libro_respuestas()` writes one country's workbook, and `generar_libros_respuestas()` writes the template and one workbook per country.
+An adaptation stores what belongs to the country and leaves the base version untouched. `leer_adaptacion_v3()` builds it from a V3 workbook with the same grid, using the mapping only to know which row is which V4 question. `extraer_adaptacion()` builds it from a consolidated workbook. The authors review the status in the catalog. `generar_libro_respuestas()` writes one country's workbook, and can pre-fill it with the answers of a consolidated workbook.

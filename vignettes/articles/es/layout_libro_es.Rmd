@@ -125,6 +125,7 @@ El archivo tiene diez claves principales, todas obligatorias. Una clave desconoc
 | `preguntas_nuevas` | La hoja «Preguntas nuevas». |
 | `glosario` | La hoja «Glosario». |
 | `registro_cargas` | La hoja «Registro de cargas». |
+| `conflictos` | La hoja «Conflictos». |
 | `respuestas` | Columnas de la tabla de respuestas que devuelve el lector. |
 
 ## hojas_fijas
@@ -132,7 +133,7 @@ El archivo tiene diez claves principales, todas obligatorias. Una clave desconoc
 <details class="params">
 <summary>Claves de hojas_fijas</summary>
 
-- `instrucciones`, `metadatos`, `preguntas_nuevas`, `glosario`, `registro_cargas`: nombre de cada hoja fija, de hasta 31 caracteres (el límite de Excel). Los nombres deben ser distintos.
+- `instrucciones`, `metadatos`, `preguntas_nuevas`, `glosario`, `registro_cargas`, `conflictos`: nombre de cada hoja fija, de hasta 31 caracteres (el límite de Excel). Los nombres deben ser distintos.
 
 Toda hoja que no sea una de estas se lee como hoja de territorio.
 
@@ -205,15 +206,15 @@ Se aplica a todas las hojas de territorio.
 - `establecimiento` (lista): campos de cada bloque de establecimiento, con `campo` y `etiqueta`. Los campos posibles son `codigo_territorio`, `nombre_territorio`, `tipo_territorio` y `riesgo`. El primero debe ser `codigo_territorio`, porque el lector empieza un establecimiento nuevo en esa fila.
 - `columnas` (lista): columnas de la tabla, cada una con:
   - `campo`, `etiqueta` y `ancho` (obligatorios).
-  - `llena` (obligatoria): quién llena la columna. `generador` (gris y bloqueada, la escribe el paquete), `equipo` (amarilla y editable en las filas de pregunta) o `autores` (bloqueada y sin color, para textos que los autores mantienen en la definición, como la evidencia sugerida).
+  - `llena` (obligatoria): quién llena la columna. `generador` (gris y bloqueada, la escribe el paquete), `equipo` (amarilla y editable en las filas de pregunta) o `autores` (gris y bloqueada, para textos que los autores mantienen en la definición, como la evidencia sugerida). Las celdas bloqueadas van en gris; las amarillas son las editables.
   - `adaptable`: `true` permite editar la celda en las filas de adaptación. Al menos una columna debe ser adaptable.
   - `lista`: nombre de una lista de `listas`, para mostrar una lista desplegable en las filas de pregunta. `puntaje`, `estado` y `operacion` deben usar la lista del mismo nombre.
 
-La tabla debe tener exactamente estas columnas, en cualquier orden: `id_pregunta`, `tipo_fila`, `no`, `componente`, `subcomponente`, `pregunta`, `nivel_1` a `nivel_5`, `puntaje`, `estado`, `motivo`, `desafio_pai`, `desafio_ms`, `desafio_otros_sectores`, `desafio_ops`, `recomendaciones`, `comentarios`, `evidencia_sugerida`, `documentos_referencia`, `evidencia_respaldo`, `estado_revision`, `ultima_modificacion`, `editor_fila` y `operacion`.
+La tabla debe tener exactamente estas columnas, en cualquier orden: `id_pregunta`, `tipo_fila`, `no`, `componente`, `subcomponente`, `pregunta`, `nivel_1` a `nivel_5`, `puntaje`, `estado`, `motivo`, `desafio_pai`, `desafio_ms`, `desafio_otros_sectores`, `desafio_ops`, `recomendaciones`, `comentarios`, `evidencia_sugerida`, `documentos_referencia`, `evidencia_respaldo`, `estado_adaptacion`, `ultima_modificacion`, `editor_fila` y `operacion`. `estado_adaptacion` es «Estado de adaptación» (Propuesta, Aprobada, Rechazada). El generador y la consolidación la escriben en la fila de adaptación; la fila de la pregunta la deja vacía. «Preguntas nuevas» tiene la misma columna.
 
 </details>
 
-## preguntas_nuevas, glosario y registro_cargas
+## preguntas_nuevas, glosario, registro_cargas y conflictos
 
 <details class="params">
 <summary>Claves de las demás hojas</summary>
@@ -222,7 +223,7 @@ La tabla debe tener exactamente estas columnas, en cualquier orden: `id_pregunta
 - `columnas` (lista): columnas con `campo`, `etiqueta` y `ancho`.
 - `filas_libres` (solo «Preguntas nuevas»): filas en blanco para proponer preguntas.
 
-En «Preguntas nuevas», el encabezado no puede ir en la fila 1, que lleva el título, y las columnas `nivel`, `componente` y `puntaje` tienen listas desplegables cuando están presentes. Las columnas de «Glosario» pueden ser `termino`, `variantes`, `definicion`, `fuente`, `grupo` e `id`. «Registro de cargas» solo tiene encabezados: el dashboard agrega una fila por consolidación.
+En «Preguntas nuevas», el encabezado no puede ir en la fila 1, que lleva el título, y las columnas `nivel`, `componente` y `puntaje` tienen listas desplegables cuando están presentes. Las columnas de «Glosario» pueden ser `termino`, `variantes`, `definicion`, `fuente`, `grupo` e `id`. El cuerpo del glosario va en gris y bloqueado. «Registro de cargas» solo tiene encabezados: la consolidación agrega una fila por corrida. «Conflictos» solo tiene encabezados: la consolidación agrega una fila por cada valor intentado que no se conservó. Sus columnas son `codigo_territorio`, `nombre_territorio`, `id_pregunta`, `campo`, `valor_conservado`, `valor_intentado` y `editor`.
 
 </details>
 

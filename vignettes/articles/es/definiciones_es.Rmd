@@ -31,7 +31,7 @@ Cada versión de la herramienta es una carpeta de archivos YAML: `definiciones/`
 
 - `leer_definiciones()` lee la carpeta y `escribir_definiciones()` la escribe.
 - `validar_definiciones()` comprueba que el contenido sea coherente.
-- `generar_catalogo()` y `leer_catalogo()` muestran el mismo contenido en Excel para revisarlo y editarlo.
+- `generar_catalogo()` y `leer_catalogo()` muestran el mismo contenido en Excel para revisarlo y editarlo. Con una lista de adaptaciones, el catálogo agrega las hojas donde los autores revisan las adaptaciones de cada país. Ese camino está en el artículo de adaptaciones.
 
 > **Nota**
 >
@@ -263,6 +263,8 @@ Archivos CSV que vinculan los ID de esta versión con un formato anterior o exte
 ```
 
 Los vínculos entre versiones de la V4 no van aquí: se expresan con `reemplaza_a` y el registro de ID, que no dependen de ninguna versión en particular.
+
+Cuando los autores devuelven un catálogo editado, `procesar_catalogo()` compara sus preguntas con la versión anterior. Una fila con el ID vacío es una pregunta nueva y recibe el siguiente ID de su nivel; los ID retirados no se reutilizan. Una pregunta que estaba y ya no está pasa a `retirado` en el registro. El resultado incluye el mapeo (`igual`, `nueva`, `retirada` y `reemplaza`) y, si se pide, lo escribe en un CSV. Ese CSV no se guarda en `mapeos/`.
 
 # Reglas de validación
 

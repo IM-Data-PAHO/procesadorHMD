@@ -8,6 +8,7 @@ generar_libro_respuestas(
   def,
   archivo,
   adaptacion = NULL,
+  respuestas = NULL,
   bloques_plantilla = 5L,
   bloques_libres = 2L,
   fecha = Sys.Date()
@@ -16,13 +17,12 @@ generar_libro_respuestas(
 \arguments{
 \item{def}{An \code{hmd_definicion} object.}
 
-\item{archivo}{Destination \code{.xlsx} path.
-Changed questions are written on the adaptation row under the question.
-The score stays on the question row. New questions are written at the top
-of the "Preguntas nuevas" sheet, and glossary substitutions replace the
-term in the "Glosario" sheet. The base definition is not modified.}
+\item{archivo}{Destination \code{.xlsx} path.}
 
 \item{adaptacion}{An \code{hmd_adaptacion} object, or \code{NULL} for the golden copy.}
+
+\item{respuestas}{Optional consolidated workbook: a path, or the list
+returned by \code{\link[=leer_libro_respuestas]{leer_libro_respuestas()}} with \code{con_bitacora = TRUE}.}
 
 \item{bloques_plantilla}{Blank facility blocks in the local template.}
 
@@ -36,7 +36,7 @@ term in the "Glosario" sheet. The base definition is not modified.}
 \description{
 Builds the workbook that Monitoreo teams fill in, following the layout in
 \code{inst/esquema/layout.yaml}: instructions, metadata, one sheet per territory,
-new questions, glossary and upload log.
+new questions, glossary, the upload log and the conflict sheet.
 }
 \details{
 Territory sheets come from the adaptation's territory list: one
@@ -50,4 +50,22 @@ descriptors keep their bold; the question cell carries a note with the
 definitions of the glossary terms found in the question or its descriptors.
 Sheets are protected without a password; yellow cells are editable and
 AutoFilter stays available.
+
+Changed questions are written on the adaptation row under the question,
+with their status in "Estado de adaptación". \code{aprobada} and \code{propuesta}
+wording is printed. One \code{rechazada} entry stops the workbook: the authors
+and the country team resolve it, and the authors leave every entry
+\code{aprobada} or \code{propuesta}, before a workbook can be generated. The score
+stays on the question row. New questions are written at the top of the
+"Preguntas nuevas" sheet, and glossary substitutions replace the term in
+the "Glosario" sheet. The base definition is not modified.
+
+\code{respuestas} pre-fills the visit answers from a consolidated workbook.
+Pass its path, or the list from \code{leer_libro_respuestas(archivo, con_bitacora = TRUE)}. A list without \code{bitacora} stops. The Monitoreo id,
+the base date, the number of visited units and the upload log are copied,
+and \code{id_consolidacion_origen} becomes the consolidated workbook's
+consolidation id. Adaptation wording and status come from \code{adaptacion},
+not from the consolidated workbook. A question or a territory that the
+consolidated workbook has and the new workbook does not stops generation,
+naming each one.
 }

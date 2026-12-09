@@ -58,6 +58,44 @@ FORMATO_CATALOGO <- list(
     columnas = c(objeto = "Objeto", campo = "Campo", antes = "Antes", despues = "Después", motivo = "Motivo"),
     anchos = c(14, 12, 60, 60, 50),
     ricas = c("antes", "despues")
+  ),
+  adaptaciones = list(
+    hoja = "Adaptaciones registradas", tabla = "AdaptacionesRegistradas",
+    columnas = c(pais = "País", nombre_pais = "Nombre del país", version_base = "Versión base",
+                 id = "ID de adaptación"),
+    anchos = c(10, 28, 20, 22),
+    calculadas = "id"
+  ),
+  adaptaciones_preguntas = list(
+    hoja = "Adaptaciones - preguntas", tabla = "AdaptacionesPreguntas",
+    columnas = c(pais = "País", id_pregunta = "ID pregunta", pregunta = "Pregunta",
+                 nivel_1 = "Nivel 1", nivel_2 = "Nivel 2", nivel_3 = "Nivel 3", nivel_4 = "Nivel 4",
+                 nivel_5 = "Nivel 5", motivo = "Motivo", estado = "Estado de adaptación"),
+    anchos = c(10, 14, 55, 36, 36, 36, 36, 36, 28, 18),
+    ricas = c("pregunta", CAMPOS_DESCRIPTORES)
+  ),
+  adaptaciones_nuevas = list(
+    hoja = "Adaptaciones - nuevas", tabla = "AdaptacionesNuevas",
+    columnas = c(pais = "País", id = "ID temporal", nivel = "Nivel", componente = "Componente",
+                 subcomponente = "Subcomponente", territorio = "Territorio", pregunta = "Pregunta",
+                 nivel_1 = "Nivel 1", nivel_2 = "Nivel 2", nivel_3 = "Nivel 3", nivel_4 = "Nivel 4",
+                 nivel_5 = "Nivel 5", reemplaza_a = "Reemplaza a", motivo = "Motivo",
+                 propuesta_por = "Propuesta por", estado = "Estado de adaptación"),
+    anchos = c(10, 14, 13, 12, 14, 16, 50, 28, 28, 28, 28, 28, 14, 28, 20, 18),
+    ricas = c("pregunta", CAMPOS_DESCRIPTORES)
+  ),
+  adaptaciones_glosario = list(
+    hoja = "Adaptaciones - glosario", tabla = "AdaptacionesGlosario",
+    columnas = c(pais = "País", id = "ID término", termino = "Término", definicion = "Definición",
+                 fuente = "Fuente", estado = "Estado de adaptación"),
+    anchos = c(10, 12, 30, 60, 40, 18),
+    ricas = c("termino", "definicion")
+  ),
+  adaptaciones_territorios = list(
+    hoja = "Adaptaciones - territorios", tabla = "AdaptacionesTerritorios",
+    columnas = c(pais = "País", nivel = "Nivel", codigo = "Código", nombre = "Nombre",
+                 tipo = "Tipo", codigo_superior = "Código del territorio superior"),
+    anchos = c(10, 14, 16, 36, 22, 24)
   )
 )
 

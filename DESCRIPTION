@@ -7,9 +7,9 @@ Authors@R: c(
     person("Pan American Health Organization", email = "immunization@paho.org", role = c("aut", "cph", "cre"))
   )
 Description: Conversión de la V3 de la Herramienta de Monitoreo a definiciones
-    YAML de la V4, generación y lectura del catálogo de preguntas en Excel,
-    validación de definiciones y, en etapas posteriores, generación de libros
-    de respuestas, validación de cargas y consolidación.
+    YAML de la V4, generación y lectura del catálogo y de los libros de
+    respuestas, consolidación de las cargas de un Monitoreo, y paso de las
+    adaptaciones propuestas al catálogo del país.
 License: file LICENSE
 Encoding: UTF-8
 Language: es
@@ -31,18 +31,23 @@ Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.2
 Collate: 
-    'v3.R'
+    'libro_leer.R'
     'utils.R'
     'adaptaciones.R'
+    'adaptacion_extraer.R'
+    'v3.R'
     'adaptacion_v3.R'
+    'libro_consolidar.R'
+    'almacenamiento.R'
     'catalogo_formato.R'
     'catalogo_generar.R'
     'catalogo_leer.R'
     'definiciones.R'
+    'catalogo_procesar.R'
     'documentacion.R'
     'esquema.R'
     'libro_generar.R'
-    'libro_leer.R'
+    'libro_validar.R'
     'texto_enriquecido.R'
     'validar.R'
     'yaml_io.R'

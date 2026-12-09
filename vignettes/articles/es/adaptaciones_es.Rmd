@@ -41,24 +41,24 @@ El puntaje no forma parte de la adaptación. El equipo lo anota en la fila de la
 <details class="params">
 <summary>Contenido de una adaptación</summary>
 
-- `id`: identificador de la adaptación, por ejemplo `CRI-v4-2d910e`.
+- `id`: identificador de la adaptación, con la forma `CRI-v4-adap-` y seis caracteres. Lo calcula `escribir_adaptacion()` a partir de los territorios, las preguntas, las preguntas nuevas y sus estados. El glosario no entra en el cálculo.
 - `pais`: código de tres letras.
 - `nombre_pais`: nombre del país.
 - `version_base`: id de la versión de la herramienta, por ejemplo `HMD-PAI-v4.0`.
-- `territorios`: unidades subnacionales y establecimientos. Las columnas son `nivel`, `codigo`, `nombre`, `tipo` y `codigo_superior`.
-- `preguntas`: preguntas de la versión base cuyo texto cambió. `id_pregunta` es el id V4. Los campos de texto vacíos significan «sin cambio». `motivo` es obligatorio.
-- `preguntas_nuevas`: preguntas que el país agrega. `id` es provisional y no puede existir en el registro de ids.
-- `glosario`: un término reescrito, o un término nuevo. Si el `id` ya está en el glosario base, es una sustitución. Si no, es un término nuevo y lleva definición.
+- `territorios`: unidades subnacionales y establecimientos. Las columnas son `nivel`, `codigo`, `nombre`, `tipo` y `codigo_superior`. No tienen estado.
+- `preguntas`: preguntas de la versión base cuyo texto cambió. `id_pregunta` es el id V4. Los campos de texto vacíos significan «sin cambio». `motivo` es obligatorio. `estado` es `propuesta`, `aprobada` o `rechazada`.
+- `preguntas_nuevas`: preguntas que el país agrega. `id` es provisional y no puede existir en el registro de ids. Llevan el mismo `estado`.
+- `glosario`: un término reescrito, o un término nuevo. Si el `id` ya está en el glosario base, es una sustitución. Si no, es un término nuevo y lleva definición. Lleva el mismo `estado`. Vive en su propio archivo.
 
 </details>
 
-`escribir_adaptacion()` guarda el objeto en un YAML y `leer_adaptacion()` lo lee. Los archivos de Costa Rica y Bolivia están en `adaptaciones/`.
+`escribir_adaptacion()` guarda el objeto en un YAML y calcula el id. El glosario queda en `<nombre>-glosario.yaml`, en la misma carpeta, y solo se escribe con `con_glosario = TRUE`. `leer_adaptacion()` lee los dos. Los archivos de Costa Rica y Bolivia están en `adaptaciones/`; el glosario de Costa Rica está en `adaptaciones/CRI-glosario.yaml`.
 
 # La comprobación
 
 `validar_adaptacion()` revisa las cuatro tablas contra la versión base y se detiene con todos los problemas juntos. `generar_libro_respuestas()` la ejecuta antes de escribir el libro.
 
-Una pregunta adaptada tiene que nombrar una pregunta de la versión, una sola vez, llevar algún texto y un motivo. Una pregunta nueva necesita nivel, texto y cinco descriptores, y componente si es nacional o subnacional. Un término nuevo no puede repetir un término del glosario base.
+Una pregunta adaptada tiene que nombrar una pregunta de la versión, una sola vez, llevar algún texto, un motivo y un estado (`propuesta`, `aprobada` o `rechazada`). Una pregunta nueva necesita nivel, texto, cinco descriptores y estado, y componente si es nacional o subnacional. Un término nuevo no puede repetir un término del glosario base, y también lleva estado.
 
 ```{r comprobacion, error = TRUE}
 def <- nueva_definicion(
@@ -69,13 +69,16 @@ def <- nueva_definicion(
                             version_alta = "HMD-PAI-prueba")
 )
 a <- nueva_adaptacion(version_base = "HMD-PAI-prueba",
-                      preguntas = data.frame(id_pregunta = "N-9999", pregunta = "Otra", motivo = ""))
+                      preguntas = data.frame(id_pregunta = "N-9999", pregunta = "Otra", motivo = "",
+                                            estado = "aprobada"))
 validar_adaptacion(a, def)
 ```
 
 # Generar los libros
 
-`generar_libro_respuestas()` escribe un libro. Sin adaptación, es la plantilla. Con una adaptación, es el libro de ese país: las hojas de territorio salen de la lista, la redacción adaptada queda en la fila de adaptación, las preguntas nuevas quedan al comienzo de su hoja y el glosario muestra las sustituciones.
+`generar_libro_respuestas()` escribe un libro. Sin adaptación, es la plantilla. Con una adaptación, es el libro de ese país: las hojas de territorio salen de la lista, la redacción `aprobada` y la `propuesta` quedan en la fila de adaptación con su estado en «Estado de adaptación», las preguntas nuevas quedan al comienzo de su hoja con la misma columna, y el glosario muestra las sustituciones. Una entrada `rechazada` detiene la generación y nombra las entradas: los autores y el equipo del país tienen que acordar la redacción, y los autores la dejan en `aprobada` o en `propuesta`, antes de que se pueda generar el libro.
+
+`respuestas` prellena el libro con las respuestas de un libro consolidado. Se le pasa la ruta del archivo, o la lista de `leer_libro_respuestas(archivo, con_bitacora = TRUE)`. Copia el id de Monitoreo, la fecha base, las unidades visitadas y el registro de cargas, y anota el id de consolidación de ese libro en `id_consolidacion_origen`. La redacción y el estado salen de la adaptación, no del libro consolidado. Si ese libro tiene una pregunta o un territorio que el libro nuevo no tiene, la generación se detiene y los nombra. Una lista sin `bitacora` también se detiene.
 
 `generar_libros_respuestas()` repite eso para una lista: primero la plantilla y después un archivo por país. El argumento no es `"all"` dentro de `generar_libro_respuestas()`, que sigue escribiendo un solo libro.
 
@@ -127,7 +130,7 @@ a <- leer_adaptacion_v3(
   archivo_base = "HMD-PAI-v2.3.xlsx",
   def = def,
   mapeo = "definiciones/mapeos/v3_v4.csv",
-  id = "CRI-v4-2d910e", pais = "CRI", nombre_pais = "Costa Rica"
+  pais = "CRI", nombre_pais = "Costa Rica"
 )
 attr(a, "informe")
 ```
@@ -141,10 +144,51 @@ Los dos libros adaptados tienen la grilla de la V3, la misma que describe el map
 | Costa Rica | El libro adaptado de noviembre de 2026, junto a este paquete | Los puntajes y las hojas de salida |
 | Bolivia | `versión adaptada BOLIVIA` en `test_data` del tablero | `v2.BOL sr`, que es esa adaptación ya llena en una visita de 2025, y el borrador pre-alfa de `Borradores V4` |
 
-En esta corrida, Costa Rica quedó con 86 preguntas y 4 términos (`T-001`, `T-002`, `T-003`, `T-012`), y Bolivia con 88 preguntas y ningún término. Ninguna fila quedó fuera del mapeo. Las listas de territorios están vacías hasta que se consigan las listas completas: los libros generados usan mientras tanto las hojas plantilla. Conviene revisar el glosario de Costa Rica, porque alguna celda de la V3 trae el término y una variante en la misma celda.
+En esta corrida, Costa Rica quedó con 86 preguntas y 4 términos (`T-001`, `T-002`, `T-003`, `T-012`), y Bolivia con 88 preguntas y ningún término. Todas esas entradas están en `aprobada`. Ninguna fila quedó fuera del mapeo. Las listas de territorios están vacías hasta que se consigan las listas completas: los libros generados usan mientras tanto las hojas plantilla. Conviene revisar el glosario de Costa Rica, porque alguna celda de la V3 trae el término y una variante en la misma celda. El id que se pasa a la función queda reemplazado al guardar: `escribir_adaptacion()` calcula `CRI-v4-adap-` más la huella del contenido.
 
 `data-raw/importar_adaptaciones.R` repite esta corrida. Escribe `adaptaciones/CRI.yaml` y `adaptaciones/BOL.yaml`, los informes en `salidas/`, y los tres libros: la plantilla, Costa Rica y Bolivia.
 
+# Del libro consolidado al catálogo
+
+La consolidación deja la redacción propuesta en la fila de adaptación y escribe `Propuesta` en «Estado de adaptación» cuando acepta un cambio de esa redacción, de sus descriptores o de su motivo. Lo mismo hace en «Preguntas nuevas». El glosario del libro está bloqueado: un Monitoreo no propone términos.
+
+`extraer_adaptacion()` lee ese libro y devuelve la adaptación. No la compara con la que ya está en el catálogo. Cada entrada conserva el estado de la celda; si hay texto y la celda está vacía, queda en `propuesta`. La misma pregunta con redacciones distintas en territorios distintos detiene la extracción. El resultado no trae glosario.
+
+```{r extraer, eval = FALSE}
+propuesta <- extraer_adaptacion("monitoreo-consolidado.xlsx")
+escribir_adaptacion(propuesta, "adaptaciones/CRI.yaml")
+```
+
+`con_glosario = TRUE` se rechaza en ese resultado, porque escribiría un glosario vacío encima del país. El archivo `CRI-glosario.yaml` queda como estaba. Para armar el catálogo se vuelve a leer la adaptación, y ahí el glosario se reúne con el resto:
+
+```{r catalogo-adaptaciones, eval = FALSE}
+def <- leer_definiciones("definiciones")
+paises <- lapply(c("CRI", "BOL"), function(pais) {
+  leer_adaptacion(file.path("adaptaciones", paste0(pais, ".yaml")))
+})
+generar_catalogo(def, "salidas/catalogo.xlsx", paises)
+```
+
+El catálogo agrega cinco hojas. «Adaptaciones registradas» tiene una fila por país: el código, el nombre, la versión base y el id, que va en gris y no se edita. Las otras cuatro son compartidas por todos los países, con una columna País para filtrar: «Adaptaciones - preguntas», «Adaptaciones - nuevas», «Adaptaciones - glosario» y «Adaptaciones - territorios». Los autores cambian el estado en Excel, entre Propuesta, Aprobada y Rechazada. El glosario del país se edita solo en su hoja.
+
+Al volver a leer el catálogo, una llamada por país escribe los dos archivos. `con_glosario = TRUE` corresponde aquí, porque el catálogo sí trae el glosario:
+
+```{r leer-catalogo-adaptaciones, eval = FALSE}
+for (a in leer_adaptaciones_catalogo("salidas/catalogo.xlsx")) {
+  escribir_adaptacion(a, file.path("adaptaciones", paste0(a$pais, ".yaml")), con_glosario = TRUE)
+}
+```
+
+`leer_catalogo()` sigue devolviendo solo la versión de la herramienta. Reemplazar `CRI.yaml` con lo que salió de `extraer_adaptacion()` cambia las preguntas, las preguntas nuevas y los territorios de ese país, y deja el glosario en su archivo. Un id nuevo, calculado al guardar, impide consolidar los libros impresos con la adaptación anterior junto con los que se generen después.
+
+La revisión de los autores ocurre fuera del Monitoreo en curso y vale para el siguiente. Si hay que aplicarla durante el Monitoreo, el equipo técnico regenera el libro con las respuestas que ya se consolidaron y lo redistribuye:
+
+```{r prellenar, eval = FALSE}
+a <- leer_adaptacion("adaptaciones/CRI.yaml")
+generar_libro_respuestas(def, "salidas/CRI-redistribuido.xlsx", adaptacion = a,
+                         respuestas = "monitoreo-consolidado.xlsx")
+```
+
 # Resumen
 
-La adaptación guarda lo que es propio del país y deja la versión base intacta. `leer_adaptacion_v3()` la obtiene de un libro V3 con la misma grilla, usando el mapeo solo para saber qué fila es qué pregunta V4. `generar_libro_respuestas()` escribe el libro de un país, y `generar_libros_respuestas()` escribe la plantilla y un libro por país.
+La adaptación guarda lo que es propio del país y deja la versión base intacta. `leer_adaptacion_v3()` la obtiene de un libro V3 con la misma grilla, usando el mapeo solo para saber qué fila es qué pregunta V4. `extraer_adaptacion()` la obtiene de un libro consolidado. Los autores revisan el estado en el catálogo. `generar_libro_respuestas()` escribe el libro de un país, y puede prellenarlo con las respuestas de un libro consolidado.

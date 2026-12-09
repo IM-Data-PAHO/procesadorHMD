@@ -145,7 +145,9 @@ one file per format. \code{\link[=leer_definiciones]{leer_definiciones()}} does 
 of data in that format use them. \code{mapeos/v3_v4.csv} links each V4 question
 to its V3 position, with columns \code{id_v4}, \code{nivel}, \code{hoja_v3}, \code{fila_v3},
 \code{componente} and \code{no_v3}. Links between V4 versions do not go here: they go
-through \code{reemplaza_a} and the ID registry.
+through \code{reemplaza_a} and the ID registry. \code{\link[=procesar_catalogo]{procesar_catalogo()}} assigns the
+next ID to a catalog row whose ID is empty, retires questions that the new
+version drops, and writes that map as a CSV for comparison.
 }
 
 \section{Validation rules}{

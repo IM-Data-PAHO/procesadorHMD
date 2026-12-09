@@ -6,9 +6,9 @@ ARCHIVO_DICCIONARIO <- c("esquema", "diccionario.yaml")
 
 CLAVES_LAYOUT <- list(
   raiz = c("version", "hojas_fijas", "listas", "tipos_fila", "metadatos", "territorio", "preguntas_nuevas",
-           "glosario", "registro_cargas", "respuestas"),
-  hojas_fijas = c("instrucciones", "metadatos", "preguntas_nuevas", "glosario", "registro_cargas"),
-  listas = c("puntaje", "estado", "operacion", "riesgo", "nivel_territorio"),
+           "glosario", "registro_cargas", "conflictos", "respuestas"),
+  hojas_fijas = c("instrucciones", "metadatos", "preguntas_nuevas", "glosario", "registro_cargas", "conflictos"),
+  listas = c("puntaje", "estado", "operacion", "estado_adaptacion", "riesgo", "nivel_territorio"),
   tipos_fila = c("encabezado", "pregunta", "adaptacion_vacia", "adaptacion_con_contenido", "establecimiento"),
   metadatos = c("col_etiqueta", "col_valor", "fila_titulo", "campos", "territorios"),
   metadatos_campo = c("campo", "etiqueta", "fila", "editable", "obligatorio"),
@@ -22,6 +22,7 @@ CLAVES_LAYOUT <- list(
   preguntas_nuevas = c("fila_encabezado", "filas_libres", "columnas"),
   glosario = c("fila_encabezado", "columnas"),
   registro_cargas = c("fila_encabezado", "columnas"),
+  conflictos = c("fila_encabezado", "columnas"),
   respuestas = "columnas"
 )
 
@@ -31,12 +32,13 @@ CAMPOS_FIJOS_LAYOUT <- list(
   columnas = c("id_pregunta", "tipo_fila", "no", "componente", "subcomponente", "pregunta", CAMPOS_DESCRIPTORES,
                "puntaje", "estado", "motivo", "desafio_pai", "desafio_ms", "desafio_otros_sectores", "desafio_ops",
                "recomendaciones", "comentarios", "evidencia_sugerida", "documentos_referencia",
-               "evidencia_respaldo", "estado_revision", "ultima_modificacion", "editor_fila", "operacion"),
+               "evidencia_respaldo", "estado_adaptacion", "ultima_modificacion", "editor_fila", "operacion"),
   respuestas = c("id_monitoreo", "pais", "version", "id_adaptacion", "hoja", "nivel", "codigo_territorio",
                  "nombre_territorio", "codigo_superior", "tipo_territorio", "riesgo", "fecha_aplicacion", "equipo",
                  "id_pregunta", "puntaje", "puntaje_texto", "estado", "motivo", "desafio_pai", "desafio_ms",
                  "desafio_otros_sectores", "desafio_ops", "recomendaciones", "comentarios", "evidencia_respaldo",
-                 "pregunta_adaptada", paste0(CAMPOS_DESCRIPTORES, "_adaptado"), "motivo_adaptacion", "operacion",
+                 "pregunta_adaptada", paste0(CAMPOS_DESCRIPTORES, "_adaptado"), "motivo_adaptacion",
+                 "estado_adaptacion", "operacion",
                  "ultima_modificacion", "editor_fila", "fila")
 )
 
@@ -314,7 +316,7 @@ problemas_layout <- function(lay, dic) {
     }
   }
 
-  for (seccion in c("preguntas_nuevas", "glosario", "registro_cargas")) {
+  for (seccion in c("preguntas_nuevas", "glosario", "registro_cargas", "conflictos")) {
     s <- lay[[seccion]]
     if (!claves(s, CLAVES_LAYOUT[[seccion]], seccion)) next
     entero(s$fila_encabezado, paste0(seccion, " > fila_encabezado"))

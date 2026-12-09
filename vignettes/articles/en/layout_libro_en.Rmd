@@ -127,6 +127,7 @@ The file has ten top-level keys, all required. An unknown key is an error, not a
 | `preguntas_nuevas` | The "Preguntas nuevas" sheet. |
 | `glosario` | The "Glosario" sheet. |
 | `registro_cargas` | The "Registro de cargas" sheet. |
+| `conflictos` | The "Conflictos" sheet. |
 | `respuestas` | Columns of the answers table returned by the reader. |
 
 ## hojas_fijas
@@ -134,7 +135,7 @@ The file has ten top-level keys, all required. An unknown key is an error, not a
 <details class="params">
 <summary>Keys of hojas_fijas</summary>
 
-- `instrucciones`, `metadatos`, `preguntas_nuevas`, `glosario`, `registro_cargas`: name of each fixed sheet, at most 31 characters (the Excel limit). Names must be different.
+- `instrucciones`, `metadatos`, `preguntas_nuevas`, `glosario`, `registro_cargas`, `conflictos`: name of each fixed sheet, at most 31 characters (the Excel limit). Names must be different.
 
 Every sheet that is not one of these is read as a territory sheet.
 
@@ -207,15 +208,15 @@ Applies to every territory sheet.
 - `establecimiento` (list): fields of each facility block, with `campo` and `etiqueta`. The possible fields are `codigo_territorio`, `nombre_territorio`, `tipo_territorio` and `riesgo`. The first must be `codigo_territorio`, because the reader starts a new facility at that row.
 - `columnas` (list): columns of the table, each with:
   - `campo`, `etiqueta` and `ancho` (required).
-  - `llena` (required): who fills the column. `generador` (gray and locked, written by the package), `equipo` (yellow and editable in question rows) or `autores` (locked, unshaded, for texts the authors maintain in the definition, such as the suggested evidence).
+  - `llena` (required): who fills the column. `generador` (gray and locked, written by the package), `equipo` (yellow and editable in question rows) or `autores` (gray and locked, for texts the authors maintain in the definition, such as the suggested evidence). Locked cells are gray; yellow cells are the editable ones.
   - `adaptable`: `true` makes the cell editable in adaptation rows. At least one column must be adaptable.
   - `lista`: name of a list in `listas`, for a dropdown in question rows. `puntaje`, `estado` and `operacion` must use the list of the same name.
 
-The table must have exactly these columns, in any order: `id_pregunta`, `tipo_fila`, `no`, `componente`, `subcomponente`, `pregunta`, `nivel_1` to `nivel_5`, `puntaje`, `estado`, `motivo`, `desafio_pai`, `desafio_ms`, `desafio_otros_sectores`, `desafio_ops`, `recomendaciones`, `comentarios`, `evidencia_sugerida`, `documentos_referencia`, `evidencia_respaldo`, `estado_revision`, `ultima_modificacion`, `editor_fila` and `operacion`.
+The table must have exactly these columns, in any order: `id_pregunta`, `tipo_fila`, `no`, `componente`, `subcomponente`, `pregunta`, `nivel_1` to `nivel_5`, `puntaje`, `estado`, `motivo`, `desafio_pai`, `desafio_ms`, `desafio_otros_sectores`, `desafio_ops`, `recomendaciones`, `comentarios`, `evidencia_sugerida`, `documentos_referencia`, `evidencia_respaldo`, `estado_adaptacion`, `ultima_modificacion`, `editor_fila` and `operacion`. `estado_adaptacion` is "Estado de adaptación" (Propuesta, Aprobada, Rechazada). The generator and consolidation write it on the adaptation row; the question row leaves it empty. "Preguntas nuevas" has the same column.
 
 </details>
 
-## preguntas_nuevas, glosario and registro_cargas
+## preguntas_nuevas, glosario, registro_cargas and conflictos
 
 <details class="params">
 <summary>Keys of the other sheets</summary>
@@ -224,7 +225,7 @@ The table must have exactly these columns, in any order: `id_pregunta`, `tipo_fi
 - `columnas` (list): columns with `campo`, `etiqueta` and `ancho`.
 - `filas_libres` ("Preguntas nuevas" only): blank rows for proposing questions.
 
-In "Preguntas nuevas", the header cannot be in row 1, which holds the title, and the `nivel`, `componente` and `puntaje` columns get dropdowns when present. "Glosario" columns can be `termino`, `variantes`, `definicion`, `fuente`, `grupo` and `id`. "Registro de cargas" only has its header: the dashboard adds a row per consolidation.
+In "Preguntas nuevas", the header cannot be in row 1, which holds the title, and the `nivel`, `componente` and `puntaje` columns get dropdowns when present. "Glosario" columns can be `termino`, `variantes`, `definicion`, `fuente`, `grupo` and `id`. Its body is gray and locked. "Registro de cargas" only has its header: consolidation adds a row per run. "Conflictos" only has its header: consolidation adds one row per attempted value that was not kept. Its columns are `codigo_territorio`, `nombre_territorio`, `id_pregunta`, `campo`, `valor_conservado`, `valor_intentado` and `editor`.
 
 </details>
 

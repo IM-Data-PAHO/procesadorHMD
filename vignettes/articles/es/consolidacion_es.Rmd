@@ -1,0 +1,89 @@
+---
+title: "Consolidación de respuestas"
+subtitle: "De los libros del equipo al libro único del Monitoreo"
+author: "Equipo técnico HMD-PAI"
+date: "6 de diciembre de 2026"
+output:
+  html_document:
+    self_contained: true
+    theme: cosmo
+    highlight: tango
+    code_folding: show
+    code_download: true
+    toc: true
+    toc_depth: 2
+---
+
+```{=html}
+<div class="d-grid gap-2 d-sm-flex mb-3">
+  <a href="../en/consolidacion_en.html" class="btn btn-outline-primary" role="button">🌐 Read this in English</a>
+</div>
+```
+
+```{r setup, include = FALSE, message = FALSE, warning = FALSE}
+library(procesadorHMD)
+```
+
+# Para qué sirve
+
+Durante un Monitoreo circulan varios libros de respuestas del mismo instrumento. Cada equipo llena el suyo. `consolidar_respuestas()` los lee y escribe un solo libro.
+
+El archivo que se pasa como `base` aporta los valores que se conservan cuando los libros no coinciden, y conserva el registro de cargas que ya traía. Cuál de esos archivos es el consolidado vigente lo decide el equipo: el paquete no tiene un padre oficial. La elección queda anotada en `id_consolidacion_origen`.
+
+La referencia de la función está en `?consolidar_respuestas`.
+
+# Durante el Monitoreo
+
+Cada ronda usa la misma función. El libro que se reparte al inicio de la ronda es la base. Los libros que los equipos devuelven son las cargas. El archivo que sale se reparte de nuevo, y esa distribución es lo que lo convierte en la base de la ronda siguiente.
+
+La primera base es el libro generado para el Monitoreo. Ahí `fecha_base` y el id de consolidación están vacíos.
+
+# Al cierre
+
+El cierre usa la misma función. El paquete no marca el Monitoreo como cerrado. La persona coordinadora o responsable de ese Monitoreo decide cuándo el libro consolidado está terminado, y lo envía al equipo técnico del CIM para que lea las respuestas y las integre al tablero nacional de monitoreo.
+
+`leer_libro_respuestas()` abre ese libro y devuelve las respuestas en R, en `$respuestas`, junto con los metadatos, la lista de territorios y las preguntas nuevas. Eso es lo que el equipo del CIM usa para esa integración.
+
+# La llamada
+
+```{r llamada, eval = FALSE}
+resultado <- consolidar_respuestas(
+  base = "monitoreo-base.xlsx",
+  cargas = c("equipo-ana.xlsx", "equipo-luis.xlsx"),
+  archivo = "monitoreo-consolidado.xlsx",
+  def = def
+)
+resultado[c("nuevas", "sobrescritas", "borradas", "en_conflicto")]
+leido <- leer_libro_respuestas(resultado$archivo)
+```
+
+Esta llamada usa la hora actual. `fecha` es un argumento opcional, y se pasa solo cuando esa hora tiene que ser un momento elegido, así que el ejemplo lo omite. El id de consolidación sale de esa hora, con la forma `C-AAAAMMDD-HHMMSS`.
+
+# El lote
+
+Antes de escribir, cada libro se valida contra la definición aprobada. Un ID, un texto o un valor de lista que no sea el aprobado detiene el lote. Todos los libros tienen que compartir, además, tres datos: el id de Monitoreo, la versión de la herramienta y el id de adaptación. Una diferencia detiene el lote y no se escribe ningún archivo. Un libro de carga sin EDITOR también lo detiene.
+
+El nombre de la hoja forma parte de la identidad de la fila. Dos copias del mismo territorio tienen que llamarse igual para que sus respuestas se encuentren. Una hoja que la base no tiene se agrega. Un establecimiento escrito en un bloque local vacío también se agrega, mientras la hoja tenga un bloque libre.
+
+# Cómo se combinan las respuestas
+
+Una fila es una pregunta en un territorio. En el nivel local el territorio es el establecimiento. La comparación usa el texto de las celdas: puntaje, estado, motivo, desafíos, recomendaciones, comentarios, evidencia de respaldo, y la redacción y el motivo de la fila de adaptación. El paquete escribe la fecha actual en `ultima_modificacion` cuando acepta un valor.
+
+Una columna en la fila de cada pregunta permite indicar una operación para la consolidación de esa respuesta. La operación también afecta la fila de adaptación, que está debajo y es opcional.
+
+- Sin operación, un valor entra cuando la celda de la base está vacía. El mismo valor nuevo, traído por varios libros, se acepta una vez. Un valor distinto de uno que la base ya tiene queda en conflicto y se conserva el de la base.
+- «1 - Sobrescribir» reemplaza la respuesta, incluida la adaptación, solo si la fila guardada no cambió después de la fecha base del libro cargado.
+- «2 - Limpiar fila» vacía la respuesta, incluida la adaptación, tenga o no contenido el libro cargado, con la misma condición de fecha base.
+- Dos libros que no proponen lo mismo dejan el valor de la base en la celda, resaltada y con una nota. Cada valor en conflicto queda en una hoja llamada Conflictos, junto con su territorio, la pregunta, el campo, el valor conservado, el valor intentado, el editor y el momento.
+
+La fecha de aplicación, el equipo y el nivel de riesgo del encabezado siguen la regla de la celda vacía: se aceptan cuando la base está vacía y los libros coinciden. Una redacción de adaptación que ya venía impresa en el libro es un valor existente. Cambiarla pide Sobrescribir. Cuando la consolidación acepta un cambio de esa redacción, de sus descriptores o de su motivo, escribe `Propuesta` en «Estado de adaptación», en la fila de adaptación. Un conflicto deja el texto y el estado como estaban. Lo mismo vale para «Preguntas nuevas».
+
+Las preguntas nuevas se unen del mismo modo. El mismo id temporal con textos distintos es un conflicto.
+
+# El libro que queda
+
+El libro nuevo lleva un id de consolidación propio, `fecha_base` con la fecha y hora de la consolidación, y `id_consolidacion_origen` con el id del libro base. EDITOR queda vacío para que el siguiente equipo escriba el suyo antes de cargar. Cada fila aceptada guarda la hora en «Última modificación» y el editor de la carga en «Editor». Las operaciones indicadas en los libros de entrada ya se aplicaron en el libro de salida, y por eso esa columna queda vacía para las operaciones de la consolidación siguiente.
+
+Registro de cargas gana una fila: fecha, editores, territorios, y las cuentas de respuestas nuevas, sobrescritas, borradas y en conflicto. La cuenta de conflicto incluye filas de respuesta, datos de la visita y preguntas nuevas que no se aceptaron. El detalle está en Conflictos, y reemplaza el detalle de la corrida anterior.
+
+Las adaptaciones propuestas quedan en la fila debajo de la pregunta, y las preguntas nuevas en «Preguntas nuevas», con `Propuesta` en «Estado de adaptación» cuando el cambio fue aceptado. `extraer_adaptacion()` arma con eso el archivo de adaptación del país. Los autores aceptan o rechazan cada entrada en el catálogo, fuera del Monitoreo en curso. El camino completo está en el artículo de adaptaciones. La consolidación no edita el catálogo.

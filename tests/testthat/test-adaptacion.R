@@ -20,13 +20,13 @@ test_that("el libro se genera con la adaptación ya escrita y se lee igual", {
     id = "TST-v4-prueba", pais = "TST", nombre_pais = "Tierra de Prueba", version_base = def$version$id,
     territorios = adaptacion_ejemplo()$territorios,
     preguntas = data.frame(id_pregunta = "N-0001", pregunta = "Marco legal del país.",
-                           nivel_2 = "Marco parcial.", motivo = "Terminología del país."),
+                           nivel_2 = "Marco parcial.", motivo = "Terminología del país.", estado = "aprobada"),
     preguntas_nuevas = data.frame(id = "TST-N-0001", nivel = "nacional", componente = "C01",
                                   pregunta = "Pregunta propia del país.",
                                   nivel_1 = "a", nivel_2 = "b", nivel_3 = "c", nivel_4 = "d", nivel_5 = "e",
-                                  motivo = "No está en la versión base."),
+                                  motivo = "No está en la versión base.", estado = "aprobada"),
     glosario = data.frame(id = "T-001", termino = "Vacunación rutinaria",
-                          definicion = "Definición del país.", fuente = "País")
+                          definicion = "Definición del país.", fuente = "País", estado = "aprobada")
   )
   f <- withr::local_tempfile(fileext = ".xlsx")
   generar_libro_respuestas(def, f, adaptacion = a, fecha = as.Date("2026-12-04"))
@@ -44,8 +44,12 @@ test_that("el libro se genera con la adaptación ya escrita y se lee igual", {
   expect_true("Vacunación rutinaria" %in% g$Término)
 
   y <- withr::local_tempfile(fileext = ".yaml")
-  escribir_adaptacion(a, y)
-  expect_equal(leer_adaptacion(y), a)
+  escribir_adaptacion(a, y, con_glosario = TRUE)
+  leido <- leer_adaptacion(y)
+  expect_match(leido$id, "^TST-v4-adap-[0-9a-f]{6}$")
+  a$id <- leido$id
+  expect_equal(leido, a)
+  expect_true(file.exists(sub("\\.yaml$", "-glosario.yaml", y)))
 })
 
 test_that("la comparación V3 se queda solo con lo que cambió el país", {

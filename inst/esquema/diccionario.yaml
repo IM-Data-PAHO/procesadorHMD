@@ -126,7 +126,7 @@ campos:
   - campo: id_monitoreo
     tipo: código
     artefactos: [libro, respuestas]
-    descripcion: ID del Monitoreo (por ejemplo, BOL-2026-01). Lo comparten todos los libros de un mismo Monitoreo.
+    descripcion: "ID del Monitoreo (por ejemplo, BOL-2026-3e58). Lo asigna el generador y lo comparten todos los libros de un mismo Monitoreo."
   - campo: version
     tipo: código
     artefactos: [libro, respuestas]
@@ -146,7 +146,7 @@ campos:
   - campo: fecha_base
     tipo: fecha
     artefactos: libro
-    descripcion: Fecha de la consolidación de la que proviene el libro; vacía en un Monitoreo nuevo.
+    descripcion: Fecha y hora de la consolidación de la que proviene el libro. Vacía en un Monitoreo nuevo. Sobrescribir y Limpiar fila solo se aplican si la fila guardada no cambió después de esta fecha.
   - campo: id_consolidacion
     tipo: código
     artefactos: libro
@@ -248,11 +248,11 @@ campos:
     tipo: texto
     artefactos: [libro, respuestas]
     descripcion: Evidencia o documentos de respaldo que aporta el país (nombre de archivo o enlace).
-  - campo: estado_revision
+  - campo: estado_adaptacion
     tipo: lista
-    valores: [Pendiente, Aprobada, Rechazada]
-    artefactos: libro
-    descripcion: Estado de revisión de una adaptación. Informativo; el lector lo ignora.
+    valores: [propuesta, aprobada, rechazada]
+    artefactos: [libro, respuestas, yaml]
+    descripcion: "Estado de una adaptación: propuesta, aprobada o rechazada. El libro y el catálogo muestran Propuesta, Aprobada y Rechazada. Lo escribe el generador o la consolidación; los equipos no lo editan."
   - campo: ultima_modificacion
     tipo: fecha
     artefactos: [libro, respuestas]
@@ -265,7 +265,7 @@ campos:
     tipo: lista
     valores: [sobrescribir, borrar]
     artefactos: [libro, respuestas]
-    descripcion: "Operación de carga: vacía (normal), «1 - Sobrescribir» o «2 - Borrar». No es una respuesta."
+    descripcion: "Operación de carga: vacía (normal), «1 - Sobrescribir» o «2 - Limpiar fila». No es una respuesta. Limpiar fila vacía la respuesta aunque el libro cargado todavía tenga texto."
   - campo: fila
     tipo: entero
     artefactos: respuestas
@@ -337,4 +337,20 @@ campos:
   - campo: en_conflicto
     tipo: entero
     artefactos: libro
-    descripcion: Respuestas en conflicto en una consolidación.
+    descripcion: Elementos sin acuerdo en una consolidación. Cuenta filas de respuesta, datos de la visita y preguntas nuevas.
+  - campo: campo
+    tipo: texto
+    artefactos: libro
+    descripcion: Nombre del campo de respuesta en el que los libros cargados no coinciden.
+  - campo: valor_conservado
+    tipo: texto
+    artefactos: libro
+    descripcion: Valor que se conserva cuando los libros cargados no coinciden en una celda.
+  - campo: valor_intentado
+    tipo: texto
+    artefactos: libro
+    descripcion: Valor que un libro cargado traía y que no se conservó.
+  - campo: cuando
+    tipo: fecha
+    artefactos: libro
+    descripcion: Momento de la consolidación en el que se registró el conflicto.

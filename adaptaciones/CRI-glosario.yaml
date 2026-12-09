@@ -1,0 +1,44 @@
+# Glossary of the adaptation. Written by procesadorHMD::escribir_adaptacion().
+# Only the authors change it, through the catalog. A Monitoreo never proposes glossary entries.
+glosario:
+  - id: T-001
+    termino: Programa Ampliado de Inmunización (PAI)
+    definicion: El Programa Ampliado de Inmunización (PAI) tiene como objetivo fortalecer
+      los programas, el suministro y la entrega de vacunas, y garantizar el acceso
+      universal a todas las vacunas relevantes para todas las poblaciones a lo largo
+      del ciclo de vida. Las preguntas referidas al "PAI nacional" deben interpretarse
+      en relación con el conjunto de instituciones responsables de las funciones nacionales
+      de inmunización en Costa Rica, sin que ello implique una estructura administrativa
+      única.
+    fuente: 'OMS: Programa Esencial de Inmunizaciónhttps://www.who.int/teams/immunization-vaccines-and-biologicals/essential-programme-on-immunization'
+    estado: aprobada
+  - id: T-002
+    termino: Inmunización de rutina Vacunación de rutina conforme al esquema oficial
+    definicion: 'La vacunación de rutina es una de las tres estrategias para ofrecer
+      vacunas del PAI a lo largo de la vida: 1. Inmunización de rutina (que se realiza
+      todos los días del año para ofrecer todas las vacunas del calendario nacional;
+      2. Vacunación intensiva (campañas intensivas, en un corto período de tiempo
+      con un objetivo específico y alta movilización de recursos y población) 3. Vacunación
+      emergente (contra brotes)'
+    fuente: 'Curso de Gestión de la Organización Panamericana de la Salud para la
+      gestión efectiva del Programa Ampliado de Inmunizaciones (PAI). Módulo V: Programación
+      de actividades de inmunización. Washington, DC: OPS, © 2006.'
+    estado: aprobada
+  - id: T-003
+    termino: Vacunación durante el ciclo de vida Vacunación a lo largo del curso de
+      vida
+    definicion: Inmunizaciones recomendadas para enfermedades prevenibles mediante
+      vacunación integradas de manera efectiva en los servicios de salud esenciales
+      durante todo el ciclo de vida de personas de todas las edades (desde la niñez,
+      la adolescencia, la edad adulta, durante el embarazo y en la vejez).
+    fuente: Organización Mundial de la Salud, Agenda de Inmunización 2030 (AI2030)
+      https://www.who.int/docs/default-source/immunization/strategy/ia2030/ia2030-document---spanish.pdf
+    estado: aprobada
+  - id: T-012
+    termino: Diseminación Difusión de información
+    definicion: Distribuir información a un público objetivo, por ejemplo, equipos
+      de salud y personal de diferentes niveles de gestión a través de comunicación
+      en persona, correos electrónicos, llamadas, cartas, etc.
+    fuente: Definición desarrollada para efectos de la metodología de monitoreo del
+      PAI OPS
+    estado: aprobada

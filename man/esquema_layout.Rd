@@ -46,7 +46,7 @@ prefixes the reader relies on.
 \item Who fills each column of the territory sheets (\code{llena}), which columns are
 adaptable (\code{adaptable}) and which header fields are editable.
 \item Metadata fields: they can be added, removed or moved, except \code{editor}.
-\item Columns of "Preguntas nuevas" and "Registro de cargas", the glossary
+\item Columns of "Preguntas nuevas", "Registro de cargas" and "Conflictos", the glossary
 fields shown in "Glosario", and the columns of the territory list in
 "Metadatos" (any of \code{nivel}, \code{codigo}, \code{nombre}, \code{tipo},
 \code{codigo_superior}, with \code{nivel} and \code{codigo} required).
@@ -100,6 +100,7 @@ or starting with a symbol needs quotes too.
    \code{preguntas_nuevas} \tab The "Preguntas nuevas" sheet. \cr
    \code{glosario} \tab The "Glosario" sheet. \cr
    \code{registro_cargas} \tab The "Registro de cargas" sheet. \cr
+   \code{conflictos} \tab The "Conflictos" sheet. \cr
    \code{respuestas} \tab Columns of the answers table returned by the reader. \cr
 }
 
@@ -110,9 +111,9 @@ an error, not a silently ignored setting.
 
 \section{\code{hojas_fijas}}{
 
-Keys \code{instrucciones}, \code{metadatos}, \code{preguntas_nuevas}, \code{glosario} and
-\code{registro_cargas}, each with a sheet name of at most 31 characters (the
-Excel limit). Names must be different. Every other sheet of a workbook is
+Keys \code{instrucciones}, \code{metadatos}, \code{preguntas_nuevas}, \code{glosario},
+\code{registro_cargas} and \code{conflictos}, each with a sheet name of at most 31
+characters (the Excel limit). Names must be different. Every other sheet of a workbook is
 read as a territory sheet.
 }
 
@@ -163,7 +164,8 @@ and different for each field.
 "Obligatorio para cargar el libro."
 }
 
-The generator fills \code{pais}, \code{nombre_pais}, \code{id_monitoreo} (suggested),
+The generator fills \code{pais}, \code{nombre_pais}, \code{id_monitoreo} (country, year
+and a short hash, empty on the vanilla workbook),
 \code{version}, \code{id_adaptacion}, \code{idioma} and \code{fecha_generacion}; any other field
 starts empty. The reader returns every field.
 
@@ -209,8 +211,9 @@ Each element of \code{columnas} has:
 \item \code{campo}, \code{etiqueta} and \code{ancho} (required).
 \item \code{llena} (required): who fills the column. \code{generador} (gray and locked,
 written by the package), \code{equipo} (yellow and editable in question rows)
-or \code{autores} (locked, unshaded, for texts the tool authors maintain in the
-definition, such as the suggested evidence).
+or \code{autores} (gray and locked, for texts the tool authors maintain in the
+definition, such as the suggested evidence). Locked cells are gray;
+yellow cells are the editable ones.
 \item \code{adaptable}: \code{true} makes the cell editable in adaptation rows. At least
 one column must be adaptable.
 \item \code{lista}: name of a list in \code{listas}, for a dropdown in question rows.
@@ -222,19 +225,28 @@ The table must have exactly these columns, in any order: \code{id_pregunta},
 \code{nivel_5}, \code{puntaje}, \code{estado}, \code{motivo}, \code{desafio_pai}, \code{desafio_ms},
 \code{desafio_otros_sectores}, \code{desafio_ops}, \code{recomendaciones}, \code{comentarios},
 \code{evidencia_sugerida}, \code{documentos_referencia}, \code{evidencia_respaldo},
-\code{estado_revision}, \code{ultima_modificacion}, \code{editor_fila} and \code{operacion}.
+\code{estado_adaptacion}, \code{ultima_modificacion}, \code{editor_fila} and \code{operacion}.
+\code{estado_adaptacion} is "Estado de adaptación" (\code{Propuesta}, \code{Aprobada},
+\code{Rechazada}). The generator and the consolidation write it on the
+adaptation row; the question row leaves it empty. "Preguntas nuevas"
+has the same column. The reader returns the label in \code{estado_adaptacion}.
 }
 
-\section{\code{preguntas_nuevas}, \code{glosario} and \code{registro_cargas}}{
+\section{\code{preguntas_nuevas}, \code{glosario}, \code{registro_cargas} and \code{conflictos}}{
 
 Each has \code{fila_encabezado} (row of the table header) and \code{columnas} (list
 with \code{campo}, \code{etiqueta} and \code{ancho}). "Preguntas nuevas" also has
 \code{filas_libres}, and its header cannot be in row 1, which holds the title.
 Its \code{nivel}, \code{componente} and \code{puntaje} columns get dropdowns when present.
+It also has \code{estado_adaptacion}, gray and locked, with the same three
+values as the adaptation row.
 
 "Glosario" columns can be any of \code{termino}, \code{variantes}, \code{definicion},
-\code{fuente}, \code{grupo} and \code{id}. "Registro de cargas" only has its header; the
-dashboard adds a row per consolidation.
+\code{fuente}, \code{grupo} and \code{id}. Its body is gray and locked. "Registro de
+cargas" only has its header; consolidation adds a row per run. "Conflictos"
+only has its header; consolidation adds one row per attempted value that
+was not kept. Its columns are \code{codigo_territorio}, \code{nombre_territorio},
+\code{id_pregunta}, \code{campo}, \code{valor_conservado}, \code{valor_intentado} and \code{editor}.
 }
 
 \section{\code{respuestas}}{

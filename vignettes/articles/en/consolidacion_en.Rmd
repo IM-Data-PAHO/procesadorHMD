@@ -1,0 +1,89 @@
+---
+title: "Consolidating answers"
+subtitle: "From the teams' workbooks to the single Monitoreo workbook"
+author: "HMD-PAI technical team"
+date: "December 6, 2026"
+output:
+  html_document:
+    self_contained: true
+    theme: cosmo
+    highlight: tango
+    code_folding: show
+    code_download: true
+    toc: true
+    toc_depth: 2
+---
+
+```{=html}
+<div class="d-grid gap-2 d-sm-flex mb-3">
+  <a href="../es/consolidacion_es.html" class="btn btn-outline-primary" role="button">🌐 Lea esto en español</a>
+</div>
+```
+
+```{r setup, include = FALSE, message = FALSE, warning = FALSE}
+library(procesadorHMD)
+```
+
+# Purpose
+
+Several answer workbooks of the same tool are in circulation during a Monitoreo. Each team fills its own. `consolidar_respuestas()` reads them and writes one workbook.
+
+The file passed as `base` supplies the values that stay when the workbooks disagree, and it keeps the upload log it already has. Which of those files is the current consolidated workbook is the team's decision: the package has no official parent. That choice is recorded in `id_consolidacion_origen`.
+
+The function reference is `?consolidar_respuestas`.
+
+# During a Monitoreo
+
+Every round uses the same function. The workbook distributed at the start of the round is the base. The workbooks the teams send back are the uploads. The file that comes out is distributed again, and that distribution is what makes it the base of the next round.
+
+The first base is the workbook generated for the Monitoreo. There `fecha_base` and the consolidation id are empty.
+
+# At the end
+
+The close uses the same function. The package does not mark the Monitoreo closed. The coordinator or person in charge of that Monitoreo decides when the consolidated workbook is finished, and sends it to the technical team of CIM for them to read the answers and integrate them into the national monitoring dashboard.
+
+`leer_libro_respuestas()` opens that workbook and returns the answers in R, in `$respuestas`, together with the metadata, the territory list and the new questions. That is what the CIM team uses for that integration.
+
+# The call
+
+```{r llamada, eval = FALSE}
+resultado <- consolidar_respuestas(
+  base = "monitoreo-base.xlsx",
+  cargas = c("equipo-ana.xlsx", "equipo-luis.xlsx"),
+  archivo = "monitoreo-consolidado.xlsx",
+  def = def
+)
+resultado[c("nuevas", "sobrescritas", "borradas", "en_conflicto")]
+leido <- leer_libro_respuestas(resultado$archivo)
+```
+
+This call uses the current time. `fecha` is an optional argument, used only when that time should be a chosen moment, so the example leaves it out. The consolidation id is taken from that time, in the form `C-YYYYMMDD-HHMMSS`.
+
+# The batch
+
+Before anything is written, every workbook is checked against the approved definition. A question id, a text or a dropdown that is not the approved one stops the batch. Every file also has to share three values: the Monitoreo id, the tool version and the adaptation id. One difference stops the batch and no file is written. An upload without EDITOR also stops it.
+
+The sheet name is part of the row identity. Two copies of the same territory have to keep the same name so their answers meet. A sheet the base does not have is added. A facility typed into a blank local block is added too, while the sheet still has a free block.
+
+# How answers are combined
+
+A row is a question on a territory. On a local sheet the territory is the facility. The comparison uses the cell text: score, state, reason, challenges, recommendations, comments, supporting evidence, and the wording and reason on the adaptation row. The package writes the current date in `ultima_modificacion` when it accepts a value.
+
+A column on each question's row lets the user set an operation for the consolidation of that answer. The operation also applies to the question's optional adaptation row below it.
+
+- With no operation, a value is kept when the base cell is empty. The same new value brought by several workbooks is accepted once. A value that differs from one the base already has is a conflict, and the base value stays.
+- "1 - Sobrescribir" replaces the answer, including the adaptation, only when the stored row has not changed since that upload's base date.
+- "2 - Limpiar fila" clears the answer, including the adaptation, whether or not the uploaded row still has content, under the same base-date condition.
+- Two workbooks that do not propose the same value leave the base value in the cell, highlighted and with a note. Each conflicting value is recorded in a sheet named Conflictos, along with its territory, the question, the field, the kept value, the attempted value, the editor and the time.
+
+The visit date, the team and the risk level on the sheet header follow the empty-cell rule: they are accepted when the base is empty and the uploads agree. Adaptation wording that was already printed in the workbook is an existing value. Changing it takes Sobrescribir. When consolidation accepts a change to that wording, its descriptors or its reason, it writes `Propuesta` in "Estado de adaptación", on the adaptation row. A conflict leaves the text and the status as they were. The same applies to Preguntas nuevas.
+
+New questions are united the same way. The same provisional id with different text is a conflict.
+
+# The workbook that comes out
+
+The new workbook has its own consolidation id, `fecha_base` set to the date and time of consolidation, and `id_consolidacion_origen` set to the base workbook's id. EDITOR is left empty so the next team writes its own before uploading. Each accepted row stores the time in "Última modificación" and the upload's editor in "Editor". The operations specified in the input workbooks have been applied on the output workbook, and so this column is left empty for operations to be performed on the next consolidation.
+
+Registro de cargas gains one row: date, editors, territories, and the counts of new, overwritten, deleted and conflicted answers. The conflict count includes answer rows, visit fields and new questions that were not accepted. The detail is on Conflictos, and it replaces the previous run's detail.
+
+Proposed adaptations stay on the row under the question, and new questions stay on Preguntas nuevas, with `Propuesta` in "Estado de adaptación" when the change was accepted. `extraer_adaptacion()` builds the country's adaptation file from that. The authors accept or reject each entry in the catalog, outside the Monitoreo in progress. The full path is in the adaptations article. Consolidation does not edit the catalog.

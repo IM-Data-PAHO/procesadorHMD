@@ -37,7 +37,7 @@
 #' * Who fills each column of the territory sheets (`llena`), which columns are
 #'   adaptable (`adaptable`) and which header fields are editable.
 #' * Metadata fields: they can be added, removed or moved, except `editor`.
-#' * Columns of "Preguntas nuevas" and "Registro de cargas", the glossary
+#' * Columns of "Preguntas nuevas", "Registro de cargas" and "Conflictos", the glossary
 #'   fields shown in "Glosario", and the columns of the territory list in
 #'   "Metadatos" (any of `nivel`, `codigo`, `nombre`, `tipo`,
 #'   `codigo_superior`, with `nivel` and `codigo` required).
@@ -81,15 +81,16 @@
 #' | `preguntas_nuevas` | The "Preguntas nuevas" sheet. |
 #' | `glosario` | The "Glosario" sheet. |
 #' | `registro_cargas` | The "Registro de cargas" sheet. |
+#' | `conflictos` | The "Conflictos" sheet. |
 #' | `respuestas` | Columns of the answers table returned by the reader. |
 #'
 #' Every key is required, and unknown keys are reported: a misspelled key is
 #' an error, not a silently ignored setting.
 #'
 #' @section `hojas_fijas`:
-#' Keys `instrucciones`, `metadatos`, `preguntas_nuevas`, `glosario` and
-#' `registro_cargas`, each with a sheet name of at most 31 characters (the
-#' Excel limit). Names must be different. Every other sheet of a workbook is
+#' Keys `instrucciones`, `metadatos`, `preguntas_nuevas`, `glosario`,
+#' `registro_cargas` and `conflictos`, each with a sheet name of at most 31
+#' characters (the Excel limit). Names must be different. Every other sheet of a workbook is
 #' read as a territory sheet.
 #'
 #' @section `listas`:
@@ -130,7 +131,8 @@
 #' * `obligatorio`: `true` turns the empty cell red and adds the note
 #'   "Obligatorio para cargar el libro."
 #'
-#' The generator fills `pais`, `nombre_pais`, `id_monitoreo` (suggested),
+#' The generator fills `pais`, `nombre_pais`, `id_monitoreo` (country, year
+#' and a short hash, empty on the vanilla workbook),
 #' `version`, `id_adaptacion`, `idioma` and `fecha_generacion`; any other field
 #' starts empty. The reader returns every field.
 #'
@@ -173,8 +175,9 @@
 #' * `campo`, `etiqueta` and `ancho` (required).
 #' * `llena` (required): who fills the column. `generador` (gray and locked,
 #'   written by the package), `equipo` (yellow and editable in question rows)
-#'   or `autores` (locked, unshaded, for texts the tool authors maintain in the
-#'   definition, such as the suggested evidence).
+#'   or `autores` (gray and locked, for texts the tool authors maintain in the
+#'   definition, such as the suggested evidence). Locked cells are gray;
+#'   yellow cells are the editable ones.
 #' * `adaptable`: `true` makes the cell editable in adaptation rows. At least
 #'   one column must be adaptable.
 #' * `lista`: name of a list in `listas`, for a dropdown in question rows.
@@ -185,17 +188,26 @@
 #' `nivel_5`, `puntaje`, `estado`, `motivo`, `desafio_pai`, `desafio_ms`,
 #' `desafio_otros_sectores`, `desafio_ops`, `recomendaciones`, `comentarios`,
 #' `evidencia_sugerida`, `documentos_referencia`, `evidencia_respaldo`,
-#' `estado_revision`, `ultima_modificacion`, `editor_fila` and `operacion`.
+#' `estado_adaptacion`, `ultima_modificacion`, `editor_fila` and `operacion`.
+#' `estado_adaptacion` is "Estado de adaptación" (`Propuesta`, `Aprobada`,
+#' `Rechazada`). The generator and the consolidation write it on the
+#' adaptation row; the question row leaves it empty. "Preguntas nuevas"
+#' has the same column. The reader returns the label in `estado_adaptacion`.
 #'
-#' @section `preguntas_nuevas`, `glosario` and `registro_cargas`:
+#' @section `preguntas_nuevas`, `glosario`, `registro_cargas` and `conflictos`:
 #' Each has `fila_encabezado` (row of the table header) and `columnas` (list
 #' with `campo`, `etiqueta` and `ancho`). "Preguntas nuevas" also has
 #' `filas_libres`, and its header cannot be in row 1, which holds the title.
 #' Its `nivel`, `componente` and `puntaje` columns get dropdowns when present.
+#' It also has `estado_adaptacion`, gray and locked, with the same three
+#' values as the adaptation row.
 #'
 #' "Glosario" columns can be any of `termino`, `variantes`, `definicion`,
-#' `fuente`, `grupo` and `id`. "Registro de cargas" only has its header; the
-#' dashboard adds a row per consolidation.
+#' `fuente`, `grupo` and `id`. Its body is gray and locked. "Registro de
+#' cargas" only has its header; consolidation adds a row per run. "Conflictos"
+#' only has its header; consolidation adds one row per attempted value that
+#' was not kept. Its columns are `codigo_territorio`, `nombre_territorio`,
+#' `id_pregunta`, `campo`, `valor_conservado`, `valor_intentado` and `editor`.
 #'
 #' @section `respuestas`:
 #' `columnas` lists the columns of the answers table returned by
@@ -358,7 +370,9 @@ NULL
 #' of data in that format use them. `mapeos/v3_v4.csv` links each V4 question
 #' to its V3 position, with columns `id_v4`, `nivel`, `hoja_v3`, `fila_v3`,
 #' `componente` and `no_v3`. Links between V4 versions do not go here: they go
-#' through `reemplaza_a` and the ID registry.
+#' through `reemplaza_a` and the ID registry. [procesar_catalogo()] assigns the
+#' next ID to a catalog row whose ID is empty, retires questions that the new
+#' version drops, and writes that map as a CSV for comparison.
 #'
 #' @section Validation rules:
 #' [validar_definiciones()] reports each finding with a rule code. The first

@@ -4,15 +4,20 @@
 \alias{leer_libro_respuestas}
 \title{Read an answer workbook}
 \usage{
-leer_libro_respuestas(archivo)
+leer_libro_respuestas(archivo, con_bitacora = FALSE)
 }
 \arguments{
 \item{archivo}{Path to the workbook.}
+
+\item{con_bitacora}{Include \code{bitacora}, the rows of Registro de cargas.
+\code{\link[=generar_libro_respuestas]{generar_libro_respuestas()}} needs it to pre-fill a workbook from this
+list. The default leaves it out.}
 }
 \value{
 List with \code{metadatos} (named list), \code{territorios}, \code{respuestas}
 (one row per question and territory, columns as in the data dictionary)
-and \code{preguntas_nuevas} (filled rows only).
+and \code{preguntas_nuevas} (filled rows only). With \code{con_bitacora = TRUE},
+also \code{bitacora}.
 }
 \description{
 Extracts the metadata, the territory list, the answers and the proposed new
@@ -23,8 +28,9 @@ territory sheet, so copied and renamed sheets are included.
 \details{
 The reader stops only when the structure makes reading impossible: a
 missing fixed sheet, a header label out of place, or table columns that do
-not match the layout. Checks of the content against the definition (texts,
-IDs, dropdown values, required reasons) belong to the upload validator.
+not match the layout. \code{\link[=validar_carga]{validar_carga()}} checks the content against the
+approved definition, and \code{\link[=consolidar_respuestas]{consolidar_respuestas()}} runs that check before
+merging.
 
 Each question gives one answer row, answered or not, with the content of
 its adaptation row. Wording prepared in the adaptation is already there

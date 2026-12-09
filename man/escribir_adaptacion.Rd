@@ -4,17 +4,29 @@
 \alias{escribir_adaptacion}
 \title{Write an adaptation as YAML}
 \usage{
-escribir_adaptacion(adaptacion, archivo)
+escribir_adaptacion(adaptacion, archivo, con_glosario = FALSE)
 }
 \arguments{
 \item{adaptacion}{An \code{hmd_adaptacion} object.}
 
 \item{archivo}{Destination \code{.yaml} path.}
+
+\item{con_glosario}{Write the glossary file as well. Default \code{FALSE}.}
 }
 \value{
 \code{archivo}, invisibly.
 }
 \description{
-One file holds the identity, the territory list and the three lists. Empty
-text fields of a changed question are left out.
+The adaptation file holds the identity, the territory list, the changed
+questions and the new questions. The id written in the file is computed
+from that content, so the \code{id} of the object is replaced. Empty text
+fields of a changed question are left out.
+}
+\details{
+The glossary is a second file, \verb{<name>-glosario.yaml}, in the same folder.
+It is written only when \code{con_glosario} is \code{TRUE}. An adaptation produced by
+\code{\link[=extraer_adaptacion]{extraer_adaptacion()}} has no glossary, and asking to write it stops,
+because that would replace the country's glossary with an empty one.
+Saving an extracted adaptation with the default leaves the glossary file
+untouched.
 }

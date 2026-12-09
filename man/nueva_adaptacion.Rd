@@ -12,7 +12,8 @@ nueva_adaptacion(
   territorios = NULL,
   preguntas = NULL,
   preguntas_nuevas = NULL,
-  glosario = NULL
+  glosario = NULL,
+  sustituciones = NULL
 )
 }
 \arguments{
@@ -28,8 +29,8 @@ nueva_adaptacion(
 \code{"local"}), \code{codigo}, \code{nombre}, \code{tipo} and \code{codigo_superior} (for
 facilities, the code of their subnational unit).}
 
-\item{preguntas, preguntas_nuevas, glosario}{Data frames with the columns
-described above. \code{NULL} gives an empty list.}
+\item{preguntas, preguntas_nuevas, glosario, sustituciones}{Data frames with
+the columns described above. \code{NULL} gives an empty list.}
 }
 \value{
 An object of class \code{hmd_adaptacion}.
@@ -43,12 +44,19 @@ country's V3 workbook by \code{\link[=leer_adaptacion_v3]{leer_adaptacion_v3()}}
 \itemize{
 \item \code{preguntas}: one row per base question whose wording or descriptors
 differ. \code{id_pregunta} is the base question's ID. Empty text fields mean
-"unchanged". \code{motivo} says why the country changed it.
+"unchanged". \code{motivo} says why the country changed it. \code{estado} is
+\code{propuesta}, \code{aprobada} or \code{rechazada}.
 \item \code{preguntas_nuevas}: questions the country adds. \code{id} is provisional and
-must not be an ID already in the registry.
+must not be an ID already in the registry. \code{estado} is the same list.
 \item \code{glosario}: one row per term the country rewords, or a new term. An \code{id}
 that already exists in the base glossary is a substitution; any other id
-is a new term.
+is a new term. \code{estado} is the same list. The glossary is stored in its
+own file; see \code{\link[=escribir_adaptacion]{escribir_adaptacion()}}.
+\item \code{sustituciones}: terms replaced in the base wording, so a few country
+terms do not have to be rewritten on every question. \code{reemplazo} is the
+general replacement. \code{nacional}, \code{subnacional} and \code{local} are optional
+and, when filled, replace it at that level. A question the country
+already rewrote is left as written.
 }
 
 The score of a question is not part of the adaptation. Teams record it on

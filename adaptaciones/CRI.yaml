@@ -1,6 +1,6 @@
 # Written by procesadorHMD::escribir_adaptacion(); comments added by hand are lost when it runs again.
-# Reference: ?procesadorHMD::leer_adaptacion_v3
-id: CRI-v4-2d910e
+# The glossary lives in the companion file <name>-glosario.yaml. Reference: ?procesadorHMD::escribir_adaptacion
+id: CRI-v4-adap-5f2f95
 pais: CRI
 nombre_pais: Costa Rica
 version_base: HMD-PAI-v4.0
@@ -11,12 +11,14 @@ preguntas:
       de Salud para: - vacunación de rutina - nuevas vacunas - vacunas introducidas
       en el contexto de emergencias.'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0006
     pregunta: Existe un plan de largo plazo (5 a 10 años), en el Ministerio de Salud
       y la CCSS, que describe la misión, visión y estrategias del PAI nacional. Todas
       las partes interesadas están comprometidas con la consecución de los objetivos
       establecidos.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0008
     pregunta: |-
       Excluyendo la vacuna COVID-19, el país introdujo al menos 1 vacuna en los últimos 5 años o amplió la población objetivo al menos una vez en los últimos 5 años de acuerdo con los siguientes criterios:
@@ -24,6 +26,7 @@ preguntas:
       2. - El PAI recopiló pruebas y analizó datos sobre la seguridad y eficacia/efectividad de la vacuna
       3.- Se realizaron estudios de viabilidad operativa y financiera antes de tomar la decisión
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0012
     pregunta: |-
       El nivel nacional realiza un análisis de situación del PAI que incluye las siguientes características:
@@ -32,6 +35,7 @@ preguntas:
       3.- El análisis incorpora datos de los niveles provincial, cantonal y distrital
       4.- El análisis incluye datos de todos los antígenos del programa de vacunación de rutina.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0013
     pregunta: |-
       **PREGUNTA REPETIDA**
@@ -44,6 +48,7 @@ preguntas:
       **PREGUNTA ORIGINAL**
       Las políticas/directrices del programa de vacunación de rutina incluyen planes y recursos para llegar a las poblaciones no vacunadas y subvacunadas, incluidas actividades que identificarán y llegarán a los grupos con las mayores brechas de cobertura.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0019
     pregunta: 'El organigrama del PAI, Ministerio de Salud y CCSS, incluye todas las
       áreas/departamentos que realizan funciones de gestión: (A) Planificación (B)
@@ -64,6 +69,7 @@ preguntas:
       las áreas/departamentos** que realizan funciones de gestión y está **plenamente
       implementado.**'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0021
     pregunta: |-
       El país cuenta con Comisión Nacional de Vacunación y Epidemiología (CNVE) con:
@@ -74,6 +80,7 @@ preguntas:
       5.- Declaración obligatoria de conflicto de intereses por parte de cualquier miembro.
     nivel_1: El país **no tiene NITAG** CNVE
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0022
     pregunta: |-
       La CNVE cuenta con el apoyo de:
@@ -83,6 +90,7 @@ preguntas:
       4.- Documentación de respaldo de la reunión entregada al menos 1 mes antes de la reunión programada
       5.- La documentación de referencia es completa y los miembros pueden sugerir temas para la agenda.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0024
     nivel_3: Durante los últimos 12 meses, el Ministerio de Salud y CCSS **ha desarrollado
       una estrategia para involucrar a organizaciones externas para que participen
@@ -97,6 +105,7 @@ preguntas:
       en operaciones de vacunación para llegar a grupos prioritarios de alto riesgo
       y poblaciones vulnerables, **con implementación completa e intercambio de datos.**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0027
     pregunta: |-
       Las pautas de vigilancia de enfermedades prevenibles por vacunación (EPV) han sido:
@@ -105,6 +114,7 @@ preguntas:
       3.- Evaluadas a nivel cantonal/departamental/estatal
       4.- Informadas al menos trimestralmente
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0030
     pregunta: 'El laboratorio nacional de virología Centro Nacional de Referencia
       de Virología (CNRV) del INCIENSA ha contado con insumos y reactivos suficientes
@@ -116,11 +126,13 @@ preguntas:
       El laboratorio nacional de virología CNRV del INCIENSA **no ha tenido suministros y reactivos suficientes** para actividades de vigilancia de laboratorio para EPV **para más de 6 meses en los últimos 12 meses**
       (Para países que no tienen capacidad nacional de diagnóstico: El país **no ha tenido capacidades suficientes** para **enviar muestras** a otros laboratorios de referencia e**n los últimos 12 meses**)
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0031
     pregunta: El laboratorio nacional de virología Centro Nacional de Referencia de
       Virología (CNRV) del INCIENSA (polio, sarampión) cumplió con el cronograma de
       reporte de resultados en los últimos 12 meses
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0032
     pregunta: El laboratorio nacional de bacteriología Centro Nacional de Referencia
       de Bacteriología (CNRB) del INCIENSA ha contado con insumos y reactivos suficientes
@@ -131,17 +143,20 @@ preguntas:
       tos ferina, neumonía y meningitis bacteriana (Spn, Hi y Nm) **durante más de
       6 meses en los últimos 12 meses**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0033
     pregunta: El laboratorio nacional de bacteriología Centro Nacional de Referencia
       de Bacteriología (CNRB) del INCIENSA cumplió con el cronograma de reporte de
       resultados en los últimos 12 meses
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0040
     pregunta: Los Equipos de Respuesta Rápida (ERR) nacionales, provinciales y distritales
       regional y local recibieron capacitación en los últimos 3 años y están disponibles
       a nivel nacional/departamental/estatal y/o distrital/municipal regional para
       hacer frente a brotes de sarampión, rubéola, polio y otras EPV.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0043
     pregunta: |-
       El presupuesto nacional incluye una línea presupuestaria específica que:
@@ -149,6 +164,7 @@ preguntas:
       - Permite la asignación de recursos suplementarios si es necesario.
       - Permite la asignación de recursos suplementarios en caso de emergencia. GERENCIA DE LOGÍSTICA
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0044
     pregunta: 'El nivel nacional cuenta con un proceso de planificación y seguimiento
       para liberar fondos y adquirir insumos del PAI durante el presente año fiscal.
@@ -164,12 +180,14 @@ preguntas:
       un proceso de planificación y seguimiento** para liberar fondos y adquirir suministros
       del PAI durante el año fiscal en curso.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0045
     pregunta: El PAI nacional informa sus necesidades de financiación anuales al Ministerio
       de Salud y a la CCSS respectivamente. El Ministerio de Salud incluye esta solicitud
       en su solicitud de presupuesto general presentada al Ministerio de Hacienda.
       (revisar gestión presupuestaria de CCSS)
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0047
     pregunta: |-
       El PAI cuenta con un equipo técnico y de apoyo cualificado que cubre puestos a nivel nacional para todos los componentes del programa:
@@ -185,9 +203,11 @@ preguntas:
       10. Evaluación, valoración de riesgos e Investigación
       Nota: es posible que un recurso humano realice más de una función laboral.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0049
     pregunta: El PAI nacional cuenta con un plan de recursos humanos (CCSS y MS)
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0052
     pregunta: Existe un plan de capacitación para los gerentes (coordinadores) del
       PAI y el personal de campo para introducir nuevas vacunas en el programa de
@@ -195,22 +215,26 @@ preguntas:
       para cada nueva vacuna y se abordan todos los componentes del PAI (excluidas
       las vacunas COVID-19).
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0053
     pregunta: En los últimos 12 meses se han realizado capacitaciones a nivel regional/Departamental/estatal
       osobre la administración de las vacunas del programa regular, incluidas las
       vacunas COVID-19.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0054
     pregunta: Existe un plan de supervisión a nivel nacional para monitorear las actividades
       del PAI a nivel regional y local /Departamental/Estatal, que incluye calendarios
       de actividades, lineamientos y plantillas para informes.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0055
     pregunta: El nivel nacional ha realizado visitas de supervisión de apoyo del programa
       de vacunación de rutina, incluyendo operaciones de vacunación COVID-19, a nivel
       regional y local/ departamental/ estatal en los últimos 12 meses, brindando
       retroalimentación y recomendaciones prácticas.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0058
     pregunta: Todos los niveles realizan un diagnóstico anual de la infraestructura
       de Tecnologías de la Información y las Comunicaciones (TIC). (Este diagnóstico
@@ -218,29 +242,34 @@ preguntas:
       por ejemplo, computadoras, impresoras, hardware, software, Internet, etc. Todo
       lo necesario para que el sistema funcione) (MS y CCSS? sino sería un No aplica)
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0062
     pregunta: |-
       Al menos el 80% de los establecimientos de salud que realizan vacunación (privados y públicos) presentaron oportunamente los informes mensuales de vacunación para los siguientes períodos:
       - el año en curso hasta el momento de esta autoevaluación
       - los 12 meses del anterior año (si cuenta con Cartilla Registro Nominal de Vacunación electrónica, podrá generar un reporte de vacunación mensual por establecimiento de salud).
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0064
     pregunta: Se encuentran disponibles normas y directrices para la organización
       y gestión de las operaciones de la cadena de frío que han sido actualizadas
       en los últimos 3 años. (CCSS-MS)
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0065
     pregunta: 'Se actualizó el inventario de la cadena de frío en todos los niveles
       para el presente año (todos los niveles: nacional, Provincial/Departamental/Estatal,
       Municipal/Distrito Cantonal y Local) (revisar niveles de la cadena frío del
       país) (CCSS-MS)'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0066
     pregunta: 'Existe un plan financiado de mantenimiento y reposición de equipos
       para el año en curso para todos los niveles. (todos los niveles: nacional, Provincial/Departamental/Estatal,
       Municipal/Distrito Cantonal y Local) (revisar niveles de la cadena frío del
       país)'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0067
     pregunta: |-
       Para las vacunas que requieren almacenamiento a temperatura ultrabaja (UBT), el país:
@@ -249,6 +278,7 @@ preguntas:
       3.- Existe un manual o reglamento para los procedimientos de traslado y almacenamiento
       4.- Existe capacidad de almacenamiento a nivel Provincial/Departamental/Estatal
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0068
     pregunta: |-
       Existe un sistema de información (electrónico o en papel) que registra la gestión de vacunas e insumos y otros inventarios auxiliares en todos los niveles. Contiene al menos las siguientes variables críticas para la gestión del inventario:
@@ -266,6 +296,7 @@ preguntas:
       9. Cuando las vacunas, diluyentes y jeringas están llegando a su fecha de vencimiento.
       10.Cuando las vacunas, diluyentes y jeringas están llegando a su stock mínimo de seguridad
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0069
     pregunta: |-
       Existe un proceso para distribuir vacunas y suministros desde el nivel nacional a todos los niveles y cumple con los siguientes criterios:
@@ -277,6 +308,7 @@ preguntas:
       7. El centro de atención primaria tiene refrigerador(es) con temperatura entre +2°C y 8°C
       8. Las vacunas se transportan a los sitios de sesión en transportadores de vacunas con una temperatura entre +2°C y 8°C.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0070
     pregunta: |-
       Hay evidencia de que el manejo de vacunas se incorpora en las visitas de supervisión de apoyo (usando una lista de verificación de supervisión) que revisan los siguientes elementos:
@@ -285,6 +317,7 @@ preguntas:
       3. Utilización de vacunas
       4. Desperdicio de vacunas.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0076
     pregunta: 'Las siguientes funciones básicas de la Autoridad Reguladora Nacional
       (ANR) Dirección de Regulación de Productos de Interés y Riesgo Sanitario (DRPIRS)
@@ -294,6 +327,7 @@ preguntas:
       clínicos 4. Inspección periódica de fabricantes y distribuidores si se encuentran
       en el país 5. Control sobre promoción y publicidad 6. Vigilancia poscomercialización'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0078
     pregunta: 'Existen procedimientos documentados emitidos por la Autoridad Reguladora
       Nacional Dirección de Regulación de Productos de Interés y Riesgo Sanitario
@@ -311,34 +345,40 @@ preguntas:
       a las condiciones especificadas en el Registro. - Recibir y examinar el certificado
       de autorización NRA del fabricante).'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0083
     pregunta: |-
       El Ministerio de Salud y CCSS tiene acuerdos* de colaboración formales con universidades, centros de investigación o sociedades científicas para apoyar al PAI en el análisis de datos y el desarrollo de investigación en torno a vacunas o a vigilancia de enfermedades inmunoprevenibles.
       *Los acuerdos incluyen mecanismos de arbitraje, verificación de conflictos de interés, protección de información sensible, validación por comités de ética.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0088
     pregunta: El plan de comunicación asociada a la vacunación generación y comunicación
       de demanda del presente año cuenta con recursos financieros y humanos para su
       ejecución.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0089
     pregunta: |-
       El Ministerio de Sanidad Ministerio de Salud y CCSS ha implementado un plan de comunicación en los últimos 12 meses para promover y educar a la población sobre la inmunización (excluyendo COVID-19) que incluye las siguientes:
       1.-Actividades de comunicación (por ejemplo, radio, televisión, periódicos, redes sociales)
       2.- Comunicaciones locales/actividades de participación comunitaria (comunicación en aldeas o vecindarios, grupos comunitarios, grupos religiosos, organizaciones educativas, organismos profesionales médicos).
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0090
     pregunta: |-
       El Ministerio de Sanidad Ministerio de Salud y CCSS ha implementado un plan de comunicación en los últimos 12 meses para promover y educar a la población sobre la inmunización contra el COVID-19 que incluye lo siguiente
       1. actividades de comunicación (p. ej., radio, televisión, periódicos, redes sociales)
       2. comunicaciones locales /actividades de participación comunitaria (comunicación en la aldea o vecindario, grupos comunitarios, grupos religiosos, organizaciones educativas, organismos profesionales médicos)
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0091
     pregunta: 'El Ministerio de salud y CCSS dispone de un plan de escucha social
       y análisis en relación a las vacunas para gestionar la desinformación y noticias
       falsas (Que considera contar con: una plataforma digital, medio de contacto
       para hacer denuncias de contenido no apropiado, resolver dudas y atender peticiones...)'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0092
     pregunta: |-
       El Ministerio de salud y CCSS dispone de un sitio web actualizado, con información precisa, y basados en evidencias, sobre vacunas:
@@ -348,36 +388,43 @@ preguntas:
 
       Y Una sección específica sobre cómo gestionar la desinformación entorno a las vacunas (sección de preguntas frecuentes (FAQ) y/ o respuestas a mitos sobre vacunas)
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0100
     pregunta: Se implementa un plan nacional de capacitación para la vigilancia de
       ESAVI para el personal de salud en todos los niveles del sistema (es decir,
       Nacional, Provincial/Departamental/Estatal y Cantonal Municipal/Distrito).
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0001
     pregunta: El nivel Provincial/Departamental/Estatal regional monitorea la implementación
       del Plan de Acción anual del PAI, que establece objetivos y metas para el año
       en curso. Hay informes mensuales, trimestrales o semestrales que brindan evidencia
       de la implementación.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0002
     pregunta: El PAI Provincial/Departamental/Estatal regional utiliza múltiples fuentes
       de datos de población en su análisis para establecer una mejor estimación del
       denominador anual de la población objetivo.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0003
     pregunta: Los Municipios/Distritos niveles locales compilan una lista de las comunidades
       en su área de responsabilidad y mapean los sitios de vacunación.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0005
     pregunta: El nivel Provincial/Departamental/Estatal regional cuenta con al menos
       una copia de un manual del PAI que haya sido actualizado en los últimos cinco
       años.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0006
     pregunta: Los Municipios/Distritos niveles locales cuentan con un microplan actualizado
       para la operación de la vacunación de rutina que incluye metas, actividades
       y cronogramas.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0008
     pregunta: |-
       Las siguientes unidades/componentes están incluidos o se coordinan con el programa PAI provincial regional:
@@ -390,45 +437,54 @@ preguntas:
       7.- Logística de vacunas e insumos
       8.- Comunicación social
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0009
     pregunta: Se realizan reuniones periódicas de coordinación entre el comité de
       salud Municipios/Distritos de los niveles locales y las autoridades Municipios/Distritos
       locales para discutir avances en los operativos de inmunización.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0013
     pregunta: El PAI a nivel provincial/ departamental/ estatal regional supervisa
       la calidad de los servicios de vacunación prestados por otros sectores del Gobierno.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0015
     pregunta: El nivel Provincial/ Departamental/ Estatal cantonal o Municipal/ Distrito
       local ha realizado una evaluación anual de riesgo de Sarampión-Rubéola y polio
       en los últimos 3 años utilizando una metodología alineada con los lineamientos
       de la OPS/OMS.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0016
     pregunta: Los agentes de salud reciben capacitación anualmente para realizar vigilancia
       de las EPV a nivel Provincial/ Departamental/ Estatal regional o Municipal/
       Distrito cantonal y local.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0018
     pregunta: Se realizan búsquedas de vigilancia activa en instituciones y se documentan
       casos probable de PFA y casos sospechosos de sarampión/rubéola a nivel distrital/municipal
       cantonal y local.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0019
     pregunta: Además de las acciones de control de salud pública, el nivel Provincial/
       Departamental/ Estatal regional o Municipal/ Distrito local han establecido
       medidas de respuesta rápida para la investigación y caracterización de casos
       y/o brotes de EPV en los últimos 3 años.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0022
     pregunta: Se ha desarrollado, implementado y monitoreado un plan presupuestario
       anual descentralizado a nivel provincial/ departamental/estatal regional
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0023
     pregunta: Se ha desarrollado, implementado, y monitoreado un plan presupuestario
       anual descentralizado y es monitoreado a nivel municipal/distrital local.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0024
     pregunta: Si el PAI está descentralizado, el nivel municipal/distrital local tiene
       un proceso de planificación y seguimiento para liberar fondos y adquirir suministros
@@ -436,12 +492,14 @@ preguntas:
       equipo, comunicación, viajes, fondos/recursos de envío para el procesamiento
       de muestras, gastos operativos, supervisión y mantenimiento).
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0025
     pregunta: El gobierno, tanto a nivel Provincial/ Departamental/ Estatal regional
       como a nivel Municipal/ Distrito local, proporciona fondos para la implementación
       de diferentes componentes del PAI (con excepción de la adquisición de vacunas
       y recursos humanos permanentes)
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0027
     pregunta: 'El PAI cuenta con un equipo de soporte técnico calificado que cubre
       todos los puestos a nivel Provincial/ Departamental/Estatal regional para todos
@@ -449,39 +507,46 @@ preguntas:
       Cadena de Frío 4. Sistemas de Información 5. Seguridad de las vacunas 6. Evaluación
       de riesgo 7. Comunicación social.'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0028
     pregunta: El nivel Municipal/Distrito local cuenta con el número requerido de
       personal técnico y de apoyo para realizar todas las funciones del PAI que se
       enumeran en su organigrama.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0029
     pregunta: Si existe un plan nacional de capacitación anual, el nivel Provincial/
       Departamental/ Estatal regional recibió capacitación sobre todos los componentes
       del PAI del nivel nacional durante el año en curso.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0030
     pregunta: El PAI Provincial/Departamental/Estatal regional cuenta con un programa
       de capacitación sobre todos los componentes del PAI para el nivel distrital
       regional y local, el cual ha sido implementado en todos los Municipios/ Distritos
       niveles regionales y niveles locales.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0031
     pregunta: Existe un plan de supervisión a nivel Provincial/Departamental/Estatal
       regional para monitorear las actividades del PAI a nivel Municipal/Distrito
       regional y local, que incluye calendarios de actividades, lineamientos, plantillas
       para informes.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0032
     pregunta: El nivel Provincial /Departamental/ Estatal regional ha realizado visitas
       de supervisión de apoyo del programa de vacunación de rutina a nivel Municipal/Distrito
       local y local en los últimos 12 meses, brindando retroalimentación y recomendaciones
       prácticas.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0033
     pregunta: El nivel Provincial/Departamental/Estatal regional o cantonal realiza
       un análisis periódico de la cobertura vacunal y la vigilancia de las EPV, y
       toma decisiones en respuesta a situaciones de emergencia.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0034
     pregunta: |-
       El nivel Provincial/ Departamental/ Estatal regional o cantonal cuenta con una sala de situación que incluye los siguientes apartados de información actualizada a la fecha:
@@ -492,32 +557,38 @@ preguntas:
       5.-Identificación de áreas prioritarias.
       6.- Planes de respuesta y seguimiento.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0035
     pregunta: El nivel Provincial/Departamental/Estatal regional o cantonal cuenta
       con un análisis de poblaciones no vacunadas o subvacunadas, actualizado en los
       últimos 12 meses.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0036
     pregunta: La recepción de vacunas ha sido postergada por el nivel Nacional /Departamental/Estatal
       en los últimos 12 meses por falta de espacio (capacidad) para almacenar todas
       las vacunas, esto incluye stock de reserva (emergencia, campañas u otros). (revisar
       niveles de la cadena frío del país)
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0041
     pregunta: Hay suficientes cajas frías y paquetes de refrigerantes precalificados
       para satisfacer la demanda de envíos de vacunas a nivel Provincial/Departamental/Estatal
       nacional/regional, Municipal/Distrito, áreas de salud y EBAIS.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0044
     pregunta: Los niveles Provincial/ Departamental/Estatal regional y Municipal/Distrito
       cantonal/áreas de salud no han reportado desabasto de vacunas y/o jeringas en
       los últimos 12 meses.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0045
     pregunta: 'El nivel provincial/departamental/estatal regional tiene suficientes
       reservas de estabilización para los próximos 3 a 6 meses. Esto debe incluir:
       1. Vacunas, jeringas y suministros 2. Almacenamiento en seco 3. Cadena de frío.'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0049
     pregunta: 'Durante los últimos 12 meses se realizaron reuniones de evaluación
       y seguimiento del PAI Provincial/ Departamental/ Estatal. Las reuniones incluyeron:
@@ -527,22 +598,26 @@ preguntas:
       indicadores de vigilancia de EPV. 4. Establecimiento y seguimiento del compromiso
       a nivel provincial y local.'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0051
     pregunta: En los últimos 12 meses, el nivel Provincial/Departamental/Estatal regional
       realizó jornadas de orientación y sensibilización a nivel Municipal/Distrito
       cantonal y local sobre los objetivos, metas, estrategias e importancia de cada
       uno de los componentes del PAI.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0053
     pregunta: El nivel provincial/departamental/estatal regional y los trabajadores
       de la salud conocen los procedimientos de respuesta a la crisis para informar
       sobre la seguridad de las vacunas al público.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0055
     pregunta: El PAI Provincial/Departamental/Estatal regional cuenta con un programa
       de capacitación sobre los procedimientos y herramientas para el monitoreo de
       errores programáticos a nivel Municipal/Distrito cantonal y local.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0059
     pregunta: |-
       El sector privado/sociedad civil (con y sin fines de lucro) ofrece servicios de vacunación e incluye los siguientes elementos:
@@ -551,25 +626,30 @@ preguntas:
       3. - reportar datos sobre las dosis administradas al PAI o vacunas comparables
       4.- El PAI proporciona vacunas de el calendario nacional
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0061
     pregunta: El nivel Municipal/Distrito cantonal/área de salud ha identificado grupos
       de población vulnerables dentro de su territorio y ha planificado recursos y
       servicios de vacunación para ellos.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0062
     pregunta: La política de viales multidosis abiertos recomendada por la OPS/OMS
       está disponible y se aplica a nivel municipal/distrital cantonal/área de salud
       y local/EBAIS.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0063
     pregunta: El nivel Municipal/Distrito cantonal/área de salud realizó visitas de
       supervisión de apoyo al nivel local/EBAIS en los últimos 12 meses.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0064
     pregunta: Se implementó un plan de monitoreo rápido de vacunación (RVM) a nivel
       municipal/distrital cantonal/área de salud y local/EBAIS para el programa de
       vacunación de rutina en los últimos 12 meses.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0065
     pregunta: |-
       El PAI provincial/departamental/estatal regional utiliza datos de inmunización para:
@@ -578,6 +658,7 @@ preguntas:
       3. -Identificar zonas donde viven personas con dosis cero y subvacunadas.
       4. - Triangular con otras fuentes de datos para identificar áreas donde viven personas con dosis cero y personas insuficientemente vacunadas; indicadores de desempeño deficientes para las operaciones de vigilancia; baja proporción de atención prenatal (ANC), baja proporción de asistencia calificada en el parto (SBA) y parto institucional, etc.)
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0066
     pregunta: 'Existe una estrategia a nivel Provincial/Departamental/Estatal regional
       para identificar personas de alto riesgo que no están vacunadas o subvacunadas
@@ -586,24 +667,28 @@ preguntas:
       embarazadas - trabajadores de la salud - personas con comorbilidades - personas
       inmunocomprometidas.'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: L-0001
     pregunta: |-
       El establecimiento de salud EBAIS cuenta con un manual de normas técnicas del PAI que ha sido actualizado en los últimos 5 años.
 
       (Solicitar se presente el manual de normas técnicas del PAI actualizado)
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: L-0002
     pregunta: |-
       El centro de salud EBAIS utiliza datos de denominador actualizados para las poblaciones objetivo en su área de influencia, con estratificación por grupo de edad.
 
       (Solicitar se presenten los datos de denominadores actualizados de su área de influencia)
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: L-0003
     pregunta: |-
       El centro de salud utiliza un microplan actualizado para las actividades de vacunación de rutina basado en las últimas orientaciones a nivel provincial/estatal/departamental regional.
 
       (Solicitar se presente el microplan actualizado)
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: L-0004
     pregunta: |-
       El centro de salud EBAIS identificó grupos de población prioritarios en su área de influencia y desarrolló una estrategia para ofrecerles servicios de vacunación:
@@ -613,42 +698,5 @@ preguntas:
 
       (Solicitar se presenten los datos de grupos de población prioritarios de su área de influencia)
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
 preguntas_nuevas: []
-glosario:
-  - id: T-001
-    termino: Programa Ampliado de Inmunización (PAI)
-    definicion: El Programa Ampliado de Inmunización (PAI) tiene como objetivo fortalecer
-      los programas, el suministro y la entrega de vacunas, y garantizar el acceso
-      universal a todas las vacunas relevantes para todas las poblaciones a lo largo
-      del ciclo de vida. Las preguntas referidas al "PAI nacional" deben interpretarse
-      en relación con el conjunto de instituciones responsables de las funciones nacionales
-      de inmunización en Costa Rica, sin que ello implique una estructura administrativa
-      única.
-    fuente: 'OMS: Programa Esencial de Inmunizaciónhttps://www.who.int/teams/immunization-vaccines-and-biologicals/essential-programme-on-immunization'
-  - id: T-002
-    termino: Inmunización de rutina Vacunación de rutina conforme al esquema oficial
-    definicion: 'La vacunación de rutina es una de las tres estrategias para ofrecer
-      vacunas del PAI a lo largo de la vida: 1. Inmunización de rutina (que se realiza
-      todos los días del año para ofrecer todas las vacunas del calendario nacional;
-      2. Vacunación intensiva (campañas intensivas, en un corto período de tiempo
-      con un objetivo específico y alta movilización de recursos y población) 3. Vacunación
-      emergente (contra brotes)'
-    fuente: 'Curso de Gestión de la Organización Panamericana de la Salud para la
-      gestión efectiva del Programa Ampliado de Inmunizaciones (PAI). Módulo V: Programación
-      de actividades de inmunización. Washington, DC: OPS, © 2006.'
-  - id: T-003
-    termino: Vacunación durante el ciclo de vida Vacunación a lo largo del curso de
-      vida
-    definicion: Inmunizaciones recomendadas para enfermedades prevenibles mediante
-      vacunación integradas de manera efectiva en los servicios de salud esenciales
-      durante todo el ciclo de vida de personas de todas las edades (desde la niñez,
-      la adolescencia, la edad adulta, durante el embarazo y en la vejez).
-    fuente: Organización Mundial de la Salud, Agenda de Inmunización 2030 (AI2030)
-      https://www.who.int/docs/default-source/immunization/strategy/ia2030/ia2030-document---spanish.pdf
-  - id: T-012
-    termino: Diseminación Difusión de información
-    definicion: Distribuir información a un público objetivo, por ejemplo, equipos
-      de salud y personal de diferentes niveles de gestión a través de comunicación
-      en persona, correos electrónicos, llamadas, cartas, etc.
-    fuente: Definición desarrollada para efectos de la metodología de monitoreo del
-      PAI OPS
