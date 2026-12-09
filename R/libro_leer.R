@@ -7,8 +7,9 @@
 #'
 #' The reader stops only when the structure makes reading impossible: a
 #' missing fixed sheet, a header label out of place, or table columns that do
-#' not match the layout. Checks of the content against the definition (texts,
-#' IDs, dropdown values, required reasons) belong to the upload validator.
+#' not match the layout. [validar_carga()] checks the content against the
+#' approved definition, and [consolidar_respuestas()] runs that check before
+#' merging.
 #'
 #' Each question gives one answer row, answered or not, with the content of
 #' its adaptation row. Wording prepared in the adaptation is already there
@@ -16,11 +17,15 @@
 #' On local sheets, blank facility blocks without answers are skipped.
 #'
 #' @param archivo Path to the workbook.
+#' @param con_bitacora Include `bitacora`, the rows of Registro de cargas.
+#'   [generar_libro_respuestas()] needs it to pre-fill a workbook from this
+#'   list. The default leaves it out.
 #' @return List with `metadatos` (named list), `territorios`, `respuestas`
 #'   (one row per question and territory, columns as in the data dictionary)
-#'   and `preguntas_nuevas` (filled rows only).
+#'   and `preguntas_nuevas` (filled rows only). With `con_bitacora = TRUE`,
+#'   also `bitacora`.
 #' @export
-leer_libro_respuestas <- function(archivo) {
+leer_libro_respuestas <- function(archivo, con_bitacora = FALSE) {
   if (!file.exists(archivo)) detener("No se encuentra el libro: ", archivo)
   lay <- layout_libro()
   wb <- openxlsx2::wb_load(archivo)
@@ -48,8 +53,15 @@ leer_libro_respuestas <- function(archivo) {
   respuestas <- lapply(hojas_t, function(h) leer_hoja_territorio(wb, h, lay, metadatos))
   respuestas <- do.call(rbind, c(list(respuestas_vacias(lay)), respuestas))
   rownames(respuestas) <- NULL
-  list(metadatos = metadatos, territorios = territorios,
-       respuestas = tibble::as_tibble(respuestas), preguntas_nuevas = preguntas_nuevas)
+  salida <- list(metadatos = metadatos, territorios = territorios,
+                 respuestas = tibble::as_tibble(respuestas), preguntas_nuevas = preguntas_nuevas)
+  if (isTRUE(con_bitacora)) {
+    lr <- lay$registro_cargas
+    hoja_r <- lay$hojas_fijas$registro_cargas
+    salida$bitacora <- leer_tabla_libro(matriz_celdas(leer_celdas(wb, hoja_r)), lr$fila_encabezado,
+                                        tabla_layout(lr$columnas), hoja_r)
+  }
+  salida
 }
 
 #' Value of one cell of a text matrix
@@ -224,6 +236,7 @@ leer_hoja_territorio <- function(wb, hoja, lay, metadatos) {
       salida[[ultima]]$pregunta_adaptada <- celda(m, r, col("pregunta"))
       for (k in 1:5) salida[[ultima]][[paste0("nivel_", k, "_adaptado")]] <- celda(m, r, col(paste0("nivel_", k)))
       salida[[ultima]]$motivo_adaptacion <- celda(m, r, col("motivo"))
+      salida[[ultima]]$estado_adaptacion <- celda(m, r, col("estado_adaptacion"))
     }
   }
   if (!length(salida)) return(respuestas_vacias(lay))
@@ -240,7 +253,7 @@ leer_hoja_territorio <- function(wb, hoja, lay, metadatos) {
   if (nivel == "local") {
     datos_resp <- c("puntaje_texto", "estado", "motivo", "desafio_pai", "desafio_ms", "desafio_otros_sectores",
                     "desafio_ops", "recomendaciones", "comentarios", "evidencia_respaldo", "pregunta_adaptada",
-                    paste0("nivel_", 1:5, "_adaptado"), "motivo_adaptacion", "operacion")
+                    paste0("nivel_", 1:5, "_adaptado"), "motivo_adaptacion", "estado_adaptacion", "operacion")
     bloque <- vapply(salida, function(v) v$bloque, integer(1))
     vacia <- !nzchar(d$codigo_territorio) & rowSums(d[datos_resp] != "") == 0
     sin_datos <- tapply(vacia, bloque, all)

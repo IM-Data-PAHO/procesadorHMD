@@ -46,6 +46,71 @@ leer_catalogo <- function(archivo) {
   def
 }
 
+#' Read the country adaptations from a catalog
+#'
+#' Inverse of the adaptation sheets written by [generar_catalogo()]. The gray
+#' adaptation id is ignored and computed again from the questions, the new
+#' questions and the territories. The glossary is part of the result, so
+#' [escribir_adaptacion()] with `con_glosario = TRUE` can write both files.
+#'
+#' @param archivo Path to a catalog `.xlsx` that has the adaptation sheets.
+#' @return List of `hmd_adaptacion` objects, one per row of
+#'   "Adaptaciones registradas".
+#' @export
+leer_adaptaciones_catalogo <- function(archivo) {
+  if (!file.exists(archivo)) detener("No se encuentra el catálogo: ", archivo)
+  wb <- openxlsx2::wb_load(archivo)
+  hojas <- openxlsx2::wb_get_sheet_names(wb)
+  reg <- leer_hoja_tabla(wb, hojas, formato_tabla("adaptaciones"))
+  preg <- canonizar_estado_catalogo(leer_hoja_tabla(wb, hojas, formato_tabla("adaptaciones_preguntas")), "Adaptaciones - preguntas")
+  nuevas <- canonizar_estado_catalogo(leer_hoja_tabla(wb, hojas, formato_tabla("adaptaciones_nuevas")), "Adaptaciones - nuevas")
+  glos <- canonizar_estado_catalogo(leer_hoja_tabla(wb, hojas, formato_tabla("adaptaciones_glosario")), "Adaptaciones - glosario")
+  tr <- leer_hoja_tabla(wb, hojas, formato_tabla("adaptaciones_territorios"))
+  paises_hojas <- unique(c(preg$pais, nuevas$pais, glos$pais, tr$pais))
+  paises_hojas <- paises_hojas[nzchar(paises_hojas)]
+  faltan <- setdiff(paises_hojas, reg$pais)
+  if (length(faltan)) {
+    detener("Hay filas de adaptación para ", paste(faltan, collapse = ", "),
+            " y «Adaptaciones registradas» no tiene ese país.")
+  }
+  lapply(seq_len(nrow(reg)), function(i) {
+    pais <- reg$pais[i]
+    tomar <- function(df, campos) {
+      sub <- df[df$pais == pais, campos, drop = FALSE]
+      rownames(sub) <- NULL
+      tabla_adaptacion(sub, campos)
+    }
+    a <- nueva_adaptacion(
+      pais = pais, nombre_pais = reg$nombre_pais[i], version_base = reg$version_base[i],
+      territorios = tomar(tr, c("nivel", "codigo", "nombre", "tipo", "codigo_superior")),
+      preguntas = tomar(preg, CAMPOS_ADAPTACION_PREGUNTA),
+      preguntas_nuevas = tomar(nuevas, CAMPOS_ADAPTACION_NUEVA),
+      glosario = tomar(glos, CAMPOS_ADAPTACION_GLOSARIO)
+    )
+    a$id <- id_adaptacion(a)
+    a
+  })
+}
+
+#' Replace the catalog's status labels with the canonical values
+#'
+#' @param df Table read from an adaptation sheet.
+#' @param hoja Sheet name, for the message.
+#' @return `df` with `estado` as `propuesta`, `aprobada`, `rechazada` or `""`.
+#' @keywords internal
+#' @noRd
+canonizar_estado_catalogo <- function(df, hoja) {
+  if (!nrow(df) || !"estado" %in% names(df)) return(df)
+  canon <- canon_estado_adaptacion(df$estado)
+  mal <- nzchar(df$estado) & is.na(canon)
+  if (any(mal)) {
+    detener("En la hoja «", hoja, "» hay un estado de adaptación desconocido: «", df$estado[mal][1], "».")
+  }
+  df$estado <- canon
+  df$estado[is.na(df$estado)] <- ""
+  df
+}
+
 #' Read the "Versión" sheet
 #'
 #' Finds each field by its label in the first column and takes the value from

@@ -13,11 +13,26 @@ FILAS_EXTRA_VALIDACION <- 500L
 #' A stored translation whose fingerprint no longer matches the current source
 #' text is shown with the state "desactualizada".
 #'
+#' Country adaptations are written on five shared sheets when `adaptaciones`
+#' is not empty. "Adaptaciones registradas" has one row per country. The other
+#' four hold the changed questions, the new questions, the glossary and the
+#' territories, with a País column the authors filter on. The status dropdown
+#' is Propuesta, Aprobada or Rechazada. The adaptation id is gray: it is
+#' computed when the adaptation file is written, and it is ignored when the
+#' catalog is read.
+#'
+#' An adaptation produced by [extraer_adaptacion()] is refused. Save it, read
+#' it back with [leer_adaptacion()] so the country's glossary file is reunited,
+#' and pass that object. Otherwise the catalog would be built without the
+#' glossary the authors already have.
+#'
 #' @param def An `hmd_definicion` object.
 #' @param archivo Destination `.xlsx` path.
+#' @param adaptaciones List of `hmd_adaptacion` objects, one per country.
+#'   Empty by default, which writes a catalog of the tool version only.
 #' @return `archivo`, invisibly.
 #' @export
-generar_catalogo <- function(def, archivo) {
+generar_catalogo <- function(def, archivo, adaptaciones = list()) {
   stopifnot(inherits(def, "hmd_definicion"))
   fuente <- idioma_fuente(def)
   wb <- openxlsx2::wb_workbook(creator = "procesadorHMD")
@@ -56,6 +71,7 @@ generar_catalogo <- function(def, archivo) {
   hoja_tabla(wb, formato_tabla("registro_ids"), def$registro_ids,
              listas = list(estado = paste0('"', paste(ESTADOS_ID, collapse = ","), '"')))
   hoja_tabla(wb, formato_tabla("notas_version"), def$notas_version)
+  if (length(adaptaciones)) hojas_adaptaciones(wb, adaptaciones)
 
   dir.create(dirname(archivo), recursive = TRUE, showWarnings = FALSE)
   wb$save(archivo)
@@ -227,6 +243,61 @@ altos_fila <- function(columnas, anchos) {
   pmin(409, 13 * do.call(pmax, c(lineas, 1)) + 2)
 }
 
+#' Write the five shared adaptation sheets
+#'
+#' @param wb Workbook being built.
+#' @param adaptaciones List of `hmd_adaptacion` objects.
+#' @keywords internal
+#' @noRd
+hojas_adaptaciones <- function(wb, adaptaciones) {
+  for (a in adaptaciones) {
+    if (!inherits(a, "hmd_adaptacion")) detener("adaptaciones tiene que ser una lista de adaptaciones.")
+    if (isTRUE(attr(a, "sin_glosario"))) {
+      detener("La adaptación de ", a$pais, " salió de un libro de respuestas y no trae glosario. ",
+              "Guárdela con escribir_adaptacion(), léala con leer_adaptacion() para reunir el glosario del país, ",
+              "y pase esa adaptación a generar_catalogo().")
+    }
+  }
+  paises <- vapply(adaptaciones, function(a) a$pais, character(1))
+  repetidos <- unique(paises[duplicated(paises) & nzchar(paises)])
+  if (length(repetidos)) detener("Hay dos adaptaciones del país ", repetidos[1], ".")
+  etiqueta <- function(df) {
+    df <- as.data.frame(df, stringsAsFactors = FALSE)
+    if (!nrow(df) || !"estado" %in% names(df)) return(df)
+    df$estado <- etiqueta_estado_adaptacion(df$estado)
+    df$estado[is.na(df$estado)] <- ""
+    df
+  }
+  unir <- function(campo, campos) {
+    partes <- lapply(adaptaciones, function(a) {
+      df <- etiqueta(a[[campo]])
+      df$pais <- rep(a$pais, nrow(df))
+      df[c("pais", campos)]
+    })
+    do.call(rbind, partes)
+  }
+  reg <- data.frame(
+    pais = paises,
+    nombre_pais = vapply(adaptaciones, function(a) a$nombre_pais, character(1)),
+    version_base = vapply(adaptaciones, function(a) a$version_base, character(1)),
+    id = vapply(adaptaciones, id_adaptacion, character(1)),
+    stringsAsFactors = FALSE
+  )
+  lista_estado <- paste0('"', paste(unname(ETIQUETAS_ESTADO_ADAPTACION), collapse = ","), '"')
+  lista_nivel <- paste0('"', paste(c("subnacional", "local"), collapse = ","), '"')
+  hoja_tabla(wb, formato_tabla("adaptaciones"), reg)
+  hoja_tabla(wb, formato_tabla("adaptaciones_preguntas"), unir("preguntas", CAMPOS_ADAPTACION_PREGUNTA),
+             listas = list(estado = lista_estado))
+  hoja_tabla(wb, formato_tabla("adaptaciones_nuevas"), unir("preguntas_nuevas", CAMPOS_ADAPTACION_NUEVA),
+             listas = list(estado = lista_estado))
+  hoja_tabla(wb, formato_tabla("adaptaciones_glosario"), unir("glosario", CAMPOS_ADAPTACION_GLOSARIO),
+             listas = list(estado = lista_estado))
+  hoja_tabla(wb, formato_tabla("adaptaciones_territorios"),
+             unir("territorios", c("nivel", "codigo", "nombre", "tipo", "codigo_superior")),
+             listas = list(nivel = lista_nivel))
+  invisible(wb)
+}
+
 #' Write the "Léame" sheet
 #'
 #' Instructions for authors: what each sheet holds, which columns are computed,
@@ -251,9 +322,13 @@ hoja_leame <- function(wb, def) {
     "Traducción y Glosario por idioma: una fila por texto o término de origen. Escriba la traducción y cambie el estado (pendiente, borrador, revisada).",
     "Registro de IDs: todos los IDs emitidos. Un ID nunca se reutiliza; las preguntas eliminadas quedan como «retirado».",
     "Notas de versión: los cambios respecto de la versión anterior.",
+    "Adaptaciones registradas: una fila por país, con el nombre y la versión de la herramienta. El ID de adaptación es gris: se calcula al guardar el archivo y no se edita.",
+    "Adaptaciones - preguntas, nuevas, glosario y territorios: el contenido de cada país. Filtre por la columna País. El estado es Propuesta, Aprobada o Rechazada.",
+    "Una entrada Rechazada impide generar el libro de respuestas de ese país. Acuerde la redacción con el equipo del país y déjela en Aprobada o Propuesta.",
+    "El glosario del país se edita solo en «Adaptaciones - glosario». Un Monitoreo no propone cambios de glosario, y reemplazar la adaptación no los borra.",
     "",
     "Reglas",
-    "No cambie los IDs ni los códigos existentes. Para agregar una pregunta, agregue una fila con el ID vacío; el equipo técnico le asignará uno.",
+    "No cambie los IDs ni los códigos existentes. Para agregar una pregunta, agregue una fila con el ID vacío. procesar_catalogo() le asigna el siguiente ID de ese nivel y escribe el mapeo contra la versión anterior.",
     "Las columnas grises se calculan al generar el catálogo y se ignoran al leerlo.",
     "Para resaltar parte de un texto, use negrita de Excel. No escriba asteriscos.",
     "«Orden» define la posición de la pregunta dentro de su nivel. «No visible» es el número que verán los equipos en los libros de respuestas.",

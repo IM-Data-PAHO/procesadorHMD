@@ -4,12 +4,15 @@
 \alias{generar_catalogo}
 \title{Generate the catalog workbook from a definition}
 \usage{
-generar_catalogo(def, archivo)
+generar_catalogo(def, archivo, adaptaciones = list())
 }
 \arguments{
 \item{def}{An \code{hmd_definicion} object.}
 
 \item{archivo}{Destination \code{.xlsx} path.}
+
+\item{adaptaciones}{List of \code{hmd_adaptacion} objects, one per country.
+Empty by default, which writes a catalog of the tool version only.}
 }
 \value{
 \code{archivo}, invisibly.
@@ -25,4 +28,17 @@ text sheet and a glossary sheet, with one row per source text or term.
 \details{
 A stored translation whose fingerprint no longer matches the current source
 text is shown with the state "desactualizada".
+
+Country adaptations are written on five shared sheets when \code{adaptaciones}
+is not empty. "Adaptaciones registradas" has one row per country. The other
+four hold the changed questions, the new questions, the glossary and the
+territories, with a País column the authors filter on. The status dropdown
+is Propuesta, Aprobada or Rechazada. The adaptation id is gray: it is
+computed when the adaptation file is written, and it is ignored when the
+catalog is read.
+
+An adaptation produced by \code{\link[=extraer_adaptacion]{extraer_adaptacion()}} is refused. Save it, read
+it back with \code{\link[=leer_adaptacion]{leer_adaptacion()}} so the country's glossary file is reunited,
+and pass that object. Otherwise the catalog would be built without the
+glossary the authors already have.
 }

@@ -16,6 +16,8 @@ navbar:
         href: articles/es/definiciones_es.html
       - text: Adaptaciones de país
         href: articles/es/adaptaciones_es.html
+      - text: Consolidación de respuestas
+        href: articles/es/consolidacion_es.html
       - text: -------
       - text: English
       - text: Answer workbook layout reference
@@ -24,6 +26,8 @@ navbar:
         href: articles/en/definiciones_en.html
       - text: Country adaptations
         href: articles/en/adaptaciones_en.html
+      - text: Consolidating answers
+        href: articles/en/consolidacion_en.html
 
 reference:
   - title: File formats
@@ -46,10 +50,11 @@ reference:
       - print.hmd_definicion
 
   - title: Catalog
-    desc: The Excel catalog used to review and edit a version.
+    desc: The Excel catalog used to review and edit a version, and the country adaptations the authors review in it.
     contents:
       - generar_catalogo
       - leer_catalogo
+      - leer_adaptaciones_catalogo
 
   - title: Answer workbooks and country adaptations
     desc: The workbooks Monitoreo teams fill in, and the country adaptations they are generated from.
@@ -58,10 +63,12 @@ reference:
       - validar_adaptacion
       - leer_adaptacion
       - escribir_adaptacion
+      - extraer_adaptacion
       - leer_adaptacion_v3
       - generar_libro_respuestas
       - generar_libros_respuestas
       - leer_libro_respuestas
+      - consolidar_respuestas
 
   - title: V3 conversion
     desc: One-time conversion of the V3 workbook.

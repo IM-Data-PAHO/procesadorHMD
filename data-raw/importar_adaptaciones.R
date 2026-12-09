@@ -39,7 +39,10 @@ dir.create("salidas", showWarnings = FALSE)
 adaptaciones <- lapply(paises, function(p) {
   id <- paste0(p$pais, "-v4-", substr(digest::digest(p$archivo, file = TRUE), 1, 6))
   a <- leer_adaptacion_v3(p$archivo, base, def, mapeo, id = id, pais = p$pais, nombre_pais = p$nombre)
-  escribir_adaptacion(a, file.path("adaptaciones", paste0(p$pais, ".yaml")))
+  ruta <- file.path("adaptaciones", paste0(p$pais, ".yaml"))
+  # con_glosario writes the companion file. The id in the file is computed from the content.
+  escribir_adaptacion(a, ruta, con_glosario = nrow(a$glosario) > 0)
+  a <- leer_adaptacion(ruta)
   informe <- attr(a, "informe")
   for (parte in names(informe)) {
     escribir_csv(informe[[parte]], file.path("salidas", paste0("informe-adaptacion-", p$pais, "-", parte, ".csv")))

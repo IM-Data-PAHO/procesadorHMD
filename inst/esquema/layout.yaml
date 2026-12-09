@@ -10,12 +10,14 @@ hojas_fijas:
   preguntas_nuevas: Preguntas nuevas
   glosario: Glosario
   registro_cargas: Registro de cargas
+  conflictos: Conflictos
 
 listas:
   puntaje: ["0 - No aplicable", "1 - Inicial", "2 - Gestionado", "3 - Definido",
             "4 - Gestionado cuantitativamente", "5 - Optimizado"]
   estado: ["1 - Incluida", "2 - Excluida"]
-  operacion: ["1 - Sobrescribir", "2 - Borrar"]
+  operacion: ["1 - Sobrescribir", "2 - Limpiar fila"]
+  estado_adaptacion: ["Propuesta", "Aprobada", "Rechazada"]
   riesgo: ["1 - Alto", "2 - Medio", "3 - Bajo"]
   nivel_territorio: [subnacional, local]
 
@@ -234,10 +236,11 @@ territorio:
       etiqueta: Evidencia de respaldo
       ancho: 28
       llena: equipo
-    - campo: estado_revision
-      etiqueta: Estado de revisión
-      ancho: 13
+    - campo: estado_adaptacion
+      etiqueta: Estado de adaptación
+      ancho: 18
       llena: generador
+      lista: estado_adaptacion
     - campo: ultima_modificacion
       etiqueta: Última modificación
       ancho: 16
@@ -301,6 +304,9 @@ preguntas_nuevas:
     - campo: puntaje
       etiqueta: Puntaje
       ancho: 22
+    - campo: estado_adaptacion
+      etiqueta: Estado de adaptación
+      ancho: 18
 
 glosario:
   fila_encabezado: 1
@@ -346,6 +352,34 @@ registro_cargas:
       etiqueta: ID de consolidación
       ancho: 24
 
+conflictos:
+  fila_encabezado: 1
+  columnas:
+    - campo: codigo_territorio
+      etiqueta: Código de territorio
+      ancho: 22
+    - campo: nombre_territorio
+      etiqueta: Territorio
+      ancho: 28
+    - campo: id_pregunta
+      etiqueta: ID pregunta
+      ancho: 14
+    - campo: campo
+      etiqueta: Campo
+      ancho: 22
+    - campo: valor_conservado
+      etiqueta: Valor conservado
+      ancho: 36
+    - campo: valor_intentado
+      etiqueta: Valor intentado
+      ancho: 36
+    - campo: editor
+      etiqueta: Editor
+      ancho: 24
+    - campo: cuando
+      etiqueta: Cuándo
+      ancho: 20
+
 respuestas:
   columnas: [id_monitoreo, pais, version, id_adaptacion, hoja, nivel, codigo_territorio,
              nombre_territorio, codigo_superior, tipo_territorio, riesgo, fecha_aplicacion,
@@ -353,4 +387,4 @@ respuestas:
              desafio_ms, desafio_otros_sectores, desafio_ops, recomendaciones, comentarios,
              evidencia_respaldo, pregunta_adaptada, nivel_1_adaptado, nivel_2_adaptado,
              nivel_3_adaptado, nivel_4_adaptado, nivel_5_adaptado, motivo_adaptacion,
-             operacion, ultima_modificacion, editor_fila, fila]
+             estado_adaptacion, operacion, ultima_modificacion, editor_fila, fila]

@@ -206,6 +206,8 @@ leer_adaptacion_v3 <- function(archivo, archivo_base, def, mapeo, id = "", pais 
   base_v3 <- normalizar_v3(leer_v3(archivo_base))
   preg <- cambios_preguntas_v3(pais_v3$filas, base_v3$filas, def$preguntas, mapeo)
   glos <- cambios_glosario_v3(pais_v3$glosario, base_v3$glosario, def$glosario, pais)
+  if (nrow(preg$preguntas)) preg$preguntas$estado <- "aprobada"
+  if (nrow(glos$glosario)) glos$glosario$estado <- "aprobada"
   adaptacion <- nueva_adaptacion(
     id = id, pais = pais, nombre_pais = nombre_pais, version_base = def$version$id,
     territorios = territorios, preguntas = preg$preguntas, glosario = glos$glosario)

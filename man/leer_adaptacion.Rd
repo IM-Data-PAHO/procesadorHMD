@@ -10,8 +10,10 @@ leer_adaptacion(archivo)
 \item{archivo}{Path to the YAML file.}
 }
 \value{
-An \code{hmd_adaptacion} object.
+An \code{hmd_adaptacion} object. Its \code{id} is the one stored in the file.
 }
 \description{
-Read an adaptation written by \code{\link[=escribir_adaptacion]{escribir_adaptacion()}}
+The glossary is read from \verb{<name>-glosario.yaml} in the same folder when
+that file exists. Otherwise the glossary inside the adaptation file is
+used, which is how files written before the glossary was split still read.
 }

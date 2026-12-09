@@ -31,7 +31,7 @@ Each version of the tool is a folder of YAML files: `definiciones/`. It is the o
 
 - `leer_definiciones()` reads the folder and `escribir_definiciones()` writes it.
 - `validar_definiciones()` checks that the content is consistent.
-- `generar_catalogo()` and `leer_catalogo()` show the same content in Excel for review and editing.
+- `generar_catalogo()` and `leer_catalogo()` show the same content in Excel for review and editing. With a list of adaptations, the catalog adds the sheets where the authors review each country's adaptations. That path is in the adaptations article.
 
 The tool is written in Spanish, so field values such as states and types are Spanish words.
 
@@ -265,6 +265,8 @@ CSV files that link the IDs of this version to an older or external format, one 
 ```
 
 Links between V4 versions do not go here: they go through `reemplaza_a` and the ID registry, which do not depend on any particular version.
+
+When the authors return an edited catalog, `procesar_catalogo()` compares its questions with the previous version. A row with an empty ID is a new question and receives the next ID of its level; retired IDs are not reused. A question that was present and is gone becomes `retirado` in the registry. The result includes the map (`igual`, `nueva`, `retirada` and `reemplaza`) and, when asked, writes it to a CSV. That CSV is not stored in `mapeos/`.
 
 # Validation rules
 

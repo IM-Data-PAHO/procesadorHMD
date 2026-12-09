@@ -21,7 +21,7 @@ test_that("la plantilla genérica tiene las hojas fijas y 5 bloques locales en b
   wb <- openxlsx2::wb_load(f)
   expect_equal(unname(openxlsx2::wb_get_sheet_names(wb)),
                c("Instrucciones", "Metadatos", "Nacional", "Subnacional - plantilla", "Local - plantilla",
-                 "Preguntas nuevas", "Glosario", "Registro de cargas"))
+                 "Preguntas nuevas", "Glosario", "Registro de cargas", "Conflictos"))
   lay <- procesadorHMD:::layout_libro()
   m <- celdas_hoja(wb, "Local - plantilla")
   etiqueta <- procesadorHMD:::tabla_layout(lay$territorio$establecimiento)$etiqueta[1]
@@ -41,7 +41,7 @@ test_that("con una lista de territorios hay una hoja por unidad y bloques por es
   wb <- openxlsx2::wb_load(f)
   expect_equal(unname(openxlsx2::wb_get_sheet_names(wb)),
                c("Instrucciones", "Metadatos", "Nacional", "Subnacional TST-01", "Subnacional TST-02",
-                 "Local TST-01", "Local TST-02", "Preguntas nuevas", "Glosario", "Registro de cargas"))
+                 "Local TST-01", "Local TST-02", "Preguntas nuevas", "Glosario", "Registro de cargas", "Conflictos"))
   lay <- procesadorHMD:::layout_libro()
   etiqueta <- procesadorHMD:::tabla_layout(lay$territorio$establecimiento)$etiqueta[1]
   bloques <- function(hoja) {
@@ -73,6 +73,27 @@ test_that("un libro llenado se lee con respuestas, adaptaciones y bloques libres
 test_that("un libro llenado y guardado en Excel se lee igual", {
   fx <- testthat::test_path("fixtures", "libro_generado_excel.xlsx")
   skip_if_not(file.exists(fx), "Falta el fixture guardado en Excel")
+  # The saved fixture predates the Conflictos sheet and the renamed status
+  # column. Patch a temporary copy so the reader can open it.
+  wb <- openxlsx2::wb_load(fx)
+  if (!"Conflictos" %in% openxlsx2::wb_get_sheet_names(wb)) wb$add_worksheet("Conflictos")
+  for (hoja in openxlsx2::wb_get_sheet_names(wb)) {
+    datos <- as.matrix(openxlsx2::wb_to_df(wb, sheet = hoja, col_names = FALSE))
+    pos <- which(datos == "Estado de revisión", arr.ind = TRUE)
+    for (i in seq_len(nrow(pos))) {
+      wb$add_data(hoja, "Estado de adaptación", dims = openxlsx2::wb_dims(pos[i, "row"], pos[i, "col"]),
+                  col_names = FALSE)
+    }
+  }
+  if ("Preguntas nuevas" %in% openxlsx2::wb_get_sheet_names(wb)) {
+    datos <- as.matrix(openxlsx2::wb_to_df(wb, sheet = "Preguntas nuevas", col_names = FALSE))
+    if (!any(datos[3, ] == "Estado de adaptación", na.rm = TRUE)) {
+      j <- max(which(nzchar(datos[3, ]))) + 1L
+      wb$add_data("Preguntas nuevas", "Estado de adaptación", dims = openxlsx2::wb_dims(3, j), col_names = FALSE)
+    }
+  }
+  fx <- withr::local_tempfile(fileext = ".xlsx")
+  wb$save(fx)
   comprobar_libro_llenado(leer_libro_respuestas(fx))
 })
 

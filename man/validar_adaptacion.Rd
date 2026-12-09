@@ -25,6 +25,8 @@ carry some adapted text, and give a reason.
 \item A new question must have a provisional ID that is not in the registry, a
 level, a text and five descriptors. National and subnational questions
 must name a component of the base version.
+\item Every question, new question and glossary row must have \code{estado}
+\code{propuesta}, \code{aprobada} or \code{rechazada}.
 \item A glossary row must have an ID and a term, once only. An ID of the base
 glossary is a substitution and must carry a new term or a new definition.
 Any other ID is a new term and must carry a definition, and its term must

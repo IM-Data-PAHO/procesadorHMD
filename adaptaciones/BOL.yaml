@@ -1,6 +1,6 @@
 # Written by procesadorHMD::escribir_adaptacion(); comments added by hand are lost when it runs again.
-# Reference: ?procesadorHMD::leer_adaptacion_v3
-id: BOL-v4-7ed573
+# The glossary lives in the companion file <name>-glosario.yaml. Reference: ?procesadorHMD::escribir_adaptacion
+id: BOL-v4-adap-180582
 pais: BOL
 nombre_pais: Bolivia
 version_base: HMD-PAI-v4.0
@@ -25,10 +25,12 @@ preguntas:
       u otros órganos gubernamentales sobre los resultados alcanzados en el PAI **más
       de una vez al año.**'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0004
     nivel_2: El PAI **está involucrado** en el proceso de toma de decisiones para
       el programa de vacunación de rutina, **pero no de manera sistemática.**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0008
     pregunta: |-
       Excluyendo la vacuna COVID-19, el país introdujo al menos 1 vacuna en los últimos 5 años o amplió la población objetivo al menos una vez en los últimos 5 años de acuerdo con los siguientes criterios:
@@ -36,6 +38,7 @@ preguntas:
       2. - El PAI recopiló pruebas y analizó datos sobre la seguridad y eficacia/efectividad de la vacuna
       3.- Se realizaron estudios de viabilidad operativa y financiera antes de tomar la decisión
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0009
     nivel_4: 'El PAI nacional utiliza datos de población para estimar el denominador
       de la población objetivo, específicamente: -**censo oficial - tasas de cobertura
@@ -49,6 +52,7 @@ preguntas:
       departamental y con otras autoridades fuera del Ministerio de Salud y Deportes
       (por ejemplo, oficina nacional de estadísticas)**'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0012
     pregunta: |-
       El nivel nacional realiza un análisis de situación del PAI que incluye las siguientes características:
@@ -57,11 +61,13 @@ preguntas:
       3.- El análisis incorpora datos de los niveles Departamental y Municipal
       4.- El análisis incluye datos de todos los antígenos del programa de vacunación de rutina.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0014
     nivel_2: Los SOP y directrices **están siendo desarrollados/ actualizados** a
       nivel nacional para desarrollar microplanes de vacunación de rutina a nivel
       local.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0016
     pregunta: |-
       La vacunación COVID-19 se encuentra integrada al PAI nacional en los siguientes aspectos:
@@ -74,6 +80,7 @@ preguntas:
       7. sistema de información,
       8. comunicación social
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0019
     pregunta: 'El organigrama del PAI incluye todas las áreas que realizan funciones
       de gestión: (A) Planificación (B) Vigilancia epidemiológica (C) Recursos humanos
@@ -91,6 +98,7 @@ preguntas:
     nivel_5: '**El organigrama del PAI incluye todas las áreas** que realizan funciones
       de gestión y está **plenamente implementado.**'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0020
     pregunta: 'Dentro del Ministerio de Salud y Deportes existe un comité técnico
       nacional que: - Mantiene mecanismos de comunicación y coordinación entre las
@@ -99,6 +107,7 @@ preguntas:
       - Se ha reunido al menos una vez en los últimos 12 meses - Tiene un calendario
       de trabajo para el año en curso'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0021
     pregunta: |-
       El país cuenta con Grupos Asesores Técnicos Nacionales de Inmunización (NITAG) (CNI) con:
@@ -114,6 +123,7 @@ preguntas:
     nivel_5: El país cuenta con una NITAG (CNI) que cumple con los **5 de los criterios**
       y apoyan la toma de decisiones referentes a inmunización
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0022
     pregunta: |-
       El NITAG (CNI) cuenta con el apoyo de:
@@ -128,6 +138,7 @@ preguntas:
     nivel_4: El país cuenta con un NITAG (CNI) que **cumple con 4 de los 5 criterios**
     nivel_5: El país cuenta con un NITAG (CNI) que **cumple con los 5 criterios**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0024
     pregunta: Durante los últimos 12 meses, organizaciones ajenas al Ministerio de
       Salud y Deportes participaron en operativos de vacunación para llegar a grupos
@@ -152,6 +163,7 @@ preguntas:
       en operaciones de vacunación para llegar a grupos prioritarios de alto riesgo
       y poblaciones vulnerables, **con implementación completa e intercambio de datos.**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0027
     pregunta: |-
       Las pautas de vigilancia de enfermedades prevenibles por vacunación (EPV) han sido:
@@ -160,6 +172,7 @@ preguntas:
       3.- Evaluadas a nivel departamental
       4.- Informadas al menos trimestralmente
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0040
     pregunta: Los Equipos de Respuesta Rápida (ERR) nacionales, departamentales y
       municipales recibieron capacitación en los últimos 3 años y están disponibles
@@ -173,6 +186,7 @@ preguntas:
       tres años** para hacer frente a los brotes de sarampión, rubéola, polio y otras
       EPV.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0041
     nivel_3: El país **tiene un formulario de vigilancia específico** para el sarampión
       con todas las variables, **pero sólo está disponible en papel en los establecimientos
@@ -181,6 +195,7 @@ preguntas:
       con todas las variables, pero **solo está disponible en papel en los establecimientos
       de salud y se consolida online a nivel departamentales y municipales**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0045
     nivel_1: El Ministerio de Salud y Deportes **no incluye ninguna necesidad de financiación
       para el PAI nacional** en su solicitud de presupuesto general al Ministerio
@@ -198,11 +213,13 @@ preguntas:
       inmunización y **esta petición está incluida en la solicitud de presupuesto
       general presentada al Ministerio de Hacienda.**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0046
     nivel_5: Actualmente, **hay financiación completa y está disponible** para adquirir
       dosis e insumos para vacunación contra la COVID-19 así como para financiar operaciones
       de vacunación contra el COVID-19 **durante los próximos 12 meses.**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0053
     pregunta: En los últimos 12 meses se han realizado capacitaciones a nivel Departamental
       sobre la administración de las vacunas del programa regular, incluidas las vacunas
@@ -223,21 +240,25 @@ preguntas:
       la administración de las vacunas del programa regular, incluidas las vacunas
       COVID-19 durante los últimos 12 meses.'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0054
     pregunta: Existe un plan de supervisión a nivel nacional para monitorear las actividades
       del PAI a nivel Departamental, que incluye calendarios de actividades, lineamientos
       y plantillas para informes.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0055
     pregunta: El nivel nacional ha realizado visitas de supervisión de apoyo del programa
       de vacunación de rutina, incluyendo operaciones de vacunación COVID-19, a nivel
       departamental en los últimos 12 meses, brindando retroalimentación y recomendaciones
       prácticas.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0058
     nivel_4: El diagnóstico fue **llevado a cabo en su totalidad hasta el nivel departamental**
       y se actualiza anualmente.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0065
     pregunta: 'Se actualizó el inventario de la cadena de frío en todos los niveles
       para el presente año (todos los niveles: Nacional, Departamental,Municipal y
@@ -245,11 +266,13 @@ preguntas:
     nivel_4: El inventario está disponible y se mantiene actualizado, pero **sólo
       hasta el nivel Departamental**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0066
     pregunta: 'Existe un plan financiado de mantenimiento y reposición de equipos
       para el año en curso para todos los niveles. (todos los niveles: Nacional, Departamental,Municipal
       y Local).'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0067
     pregunta: |-
       Para las vacunas que requieren almacenamiento a temperatura ultrabaja (UBT), el país:
@@ -258,6 +281,7 @@ preguntas:
       3.- Existe un manual o reglamento para los procedimientos de traslado y almacenamiento
       4.- Existe capacidad de almacenamiento a nivel Departamental.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0069
     pregunta: |-
       Existe un proceso para distribuir vacunas y suministros desde el nivel nacional a todos los niveles y cumple con los siguientes criterios:
@@ -269,6 +293,7 @@ preguntas:
       7. El centro de atención primaria tiene refrigerador(es) con temperatura entre +2°C y 8°C
       8. Las vacunas se transportan a los sitios de sesión en transportadores de vacunas con una temperatura entre +2°C y 8°C.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0071
     pregunta: |-
       Se utiliza tecnología avanzada o de última generación para el monitoreo de la cadena de frío, que incluye:
@@ -277,6 +302,7 @@ preguntas:
       3. - Inventario de equipos
       4. - Análisis de brechas de equipos de apoyo.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0074
     pregunta: |-
       Existen procedimientos documentados para programar la demanda anual de vacunas, jeringas e insumos en el PAI Variables críticas:
@@ -286,6 +312,7 @@ preguntas:
       - Cantidad de dosis requeridas (Dosis totales, desperdicio tasa y factor de desperdicio) - Stock actual y stock requerido
       - Programa de compra y entrega programado
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0076
     pregunta: |-
       Las siguientes funciones básicas de la (Autoridad Reguladora Nacional -ANR) Agencia Estatal de Medicamentos y Tecnologías en Salud (AGEMED),que se enumeran a continuación se cumplen actualmente en relación con el PAI:
@@ -295,6 +322,7 @@ preguntas:
       4. Inspección periódica de fabricantes y distribuidores si se encuentran en el país
       5. Control sobre promoción y publicidad 6. Vigilancia poscomercialización
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0078
     pregunta: |-
       Existen procedimientos documentados emitidos por la (Autoridad Reguladora Nacional ARN) Agencia Estatal de Medicamentos y Tecnologías en Salud (AGEMED), y actualmente vigentes para la liberación de lotes de vacunas en el país. Pasos para la liberación de lotes:
@@ -305,6 +333,7 @@ preguntas:
       - Comprobar que el etiquetado, embalaje y prospecto se ajustan a las condiciones especificadas en el Registro.
       - Recibir y examinar el certificado de autorización NRA del fabricante).
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0079
     pregunta: |-
       Durante los últimos 12 meses se realizaron reuniones nacionales de evaluación y seguimiento del PAI. Las reuniones incluyeron:
@@ -313,6 +342,7 @@ preguntas:
       3. Tasas de cobertura de vacunación y desempeño de los indicadores de vigilancia de EPV.
       4. Establecimiento y seguimiento del compromiso nacional y regional
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0083
     pregunta: |-
       El Ministerio de Salud y Deportes tiene acuerdos* de colaboración formales con universidades, centros de investigación o sociedades científicas para apoyar al PAI en el análisis de datos y el desarrollo de investigación en torno a vacunas o a vigilancia de enfermedades inmunoprevenibles.
@@ -332,23 +362,27 @@ preguntas:
       centros de investigación o sociedades científicas, **de manera sistemática apoyadas
       por acuerdos formales.**'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0084
     nivel_3: El PAI ha sometido a evaluaciones algunos de sus procesos en los últimos
       5 años**, se ha realizado un informe de la evaluación, pero no se ha realizado
       un plan de mejora.**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0089
     pregunta: |-
       El Ministerio de Salud y Deportes ha implementado un plan de comunicación en los últimos 12 meses para promover y educar a la población sobre la inmunización (excluyendo COVID-19) que incluye las siguientes:
       1.-Actividades de comunicación (por ejemplo, radio, televisión, periódicos, redes sociales)
       2.- Comunicaciones locales/actividades de participación comunitaria (comunicación en aldeas o vecindarios, grupos comunitarios, grupos religiosos, organizaciones educativas, organismos profesionales médicos).
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0090
     pregunta: |-
       El Ministerio de Salud y Deportes ha implementado un plan de comunicación en los últimos 12 meses para promover y educar a la población sobre la inmunización contra el COVID-19 que incluye lo siguiente
       1. actividades de comunicación (p. ej., radio, televisión, periódicos, redes sociales)
       2. comunicaciones locales /actividades de participación comunitaria (comunicación en la aldea o vecindario, grupos comunitarios, grupos religiosos, organizaciones educativas, organismos profesionales médicos)
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0091
     pregunta: 'El Ministerio de salud y Deportes dispone de un plan de escucha social
       y análisis en relación a las vacunas para gestionar la desinformación y noticias
@@ -367,6 +401,7 @@ preguntas:
       y partir del análisis de los datos recogidos se ha desarrollado un protocolo
       de respuesta para reponder a crisis de comunicación causadas por la desinformación
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0092
     pregunta: |-
       El Ministerio de Salud y Deportes dispone de un sitio web actualizado, con información precisa, y basados en evidencias, sobre vacunas:
@@ -376,11 +411,13 @@ preguntas:
 
       Y Una sección específica sobre cómo gestionar la desinformación entorno a las vacunas (sección de preguntas frecuentes (FAQ) y/ o respuestas a mitos sobre vacunas)
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0100
     pregunta: Se implementa un plan nacional de capacitación para la vigilancia de
       ESAVI para el personal de salud en todos los niveles del sistema (es decir,
       Nacional, Departamental y Municipal).
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: N-0105
     pregunta: |-
       En el país se aplica la política actualizada de viales multidosis recomendada por la OPS/OMS.
@@ -393,11 +430,13 @@ preguntas:
       Precaución:
       No lo use si el tapón del vial se ha sumergido en el agua derretida de las compresas frías. No deje agujas insertadas en el tapón del vial. No precargue las jeringas con la vacuna.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0001
     pregunta: El nivel Departamental monitorea la implementación del Plan de Acción
       anual del PAI, que establece objetivos y metas para el año en curso. Hay informes
       mensuales, trimestrales o semestrales que brindan evidencia de la implementación.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0002
     pregunta: El PAI Departamental utiliza múltiples fuentes de datos de población
       en su análisis para establecer una mejor estimación del denominador anual de
@@ -423,6 +462,7 @@ preguntas:
       nivel municipal y con otras autoridades fuera del Ministerio de Salud (por ejemplo,
       oficina nacional de estadísticas).**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0003
     pregunta: Los Municipios compilan una lista de las comunidades en su área de responsabilidad
       y mapean los sitios de vacunación.
@@ -437,6 +477,7 @@ preguntas:
     nivel_5: '**Más del 90%** de Municipios compilan una lista de las comunidades
       en su área de responsabilidad y mapean los sitios de vacunación.'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0005
     pregunta: El nivel Departamental cuenta con al menos una copia de un manual del
       PAI que haya sido actualizado en los últimos cinco años.
@@ -452,6 +493,7 @@ preguntas:
       PAI actualizado, lo ha difundido a nivel Municipal, **ha implementado sus contenidos,
       y existen evidencias de su uso.**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0006
     pregunta: Los Municipios cuentan con un microplan actualizado para la operación
       de la vacunación de rutina que incluye metas, actividades y cronogramas.
@@ -470,6 +512,7 @@ preguntas:
     nivel_5: '**Más del 90%** de Municipios cuentan con un microplan actualizado para
       la operación de la vacunación de rutina que incluye metas, actividades y cronogramas.'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0009
     pregunta: Se realizan reuniones periódicas de coordinación entre el comité de
       salud Municipal y las autoridades Municipales para discutir avances en los operativos
@@ -489,6 +532,7 @@ preguntas:
       autoridades Municipales con agenda y objetivos específicos, **se lleva a cabo
       periódicamente, genera puntos de acción de seguimiento y estos puntos se implementan**'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0013
     pregunta: El PAI a nivel departamental supervisa la calidad de los servicios de
       vacunación prestados por otros sectores del Gobierno.
@@ -497,11 +541,13 @@ preguntas:
     nivel_5: El PAI a nivel Departamental **supervisa periódicamente la calidad de
       los servicios de vacunación** realizados por otros sectores del Gobierno.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0015
     pregunta: El nivel Departamental o Municipal ha realizado una evaluación anual
       de riesgo de Sarampión-Rubéola y polio en los últimos 3 años utilizando una
       metodología alineada con los lineamientos de la OPS/OMS.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0016
     nivel_2: Menos del 25% de los agentes de salud están capacitados. en la vigilancia
       de las EPV a nivel Departamental, Municipal y local.
@@ -513,6 +559,7 @@ preguntas:
       de las EPV a nivel Departamental y Municipal y local, **y es monitoreada la
       capacitación**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0018
     pregunta: Se realizan búsquedas de vigilancia activa en instituciones y se documentan
       casos probable de PFA y casos sospechosos de sarampión/rubéola a nivel municipal
@@ -520,6 +567,7 @@ preguntas:
     nivel_5: El pais tiene **vigilancia activa de EPV realizada de forma rutinaria**
       búsquedas a nivel Municipal local, **y los ha documentado sistemáticamente.**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0019
     pregunta: Además de las acciones de control de salud pública, el nivel Departamental
       - Municipal. Se han establecido medidas de respuesta rápida para la investigación
@@ -527,6 +575,7 @@ preguntas:
     nivel_1: El nivel Departamental - Municipal **no ha informado ningún brote de
       EPV en los últimos tres años (no aplica si no hubo brotes en los últimos 3 años).**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0020
     nivel_2: '**La persona no recuerda la definición de caso de sarampión/rubéola**
       a pesar d que **han sido entrenados en ello.**'
@@ -538,12 +587,14 @@ preguntas:
       sarampión/rubéola, **es capaz de recitarlo correctamente** y **lo ha aplicado
       para notificar un caso sospechoso en su Municipio dentro de los últimos 12 meses.**'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0022
     pregunta: Se ha desarrollado, implementado y monitoreado un plan presupuestario
       anual descentralizado a nivel departamental.
     nivel_1: Un plan presupuestario anual **no ha sido desarrollado** a nivel Departamental.
     nivel_2: Un plan presupuestario anual **está en desarrollo** a nivel Departamental
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0023
     pregunta: Se ha desarrollado, implementado, y monitoreado un plan presupuestario
       anual descentralizado y es monitoreado a nivel municipal
@@ -556,6 +607,7 @@ preguntas:
     nivel_5: Un plan anual se ha **desarrollado**, **implementado y monitoreado a
       nivel municipal.**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0024
     nivel_1: El nivel municipal **no tiene un proceso de planificación y seguimiento**
       para liberar fondos y adquirir suministros del PAI durante el año fiscal en
@@ -573,6 +625,7 @@ preguntas:
       y seguimiento** para liberar fondos y adquirir suministros del PAI durante el
       año fiscal en curso.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0025
     nivel_2: '**El gobierno** del nivel Departamental y el del nivel Municipal/, **proporcionan
       financiamiento para la implementación del PAI, pero no toma en cuenta los requisitos
@@ -588,6 +641,7 @@ preguntas:
       financiamiento para la implementación de los diferentes componentes del PAI,
       y el financiamiento se implementa periódicamente para todos los componentes.**'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0026
     nivel_2: Durante los últimos 12 meses, **ha habido un sistema** que garantiza
       la distribución y recepción de fondos, **pero se ha retrasado el traspaso del
@@ -600,6 +654,7 @@ preguntas:
       la distribución y recepción de fondos, **pero la transferencia se ha retrasado
       del nivel Municipal al nivel local.**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0027
     pregunta: |-
       El PAI cuenta con un equipo de soporte técnico calificado que cubre todos los puestos a nivel Departamental para todos los componentes del PAI:
@@ -621,6 +676,7 @@ preguntas:
     nivel_5: El PAI tiene **No tiene déficit de recursos humanos en ningún componente**
       a nivel Departamental.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0028
     pregunta: El nivel Municipal cuenta con el número requerido de personal técnico
       y de apoyo para realizar todas las funciones del PAI que se enumeran en su organigrama.
@@ -640,6 +696,7 @@ preguntas:
       técnico y de apoyo para realizar todas las funciones del PAI que se enumeran
       en su organigrama.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0029
     nivel_1: El nivel Departamental **no ha recibido ninguna** capacitación sobre
       los componentes del PAI este año.
@@ -654,6 +711,7 @@ preguntas:
       sobre los componentes del PAI planeadas hasta la fecha, se ha monitoreado su
       implementación y se ha brindado retroalimentación a nivel nacional.**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0030
     pregunta: El PAI Departamental cuenta con un programa de capacitación sobre todos
       los componentes del PAI para el nivel distrital y local, el cual ha sido implementado
@@ -669,6 +727,7 @@ preguntas:
       para el PAI, **ha sido completamente implementado** en todos los niveles municipales
       y locales, y es monitoreado.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0031
     pregunta: Existe un plan de supervisión a nivel Departamental para monitorear
       las actividades del PAI a nivel Municipal y local, que incluye calendarios de
@@ -683,6 +742,7 @@ preguntas:
     nivel_5: El plan Departamental e supervisión de apoyo está **totalmente implementado**
       a nivel Municipal y local, y **la implementación es monitoreada.**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0032
     pregunta: El nivel Departamental ha realizado visitas de supervisión de apoyo
       del programa de vacunación de rutina a nivel Municipal y local en los últimos
@@ -690,6 +750,7 @@ preguntas:
     nivel_1: El nivel Departamental **no realizó ninguna visita de supervisión de
       apoyo** a nivel Municipal/Distrito en los últimos 12 meses.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0033
     pregunta: El nivel Departamental realiza un análisis periódico de la cobertura
       vacunal y la vigilancia de las EPV, y toma decisiones en respuesta a situaciones
@@ -710,6 +771,7 @@ preguntas:
       de vacunación y la vigilancia de las EPV, y toma decisiones oportunas en respuesta
       a posibles lagunas o situaciones de emergencia.**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0034
     pregunta: |-
       El nivel Departamental cuenta con una sala de situación que incluye los siguientes apartados de información actualizada a la fecha:
@@ -729,6 +791,7 @@ preguntas:
     nivel_5: El nivel Departamental, d**ispone de una sala de situación con las 6
       secciones de información actualizada.**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0035
     pregunta: El nivel Departamental cuenta con un análisis de poblaciones no vacunadas
       o subvacunadas, actualizado en los últimos 12 meses.
@@ -746,11 +809,13 @@ preguntas:
       e **Identificaron población no vacunada o insuficientemente vacunada en todas
       las áreas y han desarrollado planes de acción para abordar esto.**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0036
     pregunta: La recepción de vacunas ha sido postergada por el nivel Departamental
       en los últimos 12 meses por falta de espacio (capacidad) para almacenar todas
       las vacunas, esto incluye stock de reserva (emergencia, campañas u otros).
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0041
     pregunta: Hay suficientes cajas frías y paquetes de refrigerantes precalificados
       para satisfacer la demanda de envíos de vacunas a nivel Departamental, Municipal
@@ -764,15 +829,18 @@ preguntas:
     nivel_4: '**Hay suficientes cajas frías y paquetes refrigerantes precalificados**
       para satisfacer la demanda de envíos de vacunas **en el Nivel municipal y local.**'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0044
     pregunta: Los niveles Departamental y Municipal no han reportado desabasto de
       vacunas y/o jeringas en los últimos 12 meses.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0045
     pregunta: 'El nivel departamental tiene suficientes reservas de estabilización
       para los próximos 3 a 6 meses. Esto debe incluir: 1. Vacunas, jeringas y suministros
       2. Almacenamiento en seco 3. Cadena de frío.'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0049
     pregunta: 'Durante los últimos 12 meses se realizaron reuniones de evaluación
       y seguimiento del PAI Departamental. Las reuniones incluyeron: 1. Participación
@@ -789,11 +857,13 @@ preguntas:
     nivel_5: Se realizó al menos una reunión de evaluación y seguimiento del PAI Departamental,
       e **Incluía los 4 elementos.**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0051
     pregunta: En los últimos 12 meses, el nivel Departamental realizó jornadas de
       orientación y sensibilización a nivel Municipal/Distrito y local sobre los objetivos,
       metas, estrategias e importancia de cada uno de los componentes del PAI.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0053
     pregunta: El nivel departamental y los trabajadores de la salud conocen los procedimientos
       de respuesta a la crisis para informar sobre la seguridad de las vacunas al
@@ -813,6 +883,7 @@ preguntas:
       la seguridad de las vacunas al público, a nivel departamental y **los trabajadores
       de la salud los conocen, han sido capacitados y los están poniendo en práctica.**'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0054
     pregunta: El PAI Departamental cuenta con un plan sistemático de capacitación
       sobre los procedimientos y herramientas para notificar e investigar casos de
@@ -828,6 +899,7 @@ preguntas:
       la notificación e investigación de ESAVI.**se implementa parcialmente a nivel
       municipal y local.**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0055
     pregunta: El PAI Departamental cuenta con un programa de capacitación sobre los
       procedimientos y herramientas para el monitoreo de errores programáticos a nivel
@@ -846,16 +918,19 @@ preguntas:
       para informar errores programáticos **está plenamente implementado** en los
       niveles municipal y local, **y está siendo monitoreado.**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0056
     pregunta: Se encuentran disponibles y se han implementado directrices técnicas
       para definir los límites geográficos a nivel local para la prestación de servicios
       de atención primaria de salud, incluida la vacunación.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0057
     pregunta: Existen lineamientos técnicos para realizar actividades de microplanificación
       para las actividades de vacunación de rutina. Estas directrices fueron actualizadas
       en los últimos 5 años
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0061
     pregunta: El nivel Municipal ha identificado grupos de población vulnerables dentro
       de su territorio y ha planificado recursos y servicios de vacunación para ellos.
@@ -871,6 +946,7 @@ preguntas:
       dentro de su territorio, ha planificado recursos de vacunación para ellos de
       acuerdo a un plan programado. **Los resultados de estas actividades son monitoreados.**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0062
     pregunta: La política de viales multidosis abiertos recomendada por la OPS/OMS
       está disponible y se aplica a nivel municipal y local.
@@ -885,6 +961,7 @@ preguntas:
       y hay reportes de que el cumplimiento es eficiente. (se puede verificar a través
       de informes de supervisión)**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0063
     pregunta: El nivel Municipal realizó visitas de supervisión de apoyo al nivel
       local en los últimos 12 meses.
@@ -904,6 +981,7 @@ preguntas:
       todas las visitas planificadas** en los últimos 12 meses. **Se proporcionaron
       e implementaron recomendaciones, y son monitoreadas**'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0064
     pregunta: Se implementó un plan de monitoreo rápido de vacunación (RVM) a nivel
       municipal y local para el programa de vacunación de rutina en los últimos 12
@@ -920,6 +998,7 @@ preguntas:
       programa de vacunación rutinaria **ha sido adaptado** por el nivel Municipal
       y local, se ha difundido, **se ha aplicado plenamente y se está monitoreando.**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0065
     pregunta: |-
       El PAI departamental utiliza datos de inmunización para:
@@ -937,6 +1016,7 @@ preguntas:
     nivel_5: El PAI Departamental utiliza datos de vacunación **para completar las
       4 actividades.**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: S-0066
     pregunta: 'Existe una estrategia a nivel Departamental para identificar personas
       de alto riesgo que no están vacunadas o subvacunadas contra el COVID-19, influenza
@@ -966,10 +1046,12 @@ preguntas:
       riesgo. **Todos los establecimientos de salud han recibido documentos de directrices
       actualizados. y están siendo implementados y monitoreados por el centro de salud.**'
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: L-0002
     nivel_2: El centro de salud **está compilando los datos del denominador** para
       las poblaciones objetivo en su zona de influencia.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: L-0003
     pregunta: |-
       El centro de salud utiliza un microplan actualizado para las actividades de vacunación de rutina basado en las últimas orientaciones a nivel Departamental.
@@ -986,6 +1068,7 @@ preguntas:
       las últimas directrices del nivel departamental para actividades de vacunación
       de rutina y se monitorea su implementación.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: L-0005
     pregunta: |-
       El nivel municipal ha realizado visitas de supervisión de apoyo del programa de vacunación de rutina al establecimiento de salud en los últimos 12 meses, proporcionando comentarios y recomendaciones prácticas.
@@ -994,6 +1077,7 @@ preguntas:
     nivel_1: El nivel municipal **no realizó ninguna visita de supervisión de apoyo**
       al centro de salud en los últimos 12 meses.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: L-0006
     nivel_4: El personal sanitario **ha sido entrenado** en la definición oficial
       de caso de sarampión/rubéola y **son capaces de recitarlo correctamente**, pero
@@ -1004,6 +1088,7 @@ preguntas:
       **lo han aplicado para notificar un caso sospechoso** en su Municipio dentro
       de los últimos 12 meses.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: L-0007
     nivel_4: El personal de salud **ha sido entrenado** en la definición oficial de
       caso de PFA **y son capaces de recitarlo correctamente**, pero **lo han aplicado
@@ -1012,6 +1097,7 @@ preguntas:
       de caso de PFA, y **son capaces de recitarlo correctamente**, **y lo he aplicado
       para notificar un caso probable** en su Municipio dentro de los últimos 12 meses.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: L-0008
     pregunta: |-
       El establecimiento de salud cuenta el formulario oficial de notificación de casos de sarampión/rubéola y polio del Ministerio de Salud y Deportes
@@ -1029,6 +1115,7 @@ preguntas:
       del caso.** **La información se consolida electrónicamente tanto a nivel Municipal
       como a nivel Departamental** de una manera oportuna.
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
   - id_pregunta: L-0009
     nivel_5: El establecimiento de salud cuenta con procedimientos y herramientas
       para la notificación e investigación de ESAVI. El personal de salud los conoce
@@ -1036,5 +1123,5 @@ preguntas:
       **implementación del procedimiento fue evaluada a nivel Departamental-Municipio
       y el personal recibió retroalimentación sobre la implementación.**
     motivo: Texto distinto del de la V4 en el libro V3 adaptado del país.
+    estado: aprobada
 preguntas_nuevas: []
-glosario: []
