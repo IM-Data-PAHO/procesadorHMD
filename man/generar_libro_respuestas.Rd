@@ -44,6 +44,8 @@ subnational sheet per listed unit, and one local sheet per unit with a
 block for each of its listed facilities plus \code{bloques_libres} blank blocks.
 Without a list (the golden copy template), each level gets one template
 sheet and the local template gets \code{bloques_plantilla} blank blocks.
+\code{adaptacion = NULL} is the only way to write that vanilla workbook. An
+adaptation object has to name \code{version_base}.
 
 Each question row has an adaptation row below it. Questions and
 descriptors keep their bold; the question cell carries a note with the

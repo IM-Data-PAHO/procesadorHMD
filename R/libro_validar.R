@@ -12,7 +12,9 @@ NULL
 #' A territory or a facility that is not on the metadata list is a warning.
 #' Consolidation can add it when the batch agrees. A code used at the wrong
 #' level is an error. The national sheet's code has to be the country in
-#' Metadatos, and there has to be one national sheet.
+#' Metadatos, and there has to be one national sheet. The tool version has to
+#' be present and equal to the definition. A workbook with no country and no
+#' adaptation id is the vanilla workbook, and `adaptacion` has to be `NULL`.
 #'
 #' @param archivo Path to an answer workbook.
 #' @param def The `hmd_definicion` the workbook claims to use.
@@ -34,9 +36,17 @@ validar_carga <- function(archivo, def, adaptacion = NULL, fallar = TRUE) {
   anotar <- function(...) errores <<- c(errores, paste0(...))
   avisar <- function(...) avisos <<- c(avisos, paste0(...))
 
-  if (nzchar(leido$metadatos$version %||% "") && leido$metadatos$version != def$version$id) {
-    anotar("El libro es de la versión «", leido$metadatos$version, "» y la definición aprobada es «",
+  version <- leido$metadatos$version %||% ""
+  if (!nzchar(version)) {
+    anotar("El libro no tiene versión de la herramienta.")
+  } else if (version != def$version$id) {
+    anotar("El libro es de la versión «", version, "» y la definición aprobada es «",
            def$version$id, "».")
+  }
+  vainilla <- !nzchar(leido$metadatos$pais %||% "") && !nzchar(leido$metadatos$id_adaptacion %||% "")
+  if (vainilla && !is.null(adaptacion)) {
+    anotar("Este libro no tiene adaptación. La validación admite adaptacion = NULL solamente.")
+    adaptacion <- NULL
   }
 
   hojas <- setdiff(openxlsx2::wb_get_sheet_names(wb), unlist(lay$hojas_fijas))

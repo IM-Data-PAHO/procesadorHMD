@@ -1,6 +1,8 @@
-test_that("una adaptación vacía pasa y una incoherente enumera sus problemas", {
+test_that("una adaptación sin versión base se rechaza y una incoherente enumera sus problemas", {
   def <- def_ejemplo()
-  expect_silent(validar_adaptacion(nueva_adaptacion(), def))
+  expect_error(validar_adaptacion(nueva_adaptacion(), def), "versión base")
+  f <- withr::local_tempfile(fileext = ".xlsx")
+  expect_error(generar_libro_respuestas(def, f, adaptacion = nueva_adaptacion()), "versión base")
   mala <- nueva_adaptacion(
     version_base = "otra",
     preguntas = data.frame(id_pregunta = c("N-9999", "N-0001"), pregunta = c("Texto", ""), motivo = c("", "")),

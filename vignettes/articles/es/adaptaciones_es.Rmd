@@ -44,7 +44,7 @@ El puntaje no forma parte de la adaptación. El equipo lo anota en la fila de la
 - `id`: identificador de la adaptación, con la forma `CRI-v4-adap-` y seis caracteres. Lo calcula `escribir_adaptacion()` a partir de los territorios, las preguntas, las preguntas nuevas y sus estados. El glosario no entra en el cálculo.
 - `pais`: código de tres letras.
 - `nombre_pais`: nombre del país.
-- `version_base`: id de la versión de la herramienta, por ejemplo `HMD-PAI-v4.0`.
+- `version_base`: id de la versión de la herramienta, por ejemplo `HMD-PAI-v4.0`. Obligatorio, y tiene que ser la definición contra la que se valida la adaptación. El libro sin adaptación es el que se genera con `adaptacion = NULL`, no una adaptación que omite este campo.
 - `territorios`: unidades subnacionales y establecimientos. Las columnas son `nivel`, `codigo`, `nombre`, `tipo` y `codigo_superior`. No tienen estado.
 - `preguntas`: preguntas de la versión base cuyo texto cambió. `id_pregunta` es el id V4. Los campos de texto vacíos significan «sin cambio». `motivo` es obligatorio. `estado` es `propuesta`, `aprobada` o `rechazada`.
 - `preguntas_nuevas`: preguntas que el país agrega. `id` es provisional y no puede existir en el registro de ids. Llevan el mismo `estado`.

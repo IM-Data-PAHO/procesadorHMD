@@ -319,3 +319,12 @@ test_that("simular no escribe y una operación vieja queda en conflicto", {
   conf <- celdas_hoja(openxlsx2::wb_load(out), "Conflictos")
   expect_equal(conf[2, 8], "2026-12-06 18:00:00")
 })
+
+test_that("una versión en blanco detiene la consolidación", {
+  base <- libro_base()
+  poner_meta(base, "version", "")
+  carga <- copia_libro(base)
+  con_editor(carga, "Ana Ruiz")
+  out <- withr::local_tempfile(fileext = ".xlsx")
+  expect_error(consolidar_respuestas(base, carga, out, def = def_ejemplo()), "no tiene versión")
+})

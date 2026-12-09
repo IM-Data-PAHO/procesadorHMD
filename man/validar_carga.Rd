@@ -32,5 +32,7 @@ stopping at the first one.
 A territory or a facility that is not on the metadata list is a warning.
 Consolidation can add it when the batch agrees. A code used at the wrong
 level is an error. The national sheet's code has to be the country in
-Metadatos, and there has to be one national sheet.
+Metadatos, and there has to be one national sheet. The tool version has to
+be present and equal to the definition. A workbook with no country and no
+adaptation id is the vanilla workbook, and \code{adaptacion} has to be \code{NULL}.
 }
