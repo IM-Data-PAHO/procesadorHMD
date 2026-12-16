@@ -15,8 +15,9 @@
 #' country's wording or the original text. A cell that matches the original,
 #' after the country's substitutions, is not an adaptation: the corresponding
 #' field comes back empty. A cell that differs is the adaptation. The score
-#' is read from the same row. On local sheets, blank facility blocks without
-#' answers are skipped. The reference sheets are fixed sheets and are not read.
+#' is read from the same row. On local sheets, a facility block with no code and
+#' no visit answer is skipped. Wording printed from the adaptation is not a
+#' visit answer. The reference sheets are fixed sheets and are not read.
 #'
 #' @param archivo Path to the workbook.
 #' @param def The approved `hmd_definicion`. Each question cell is compared
@@ -298,9 +299,9 @@ leer_hoja_territorio <- function(wb, hoja, lay, metadatos, def, adaptacion) {
   })
   d <- do.call(rbind, filas_df)
   if (nivel == "local") {
-    datos_resp <- c("puntaje_texto", "estado", "motivo_exclusion", "desafio_pai", "desafio_ms", "desafio_otros_sectores",
-                    "desafio_ops", "recomendaciones", "comentarios", "evidencia_respaldo", "pregunta_adaptada",
-                    paste0("nivel_", 1:5, "_adaptado"), "motivo_adaptacion", "estado_adaptacion", "operacion")
+    datos_resp <- c("puntaje_texto", "estado", "motivo_exclusion", "desafio_pai", "desafio_ms",
+                    "desafio_otros_sectores", "desafio_ops", "recomendaciones", "comentarios",
+                    "evidencia_respaldo", "operacion")
     bloque <- vapply(salida, function(v) v$bloque, integer(1))
     vacia <- !nzchar(d$codigo_territorio) & rowSums(d[datos_resp] != "") == 0
     sin_datos <- tapply(vacia, bloque, all)

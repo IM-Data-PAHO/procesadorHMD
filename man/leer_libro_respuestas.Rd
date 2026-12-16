@@ -42,6 +42,7 @@ Each question gives one answer row. The question cell shows either the
 country's wording or the original text. A cell that matches the original,
 after the country's substitutions, is not an adaptation: the corresponding
 field comes back empty. A cell that differs is the adaptation. The score
-is read from the same row. On local sheets, blank facility blocks without
-answers are skipped. The reference sheets are fixed sheets and are not read.
+is read from the same row. On local sheets, a facility block with no code and
+no visit answer is skipped. Wording printed from the adaptation is not a
+visit answer. The reference sheets are fixed sheets and are not read.
 }

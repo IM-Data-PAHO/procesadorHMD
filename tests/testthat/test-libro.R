@@ -158,6 +158,72 @@ test_that("validar_layout señala cada problema con su ubicación", {
   for (e in esperados) expect_true(any(grepl(e, p, fixed = TRUE)), info = e)
 })
 
+adaptacion_local <- function(territorios = NULL) {
+  nueva_adaptacion(
+    id = "TST-v4-prueba", pais = "TST", nombre_pais = "Tierra de Prueba",
+    version_base = "HMD-PAI-prueba", territorios = territorios,
+    preguntas = data.frame(
+      id_pregunta = "L-0001", pregunta = "Redacción del país para el establecimiento.",
+      motivo = "Terminología del país.", estado = "aprobada", stringsAsFactors = FALSE
+    )
+  )
+}
+
+poner_puntaje_local <- function(ruta, hoja, cual, valor) {
+  lay <- procesadorHMD:::layout_libro()
+  cols <- procesadorHMD:::tabla_layout(lay$territorio$columnas)
+  letra <- openxlsx2::int2col(match("puntaje", cols$campo))
+  wb <- openxlsx2::wb_load(ruta)
+  m <- celdas_hoja(wb, hoja)
+  filas <- which(m[, 1] == "L-0001" & m[, 2] == lay$tipos_fila$pregunta)
+  wb$add_data(hoja, valor, dims = paste0(letra, filas[cual]), col_names = FALSE)
+  wb$save(ruta)
+  invisible(ruta)
+}
+
+test_that("la redacción impresa no vuelve respuesta un bloque local sin visita", {
+  a <- adaptacion_local()
+  f <- withr::local_tempfile(fileext = ".xlsx")
+  generar_libro_respuestas(def_ejemplo(), f, adaptacion = a, fecha = as.Date("2026-12-03"))
+  poner_puntaje_local(f, "Local - plantilla", 1, "3 - Definido")
+  l <- leer_libro_respuestas(f, def_ejemplo(), a)
+  loc <- l$respuestas[l$respuestas$nivel == "local", ]
+  expect_equal(nrow(loc), 1)
+  expect_equal(loc$id_pregunta, "L-0001")
+  expect_equal(loc$puntaje_texto, "3 - Definido")
+  expect_equal(loc$pregunta_adaptada, "Redacción del país para el establecimiento.")
+
+  g <- withr::local_tempfile(fileext = ".xlsx")
+  file.copy(f, g, overwrite = TRUE)
+  poner_puntaje_local(g, "Local - plantilla", 2, "1 - Inicial")
+  dos <- leer_libro_respuestas(g, def_ejemplo(), a)
+  expect_equal(sum(dos$respuestas$nivel == "local"), 2)
+  lay <- procesadorHMD:::layout_libro()
+  campos <- procesadorHMD:::tabla_layout(lay$metadatos$campos)
+  fila_editor <- campos$fila[campos$campo == "editor"]
+  wb <- openxlsx2::wb_load(g)
+  wb$add_data("Metadatos", "Ana Pérez", dims = paste0("B", fila_editor), col_names = FALSE)
+  wb$save(g)
+  expect_error(
+    consolidar_respuestas(f, g, withr::local_tempfile(fileext = ".xlsx"), def = def_ejemplo(), adaptacion = a),
+    "repite una pregunta"
+  )
+})
+
+test_that("dos establecimientos con código conservan su respuesta y los bloques libres no", {
+  a <- adaptacion_local(adaptacion_ejemplo()$territorios)
+  f <- withr::local_tempfile(fileext = ".xlsx")
+  generar_libro_respuestas(def_ejemplo(), f, adaptacion = a, fecha = as.Date("2026-12-03"))
+  poner_puntaje_local(f, "Local TST-01", 1, "5 - Optimizado")
+  poner_puntaje_local(f, "Local TST-01", 2, "2 - Gestionado")
+  l <- leer_libro_respuestas(f, def_ejemplo(), a)
+  loc <- l$respuestas[l$respuestas$nivel == "local", ]
+  expect_equal(loc$codigo_territorio, c("TST-01-001", "TST-01-002", "TST-02-001"))
+  respondidas <- loc[nzchar(loc$puntaje_texto), ]
+  expect_equal(respondidas$codigo_territorio, c("TST-01-001", "TST-01-002"))
+  expect_equal(respondidas$pregunta_adaptada, rep("Redacción del país para el establecimiento.", 2))
+})
+
 test_that("el diccionario cubre los campos del layout y no repite campos", {
   dic <- diccionario_datos()
   expect_false(anyDuplicated(dic$campo) > 0)
