@@ -2,7 +2,7 @@
 NULL
 
 CAMPOS_VISITA <- c(
-  "puntaje_texto", "estado", "motivo", "desafio_pai", "desafio_ms",
+  "puntaje_texto", "estado", "motivo_exclusion", "desafio_pai", "desafio_ms",
   "desafio_otros_sectores", "desafio_ops", "recomendaciones", "comentarios",
   "evidencia_respaldo"
 )
@@ -11,7 +11,7 @@ CAMPOS_ADAPTACION_FILA <- c(
 )
 CAMPOS_RESPUESTA_FILA <- c(CAMPOS_VISITA, CAMPOS_ADAPTACION_FILA)
 CAMPOS_VISITA_HOJA <- c(
-  "puntaje", "estado", "motivo", "desafio_pai", "desafio_ms", "desafio_otros_sectores",
+  "puntaje", "estado", "motivo_exclusion", "desafio_pai", "desafio_ms", "desafio_otros_sectores",
   "desafio_ops", "recomendaciones", "comentarios", "evidencia_respaldo",
   "ultima_modificacion", "editor_fila", "operacion"
 )

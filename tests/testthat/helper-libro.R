@@ -30,7 +30,8 @@ comprobar_libro_llenado <- function(l) {
   testthat::expect_equal(n1$codigo_territorio, "TST")
   n2 <- r[r$id_pregunta == "N-0002", ]
   testthat::expect_equal(n2$estado, "excluida")
-  testthat::expect_equal(n2$motivo, "No aplica.")
+  testthat::expect_equal(n2$motivo_exclusion, "No aplica.")
+  testthat::expect_false("motivo" %in% names(r))
   testthat::expect_true(is.na(n2$puntaje))
   testthat::expect_equal(n2$pregunta_adaptada, "")
 
@@ -85,7 +86,7 @@ llenar_libro_prueba <- function(entrada, salida) {
   poner("Nacional", paste0(letra("motivo_adaptacion"), r[1]), "Terminología del país.")
   r <- filas_id("Nacional", "N-0002")
   poner("Nacional", paste0(letra("estado"), r[1]), "2 - Excluida")
-  poner("Nacional", paste0(letra("motivo"), r[1]), "No aplica.")
+  poner("Nacional", paste0(letra("motivo_exclusion"), r[1]), "No aplica.")
 
   hoja_l <- "Local TST-01"
   m <- celdas_hoja(wb, hoja_l)

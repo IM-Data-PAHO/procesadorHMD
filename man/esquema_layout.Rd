@@ -224,12 +224,12 @@ one column must be adaptable.
 
 The table must have exactly these columns, in any order: \code{id_pregunta},
 \code{tipo_fila}, \code{no}, \code{componente}, \code{subcomponente}, \code{pregunta}, \code{nivel_1} to
-\code{nivel_5}, \code{motivo_adaptacion}, \code{puntaje}, \code{estado}, \code{motivo},
+\code{nivel_5}, \code{motivo_adaptacion}, \code{puntaje}, \code{estado}, \code{motivo_exclusion},
 \code{desafio_pai}, \code{desafio_ms}, \code{desafio_otros_sectores}, \code{desafio_ops},
 \code{recomendaciones}, \code{comentarios}, \code{evidencia_sugerida},
 \code{documentos_referencia}, \code{evidencia_respaldo}, \code{estado_adaptacion},
 \code{ultima_modificacion}, \code{editor_fila} and \code{operacion}.
-\code{motivo} is "Motivo de exclusión". \code{motivo_adaptacion} is "Motivo de la
+\code{motivo_exclusion} is "Motivo de exclusión". \code{motivo_adaptacion} is "Motivo de la
 adaptación", unlocked on the question row, empty when the text is the
 original. \code{estado_adaptacion} is "Estado de adaptación" (\code{Propuesta},
 \code{Aprobada}, \code{Rechazada}). The generator and the consolidation write it on

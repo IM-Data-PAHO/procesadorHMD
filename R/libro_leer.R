@@ -72,6 +72,42 @@ leer_libro_respuestas <- function(archivo, def, adaptacion = NULL, con_bitacora 
   salida
 }
 
+#' Read version, adaptation id and EDITOR from a workbook
+#'
+#' Reads only the Metadatos sheet. [leer_libro_respuestas()] still reads the
+#' whole workbook. Positions and labels come from the layout: tool version,
+#' adaptation id and EDITOR. A workbook that has those three cells can be
+#' read here even when its other sheets are missing or unreadable.
+#'
+#' @param archivo Path to the workbook.
+#' @return Named list with `version`, `id_adaptacion` and `editor`. An empty
+#'   cell is `""`.
+#' @export
+leer_libro_respuestas_metadata <- function(archivo) {
+  if (!file.exists(archivo)) detener("No se encuentra el libro: ", archivo)
+  wb <- tryCatch(openxlsx2::wb_load(archivo), error = function(e) detener("No se pudo abrir el libro."))
+  lay <- layout_libro()
+  hoja <- lay$hojas_fijas$metadatos
+  if (!hoja %in% openxlsx2::wb_get_sheet_names(wb)) {
+    detener("Al libro le falta la hoja «", hoja, "».")
+  }
+  mm <- matriz_celdas(leer_celdas(wb, hoja))
+  lm <- lay$metadatos
+  campos <- tabla_layout(lm$campos)
+  pedidas <- c("version", "id_adaptacion", "editor")
+  campos <- campos[match(pedidas, campos$campo), ]
+  valores <- lapply(seq_len(nrow(campos)), function(i) {
+    encontrada <- celda(mm, campos$fila[i], lm$col_etiqueta)
+    if (!identical(encontrada, campos$etiqueta[i])) {
+      detener("La hoja ", hoja, " no tiene la etiqueta «", campos$etiqueta[i],
+              "» en la fila ", campos$fila[i], ".")
+    }
+    celda(mm, campos$fila[i], lm$col_valor)
+  })
+  names(valores) <- campos$campo
+  valores
+}
+
 #' Value of one cell of a text matrix
 #'
 #' @param m Matrix from `matriz_celdas()`.
@@ -229,7 +265,7 @@ leer_hoja_territorio <- function(wb, hoja, lay, metadatos, def, adaptacion) {
     } else if (tipo == tipos$pregunta) {
       v <- actual
       v$id_pregunta <- id
-      for (campo in c("estado", "motivo", "desafio_pai", "desafio_ms", "desafio_otros_sectores", "desafio_ops",
+      for (campo in c("estado", "motivo_exclusion", "desafio_pai", "desafio_ms", "desafio_otros_sectores", "desafio_ops",
                       "recomendaciones", "comentarios", "evidencia_respaldo", "ultima_modificacion",
                       "editor_fila")) {
         v[[campo]] <- celda(m, r, col(campo))
@@ -267,7 +303,7 @@ leer_hoja_territorio <- function(wb, hoja, lay, metadatos, def, adaptacion) {
   })
   d <- do.call(rbind, filas_df)
   if (nivel == "local") {
-    datos_resp <- c("puntaje_texto", "estado", "motivo", "desafio_pai", "desafio_ms", "desafio_otros_sectores",
+    datos_resp <- c("puntaje_texto", "estado", "motivo_exclusion", "desafio_pai", "desafio_ms", "desafio_otros_sectores",
                     "desafio_ops", "recomendaciones", "comentarios", "evidencia_respaldo", "pregunta_adaptada",
                     paste0("nivel_", 1:5, "_adaptado"), "motivo_adaptacion", "estado_adaptacion", "operacion")
     bloque <- vapply(salida, function(v) v$bloque, integer(1))

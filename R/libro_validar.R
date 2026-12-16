@@ -177,10 +177,7 @@ revisar_preguntas_hoja <- function(info, hoja, lay, def, adaptacion, anotar) {
   }
 }
 
-#' Excluida requires a reason
-#'
-#' The adaptation-row reason is checked while walking the sheet, because the
-#' reader does not keep the row number of an empty reason that failed.
+#' Excluida requires an exclusion reason
 #'
 #' @param leido Result of [leer_libro_respuestas()].
 #' @param lay Workbook layout.
@@ -190,11 +187,11 @@ revisar_preguntas_hoja <- function(info, hoja, lay, def, adaptacion, anotar) {
 revisar_razones <- function(leido, lay, anotar) {
   r <- leido$respuestas
   if (!nrow(r)) return()
-  falta <- r$estado == "excluida" & !nzchar(r$motivo)
+  falta <- r$estado == "excluida" & !nzchar(r$motivo_exclusion)
   falta[is.na(falta)] <- FALSE
   for (i in which(falta)) {
     anotar("En la hoja «", r$hoja[i], "», la pregunta ", r$id_pregunta[i],
-           " está excluida y no tiene motivo.")
+           " está excluida y no tiene motivo de exclusión.")
   }
 }
 

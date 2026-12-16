@@ -187,12 +187,12 @@
 #'
 #' The table must have exactly these columns, in any order: `id_pregunta`,
 #' `tipo_fila`, `no`, `componente`, `subcomponente`, `pregunta`, `nivel_1` to
-#' `nivel_5`, `motivo_adaptacion`, `puntaje`, `estado`, `motivo`,
+#' `nivel_5`, `motivo_adaptacion`, `puntaje`, `estado`, `motivo_exclusion`,
 #' `desafio_pai`, `desafio_ms`, `desafio_otros_sectores`, `desafio_ops`,
 #' `recomendaciones`, `comentarios`, `evidencia_sugerida`,
 #' `documentos_referencia`, `evidencia_respaldo`, `estado_adaptacion`,
 #' `ultima_modificacion`, `editor_fila` and `operacion`.
-#' `motivo` is "Motivo de exclusión". `motivo_adaptacion` is "Motivo de la
+#' `motivo_exclusion` is "Motivo de exclusión". `motivo_adaptacion` is "Motivo de la
 #' adaptación", unlocked on the question row, empty when the text is the
 #' original. `estado_adaptacion` is "Estado de adaptación" (`Propuesta`,
 #' `Aprobada`, `Rechazada`). The generator and the consolidation write it on

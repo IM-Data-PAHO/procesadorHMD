@@ -958,7 +958,7 @@ rellenar_libro <- function(wb, lay, def, adaptacion, origen) {
 
   cols <- tabla_layout(lt$columnas)
   col <- function(campo) match(campo, cols$campo)
-  campos_visita <- c("motivo", "desafio_pai", "desafio_ms", "desafio_otros_sectores", "desafio_ops",
+  campos_visita <- c("motivo_exclusion", "desafio_pai", "desafio_ms", "desafio_otros_sectores", "desafio_ops",
                      "recomendaciones", "comentarios", "evidencia_respaldo", "ultima_modificacion", "editor_fila")
   for (i in seq_len(nrow(r))) {
     sitio <- sitios[[i]]

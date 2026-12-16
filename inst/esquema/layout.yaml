@@ -201,7 +201,7 @@ territorio:
       ancho: 13
       llena: equipo
       lista: estado
-    - campo: motivo
+    - campo: motivo_exclusion
       etiqueta: Motivo de exclusión
       ancho: 28
       llena: equipo
@@ -388,7 +388,7 @@ conflictos:
 respuestas:
   columnas: [id_monitoreo, pais, version, id_adaptacion, hoja, nivel, codigo_territorio,
              nombre_territorio, codigo_superior, tipo_territorio, riesgo, fecha_aplicacion,
-             equipo, id_pregunta, puntaje, puntaje_texto, estado, motivo, desafio_pai,
+             equipo, id_pregunta, puntaje, puntaje_texto, estado, motivo_exclusion, desafio_pai,
              desafio_ms, desafio_otros_sectores, desafio_ops, recomendaciones, comentarios,
              evidencia_respaldo, pregunta_adaptada, nivel_1_adaptado, nivel_2_adaptado,
              nivel_3_adaptado, nivel_4_adaptado, nivel_5_adaptado, motivo_adaptacion,

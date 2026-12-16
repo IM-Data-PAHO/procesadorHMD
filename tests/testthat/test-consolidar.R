@@ -45,7 +45,7 @@ test_that("dos cargas que completan celdas distintas se aceptan una vez", {
   con_editor(luis, "Luis Mora")
   poner_nacional(ana, "N-0001", "puntaje", "3 - Definido")
   poner_nacional(luis, "N-0002", "estado", "2 - Excluida")
-  poner_nacional(luis, "N-0002", "motivo", "No aplica.")
+  poner_nacional(luis, "N-0002", "motivo_exclusion", "No aplica.")
   # The same score from both uploads is one new answer, not two.
   poner_nacional(luis, "N-0001", "puntaje", "3 - Definido")
 
@@ -68,7 +68,7 @@ test_that("dos cargas que completan celdas distintas se aceptan una vez", {
   expect_equal(n1$ultima_modificacion, "2026-12-06 15:00:00")
   expect_equal(n1$operacion, "")
   expect_equal(n2$estado, "excluida")
-  expect_equal(n2$motivo, "No aplica.")
+  expect_equal(n2$motivo_exclusion, "No aplica.")
   expect_equal(l$metadatos$editor, "")
   expect_equal(l$metadatos$fecha_base, "2026-12-06 15:00:00")
   expect_equal(l$metadatos$id_consolidacion, r$id_consolidacion)

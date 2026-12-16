@@ -219,7 +219,11 @@ campos:
   - campo: motivo
     tipo: texto
     artefactos: [libro, catalogo, yaml]
-    descripcion: Motivo de exclusión cuando la pregunta está excluida. En las notas de versión y en preguntas nuevas, motivo del cambio.
+    descripcion: Motivo de un cambio de redacción en una pregunta adaptada, de una pregunta nueva, o de una nota de versión.
+  - campo: motivo_exclusion
+    tipo: texto
+    artefactos: [libro, respuestas]
+    descripcion: Motivo de exclusión cuando la pregunta está excluida.
   - campo: desafio_pai
     tipo: texto
     artefactos: [libro, respuestas]
