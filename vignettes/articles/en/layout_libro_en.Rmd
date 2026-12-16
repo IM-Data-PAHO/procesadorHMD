@@ -135,7 +135,7 @@ The file has ten top-level keys, all required. An unknown key is an error, not a
 <details class="params">
 <summary>Keys of hojas_fijas</summary>
 
-- `instrucciones`, `metadatos`, `preguntas_nuevas`, `glosario`, `registro_cargas`, `conflictos`: name of each fixed sheet, at most 31 characters (the Excel limit). Names must be different.
+- `instrucciones`, `metadatos`, `preguntas_nuevas`, `glosario`, `registro_cargas`, `conflictos`, `referencia_nacional`, `referencia_subnacional` and `referencia_local`: name of each fixed sheet, at most 31 characters (the Excel limit). Names must be different. The three reference sheets show the original question texts, locked and in gray. The package does not read them. Every other sheet is read as a territory sheet.
 
 Every sheet that is not one of these is read as a territory sheet.
 
@@ -162,8 +162,7 @@ Values cannot contain commas, because Excel uses them to separate the items of a
 <summary>Keys of tipos_fila</summary>
 
 - `encabezado`: component and subcomponent title rows.
-- `pregunta`: question rows.
-- `adaptacion_vacia` and `adaptacion_con_contenido`: adaptation rows. A formula picks the text depending on whether the row has content, so the AutoFilter can hide empty adaptation rows.
+- `pregunta`: question rows. Each question occupies one row.
 - `establecimiento`: rows of the facility blocks on local sheets.
 
 Texts must be different.
@@ -209,10 +208,10 @@ Applies to every territory sheet.
 - `columnas` (list): columns of the table, each with:
   - `campo`, `etiqueta` and `ancho` (required).
   - `llena` (required): who fills the column. `generador` (gray and locked, written by the package), `equipo` (yellow and editable in question rows) or `autores` (gray and locked, for texts the authors maintain in the definition, such as the suggested evidence). Locked cells are gray; yellow cells are the editable ones.
-  - `adaptable`: `true` makes the cell editable in adaptation rows. At least one column must be adaptable.
+  - `adaptable`: `true` makes the cell editable on the question row. The question, the five descriptors and the adaptation reason use it. At least one column must be adaptable.
   - `lista`: name of a list in `listas`, for a dropdown in question rows. `puntaje`, `estado` and `operacion` must use the list of the same name.
 
-The table must have exactly these columns, in any order: `id_pregunta`, `tipo_fila`, `no`, `componente`, `subcomponente`, `pregunta`, `nivel_1` to `nivel_5`, `puntaje`, `estado`, `motivo`, `desafio_pai`, `desafio_ms`, `desafio_otros_sectores`, `desafio_ops`, `recomendaciones`, `comentarios`, `evidencia_sugerida`, `documentos_referencia`, `evidencia_respaldo`, `estado_adaptacion`, `ultima_modificacion`, `editor_fila` and `operacion`. `estado_adaptacion` is "Estado de adaptación" (Propuesta, Aprobada, Rechazada). The generator and consolidation write it on the adaptation row; the question row leaves it empty. "Preguntas nuevas" has the same column.
+The table must have exactly these columns, in any order: `id_pregunta`, `tipo_fila`, `no`, `componente`, `subcomponente`, `pregunta`, `nivel_1` to `nivel_5`, `motivo_adaptacion`, `puntaje`, `estado`, `motivo`, `desafio_pai`, `desafio_ms`, `desafio_otros_sectores`, `desafio_ops`, `recomendaciones`, `comentarios`, `evidencia_sugerida`, `documentos_referencia`, `evidencia_respaldo`, `estado_adaptacion`, `ultima_modificacion`, `editor_fila` and `operacion`. `motivo` is "Motivo de exclusión". `motivo_adaptacion` is "Motivo de la adaptación" and is empty when the text is the original. `estado_adaptacion` is "Estado de adaptación" (Propuesta, Aprobada, Rechazada). The generator and consolidation write it on the question row. "Preguntas nuevas" has the same column.
 
 </details>
 

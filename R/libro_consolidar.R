@@ -19,8 +19,8 @@ CAMPOS_VISITA_HOJA <- c(
 #' Consolidate filled answer workbooks
 #'
 #' Reads `base` and every workbook in `cargas` with [leer_libro_respuestas()]
-#' and writes one workbook. Hidden rows are read with the rest: a filter that
-#' hides empty adaptation rows does not remove them.
+#' and writes one workbook. Hidden rows are read with the rest: a filter does
+#' not remove them. The reference sheets are not read.
 #'
 #' Every file in the batch has to share `id_monitoreo`, `version` and
 #' `id_adaptacion`. One difference stops the batch before anything is written.
@@ -34,15 +34,17 @@ CAMPOS_VISITA_HOJA <- c(
 #' same new value from several uploads is kept once. A value that differs from
 #' one the base already has is a conflict, and the base value stays, unless the
 #' upload asked to overwrite or to delete. Sobrescribir replaces the answer,
-#' including the adaptation row. Limpiar fila clears it whether or not the
-#' uploaded row still has content. Two uploads that do not
+#' including the adaptation wording. Limpiar fila clears it whether or not the
+#' uploaded row still has content, and the question cell is written back to
+#' the original wording. Two uploads that do not
 #' agree leave the base value and each attempt goes on the Conflictos sheet.
 #' Sobrescribir and Limpiar fila apply only when the stored row has not
 #' changed since the upload's base date. A later change is a conflict, the
 #' stored value stays, and the cell is highlighted with a note.
 #' When a change to the adaptation wording, its descriptors or its reason is
-#' accepted, the adaptation row's "Estado de adaptación" becomes Propuesta.
-#' The same happens on Preguntas nuevas. A conflict leaves the status as it was.
+#' accepted, "Estado de adaptación" on that question becomes Propuesta.
+#' Clearing the wording clears the status. The same Propuesta rule applies on
+#' Preguntas nuevas. A conflict leaves the status as it was.
 #'
 #' A facility typed into a blank local block, and a territory sheet that the
 #' base does not have, are added when the uploads agree. The sheet name is part
@@ -86,7 +88,8 @@ consolidar_respuestas <- function(base, cargas, archivo, fecha = Sys.time(), def
   if (length(faltan)) detener("No se encuentra el libro: ", faltan[1])
 
   lay <- layout_libro()
-  libros <- c(list(leer_para_consolidar(base, lay)), lapply(cargas, leer_para_consolidar, lay))
+  libros <- c(list(leer_para_consolidar(base, lay, def, adaptacion)),
+              lapply(cargas, leer_para_consolidar, lay, def, adaptacion))
   exigir_lote(libros)
   informes <- lapply(libros, function(lib) validar_carga(lib$archivo, def, adaptacion, fallar = FALSE))
   errores <- unlist(lapply(seq_along(informes), function(i) {
@@ -99,7 +102,7 @@ consolidar_respuestas <- function(base, cargas, archivo, fecha = Sys.time(), def
   avisos <- unique(unlist(lapply(informes, `[[`, "avisos")))
 
   wb <- openxlsx2::wb_load(base)
-  plantillas <- plantillas_adaptacion(wb, lay)
+  plantillas <- plantillas_adaptacion(libros[[1]])
   fusion <- fusionar_lote(libros, lay, plantillas)
   id <- paste0("C-", format(as.POSIXct(fecha), "%Y%m%d-%H%M%S"))
   origen <- libros[[1]]$metadatos$id_consolidacion
@@ -116,7 +119,7 @@ consolidar_respuestas <- function(base, cargas, archivo, fecha = Sys.time(), def
   )
   if (isTRUE(simular)) return(c(salida, list(conflictos = fusion$conflictos)))
 
-  escribir_fusion(wb, lay, fusion, momento)
+  escribir_fusion(wb, lay, fusion, momento, def, adaptacion)
   escribir_metadatos_consolidacion(wb, lay, id, origen, fecha)
   anexar_territorios_nuevos(wb, lay, fusion$territorios)
   anexar_registro(wb, lay, momento, libros[-1], fusion, id)
@@ -135,8 +138,8 @@ consolidar_respuestas <- function(base, cargas, archivo, fecha = Sys.time(), def
 #' @return The [leer_libro_respuestas()] result plus sheet headers.
 #' @keywords internal
 #' @noRd
-leer_para_consolidar <- function(archivo, lay) {
-  leido <- leer_libro_respuestas(archivo)
+leer_para_consolidar <- function(archivo, lay, def, adaptacion) {
+  leido <- leer_libro_respuestas(archivo, def, adaptacion)
   wb <- openxlsx2::wb_load(archivo)
   hojas <- setdiff(openxlsx2::wb_get_sheet_names(wb), unlist(lay$hojas_fijas))
   encabezados <- lapply(hojas, function(h) encabezado_de_hoja(wb, h, lay))
@@ -200,7 +203,8 @@ encabezado_de_hoja <- function(wb, hoja, lay) {
 #' @param hoja Sheet name.
 #' @param lay Workbook layout.
 #' @return List with `nivel`, `matriz` and `bloques`. Each block has `campos`
-#'   (facility field to row) and `preguntas` (id, question row, adaptation row).
+#'   (facility field to row) and `preguntas` (id and question row). The
+#'   adaptation is on that same row.
 #' @keywords internal
 #' @noRd
 leer_bloques <- function(wb, hoja, lay) {
@@ -236,49 +240,35 @@ leer_bloques <- function(wb, hoja, lay) {
       if (is.null(actual)) {
         actual <- list(campos = list(), preguntas = data.frame(id = character(), fila = integer(), fila_adaptacion = integer()))
       }
-      actual$preguntas <- rbind(actual$preguntas, data.frame(id = id, fila = r, fila_adaptacion = NA_integer_))
-    } else if (nzchar(id) && !is.null(actual) && nrow(actual$preguntas)) {
-      ult <- nrow(actual$preguntas)
-      if (actual$preguntas$id[ult] == id && is.na(actual$preguntas$fila_adaptacion[ult])) {
-        actual$preguntas$fila_adaptacion[ult] <- r
-      }
+      actual$preguntas <- rbind(actual$preguntas, data.frame(id = id, fila = r, fila_adaptacion = r))
     }
   }
   if (!is.null(actual)) bloques[[length(bloques) + 1L]] <- actual
   list(nivel = nivel, matriz = m, bloques = bloques)
 }
 
-#' Adapted wording already printed on each level's first sheet
+#' Adapted wording already read on each level
 #'
-#' A new sheet or a new facility keeps this wording as its base value.
+#' A new sheet or a new facility keeps this wording as its base value. The
+#' values are the classified adaptation fields, empty where the cell shows
+#' the original text.
 #'
-#' @param wb Base workbook.
-#' @param lay Workbook layout.
+#' @param leido Base workbook as read for consolidation.
 #' @return Named list of levels, each a named list of question ids.
 #' @keywords internal
 #' @noRd
-plantillas_adaptacion <- function(wb, lay) {
-  hojas <- setdiff(openxlsx2::wb_get_sheet_names(wb), unlist(lay$hojas_fijas))
-  cols <- tabla_layout(lay$territorio$columnas)
-  col <- function(campo) match(campo, cols$campo)
+plantillas_adaptacion <- function(leido) {
+  d <- leido$respuestas
   out <- list()
-  for (h in hojas) {
-    info <- leer_bloques(wb, h, lay)
-    if (!is.null(out[[info$nivel]]) || !length(info$bloques)) next
-    preg <- info$bloques[[1]]$preguntas
-    if (!nrow(preg)) next
-    m <- info$matriz
-    una <- lapply(seq_len(nrow(preg)), function(i) {
-      r <- preg$fila_adaptacion[i]
-      if (is.na(r)) return(stats::setNames(rep("", length(CAMPOS_ADAPTACION_FILA)), CAMPOS_ADAPTACION_FILA))
-      stats::setNames(c(
-        celda(m, r, col("pregunta")),
-        vapply(1:5, function(k) celda(m, r, col(paste0("nivel_", k))), character(1)),
-        celda(m, r, col("motivo"))
-      ), CAMPOS_ADAPTACION_FILA)
-    })
-    names(una) <- preg$id
-    out[[info$nivel]] <- una
+  if (!nrow(d)) return(out)
+  for (i in seq_len(nrow(d))) {
+    nivel <- canon_respuesta(d$nivel[i])
+    id <- canon_respuesta(d$id_pregunta[i])
+    if (!nzchar(nivel) || !nzchar(id) || !is.null(out[[nivel]][[id]])) next
+    out[[nivel]][[id]] <- stats::setNames(
+      vapply(CAMPOS_ADAPTACION_FILA, function(k) canon_respuesta(d[[k]][i]), character(1)),
+      CAMPOS_ADAPTACION_FILA
+    )
   }
   out
 }
@@ -364,7 +354,6 @@ columna_respuesta <- function(campo) {
   if (campo == "puntaje_texto") return("puntaje")
   if (campo == "pregunta_adaptada") return("pregunta")
   if (grepl("^nivel_[1-5]_adaptado$", campo)) return(sub("_adaptado$", "", campo))
-  if (campo == "motivo_adaptacion") return("motivo")
   campo
 }
 
@@ -809,9 +798,11 @@ territorios_nuevos <- function(base, encabezados, instalaciones) {
 #' @param lay Workbook layout.
 #' @param fusion Result of [fusionar_lote()].
 #' @param momento Timestamp written on each accepted row.
+#' @param def Approved definition. Used to restore original wording.
+#' @param adaptacion Adaptation, or `NULL`. Only its substitutions are used.
 #' @keywords internal
 #' @noRd
-escribir_fusion <- function(wb, lay, fusion, momento) {
+escribir_fusion <- function(wb, lay, fusion, momento, def, adaptacion) {
   for (hoja in names(fusion$encabezados)) {
     enc <- fusion$encabezados[[hoja]]
     if (!enc$nueva) next
@@ -825,7 +816,7 @@ escribir_fusion <- function(wb, lay, fusion, momento) {
   }
   for (hoja in names(fusion$encabezados)) escribir_encabezado(wb, hoja, lay, fusion$encabezados[[hoja]])
   for (ins in fusion$instalaciones) escribir_instalacion(wb, lay, ins)
-  for (fila in fusion$filas) escribir_fila_respuesta(wb, lay, fila, momento)
+  for (fila in fusion$filas) escribir_fila_respuesta(wb, lay, fila, momento, def, adaptacion)
   escribir_preguntas_nuevas(wb, lay, fusion$preguntas)
 }
 
@@ -955,15 +946,17 @@ escribir_instalacion <- function(wb, lay, ins) {
   invisible(wb)
 }
 
-#' Write one merged answer onto its question and adaptation rows
+#' Write one merged answer onto its question row
 #'
 #' @param wb Workbook.
 #' @param lay Workbook layout.
 #' @param fila Row decision.
 #' @param momento Timestamp for `ultima_modificacion`.
+#' @param def Approved definition.
+#' @param adaptacion Adaptation, or `NULL`.
 #' @keywords internal
 #' @noRd
-escribir_fila_respuesta <- function(wb, lay, fila, momento) {
+escribir_fila_respuesta <- function(wb, lay, fila, momento, def, adaptacion) {
   if (fila$clase == "igual") return(invisible(wb))
   info <- leer_bloques(wb, fila$hoja, lay)
   lt <- lay$territorio
@@ -983,11 +976,18 @@ escribir_fila_respuesta <- function(wb, lay, fila, momento) {
   if (is.na(k)) detener("No está la pregunta ", fila$id_pregunta, " en la hoja «", fila$hoja, "».")
   cols <- tabla_layout(lt$columnas)
   col <- function(campo) match(campo, cols$campo)
+  base_txt <- textos_base_pregunta(def, adaptacion, fila$id_pregunta, info$nivel)
+  campos_texto <- c("pregunta_adaptada", paste0("nivel_", 1:5, "_adaptado"))
   for (campo in names(fila$decisiones)) {
     decision <- fila$decisiones[[campo]]
     if (!isTRUE(decision$escribir)) next
     destino <- if (campo %in% CAMPOS_ADAPTACION_FILA) preg$fila_adaptacion[k] else preg$fila[k]
-    poner_celda(wb, fila$hoja, destino, col(columna_respuesta(campo)), presentar_respuesta(campo, decision$valor, lay))
+    valor <- presentar_respuesta(campo, decision$valor, lay)
+    if (campo %in% campos_texto && !nzchar(canon_respuesta(decision$valor))) {
+      origen_campo <- if (campo == "pregunta_adaptada") "pregunta" else sub("_adaptado$", "", campo)
+      valor <- if (is.null(base_txt)) "" else quitar_marcas(base_txt[[origen_campo]] %||% "")
+    }
+    poner_celda(wb, fila$hoja, destino, col(columna_respuesta(campo)), valor)
   }
   if (length(fila$editores) || fila$clase == "borrada") {
     poner_celda(wb, fila$hoja, preg$fila[k], col("ultima_modificacion"), momento)
@@ -998,8 +998,11 @@ escribir_fila_respuesta <- function(wb, lay, fila, momento) {
     isTRUE(fila$decisiones[[campo]]$escribir)
   }, logical(1)))
   if (cambio_adaptacion && !is.na(preg$fila_adaptacion[k])) {
+    quedo <- any(nzchar(vapply(campos_texto, function(campo) {
+      canon_respuesta(fila$decisiones[[campo]]$valor)
+    }, character(1))))
     poner_celda(wb, fila$hoja, preg$fila_adaptacion[k], col("estado_adaptacion"),
-                lay$listas$estado_adaptacion[[1]])
+                if (quedo) lay$listas$estado_adaptacion[[1]] else "")
   }
   marcar_conflictos(wb, fila, preg$fila[k], preg$fila_adaptacion[k], col)
   invisible(wb)

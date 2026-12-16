@@ -60,7 +60,7 @@ test_that("dos cargas que completan celdas distintas se aceptan una vez", {
   expect_equal(r$id_consolidacion, "C-20261206-150000")
   expect_equal(r$id_consolidacion_origen, "")
 
-  l <- leer_libro_respuestas(out)
+  l <- leer_libro_respuestas(out, def_ejemplo())
   n1 <- l$respuestas[l$respuestas$id_pregunta == "N-0001", ]
   n2 <- l$respuestas[l$respuestas$id_pregunta == "N-0002", ]
   expect_equal(n1$puntaje_texto, "3 - Definido")
@@ -89,7 +89,7 @@ test_that("valores distintos conservan la base y quedan en Conflictos", {
   poner_nacional(luis, "N-0001", "puntaje", "4 - Gestionado cuantitativamente")
   out <- withr::local_tempfile(fileext = ".xlsx")
   r <- consolidar_respuestas(base, c(ana, luis), out, fecha = as.POSIXct("2026-12-06 16:00:00"), def = def_ejemplo())
-  l <- leer_libro_respuestas(out)
+  l <- leer_libro_respuestas(out, def_ejemplo())
   expect_true(is.na(l$respuestas$puntaje[l$respuestas$id_pregunta == "N-0001"]))
   expect_equal(r$nuevas, 0L)
   expect_equal(r$en_conflicto, 1L)
@@ -115,7 +115,7 @@ test_that("sobrescribir reemplaza, y dos sobrescrituras distintas conservan la b
   poner_nacional(uno, "N-0001", "operacion", "1 - Sobrescribir")
   out <- withr::local_tempfile(fileext = ".xlsx")
   r <- consolidar_respuestas(medio, uno, out, fecha = as.POSIXct("2026-12-06 17:00:00"), def = def_ejemplo())
-  l <- leer_libro_respuestas(out)
+  l <- leer_libro_respuestas(out, def_ejemplo())
   expect_equal(l$respuestas$puntaje_texto[l$respuestas$id_pregunta == "N-0001"], "5 - Optimizado")
   expect_equal(l$respuestas$operacion[l$respuestas$id_pregunta == "N-0001"], "")
   expect_equal(r$sobrescritas, 1L)
@@ -125,7 +125,7 @@ test_that("sobrescribir reemplaza, y dos sobrescrituras distintas conservan la b
   poner_nacional(dos, "N-0001", "operacion", "1 - Sobrescribir")
   conflicto <- withr::local_tempfile(fileext = ".xlsx")
   r <- consolidar_respuestas(medio, c(uno, dos), conflicto, fecha = as.POSIXct("2026-12-06 18:00:00"), def = def_ejemplo())
-  l <- leer_libro_respuestas(conflicto)
+  l <- leer_libro_respuestas(conflicto, def_ejemplo())
   expect_equal(l$respuestas$puntaje_texto[l$respuestas$id_pregunta == "N-0001"], "3 - Definido")
   expect_equal(r$en_conflicto, 1L)
   expect_equal(r$sobrescritas, 0L)
@@ -144,7 +144,7 @@ test_that("editar sin sobrescribir una celda con valor es un conflicto, y borrar
   poner_nacional(normal, "N-0001", "puntaje", "4 - Gestionado cuantitativamente")
   out <- withr::local_tempfile(fileext = ".xlsx")
   r <- consolidar_respuestas(medio, normal, out, fecha = as.POSIXct("2026-12-06 17:00:00"), def = def_ejemplo())
-  l <- leer_libro_respuestas(out)
+  l <- leer_libro_respuestas(out, def_ejemplo())
   expect_equal(l$respuestas$puntaje_texto[l$respuestas$id_pregunta == "N-0001"], "3 - Definido")
   expect_equal(r$en_conflicto, 1L)
 
@@ -153,7 +153,7 @@ test_that("editar sin sobrescribir una celda con valor es un conflicto, y borrar
   poner_nacional(borra, "N-0001", "operacion", "2 - Limpiar fila")
   vacio <- withr::local_tempfile(fileext = ".xlsx")
   r <- consolidar_respuestas(medio, borra, vacio, fecha = as.POSIXct("2026-12-06 19:00:00"), def = def_ejemplo())
-  l <- leer_libro_respuestas(vacio)
+  l <- leer_libro_respuestas(vacio, def_ejemplo())
   expect_true(is.na(l$respuestas$puntaje[l$respuestas$id_pregunta == "N-0001"]))
   expect_equal(r$borradas, 1L)
 
@@ -163,7 +163,7 @@ test_that("editar sin sobrescribir una celda con valor es un conflicto, y borrar
   poner_nacional(otro, "N-0001", "operacion", "1 - Sobrescribir")
   choque <- withr::local_tempfile(fileext = ".xlsx")
   r <- consolidar_respuestas(medio, c(borra, otro), choque, fecha = as.POSIXct("2026-12-06 20:00:00"), def = def_ejemplo())
-  l <- leer_libro_respuestas(choque)
+  l <- leer_libro_respuestas(choque, def_ejemplo())
   expect_equal(l$respuestas$puntaje_texto[l$respuestas$id_pregunta == "N-0001"], "3 - Definido")
   expect_equal(r$en_conflicto, 1L)
 })
@@ -213,7 +213,7 @@ test_that("un establecimiento nuevo y una hoja nueva entran cuando hay acuerdo",
 
   out <- withr::local_tempfile(fileext = ".xlsx")
   consolidar_respuestas(base, ana, out, fecha = as.POSIXct("2026-12-06 15:00:00"), def = def_ejemplo())
-  l <- leer_libro_respuestas(out)
+  l <- leer_libro_respuestas(out, def_ejemplo())
   nuevo <- l$respuestas[l$respuestas$codigo_territorio == "TST-01-003", ]
   expect_equal(nuevo$nombre_territorio, "Vacunatorio móvil")
   expect_equal(nuevo$puntaje_texto, "5 - Optimizado")
@@ -242,7 +242,7 @@ test_that("una pregunta nueva acordada se agrega y una en desacuerdo queda en Co
 
   out <- withr::local_tempfile(fileext = ".xlsx")
   r <- consolidar_respuestas(base, c(ana, luis), out, fecha = as.POSIXct("2026-12-06 15:00:00"), def = def_ejemplo())
-  l <- leer_libro_respuestas(out)
+  l <- leer_libro_respuestas(out, def_ejemplo())
   expect_equal(sort(l$preguntas_nuevas$id_temporal), c("NP-01", "NP-02"))
   np1 <- l$preguntas_nuevas[l$preguntas_nuevas$id_temporal == "NP-01", ]
   expect_equal(np1$pregunta, "")
@@ -257,7 +257,10 @@ test_that("un texto, un puntaje o una exclusión sin motivo rechazan la carga", 
   base <- libro_base()
   texto <- copia_libro(base)
   poner_nacional(texto, "N-0001", "pregunta", "Texto que no es la definición.")
-  expect_error(validar_carga(texto, def), "no coincide")
+  expect_error(validar_carga(texto, def), "motivo de la adaptación")
+  evidencia <- copia_libro(base)
+  poner_nacional(evidencia, "N-0002", "evidencia_sugerida", "Otra evidencia")
+  expect_error(validar_carga(evidencia, def), "no coincide")
 
   puntaje <- copia_libro(base)
   poner_nacional(puntaje, "N-0001", "puntaje", "7")
@@ -313,7 +316,7 @@ test_that("simular no escribe y una operación vieja queda en conflicto", {
   expect_equal(sim$conflictos$campo, "operacion")
 
   r <- consolidar_respuestas(medio, viejo, out, fecha = as.POSIXct("2026-12-06 18:00:00"), def = def)
-  l <- leer_libro_respuestas(out)
+  l <- leer_libro_respuestas(out, def_ejemplo())
   expect_equal(l$respuestas$puntaje_texto[l$respuestas$id_pregunta == "N-0001"], "3 - Definido")
   expect_equal(r$en_conflicto, 1L)
   conf <- celdas_hoja(openxlsx2::wb_load(out), "Conflictos")

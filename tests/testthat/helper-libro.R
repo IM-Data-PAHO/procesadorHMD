@@ -51,7 +51,7 @@ celdas_hoja <- function(wb, hoja) {
 }
 
 # Fills the workbook generated from def_ejemplo() and adaptacion_ejemplo() as
-# a team would: metadata, headers, answers, an adaptation row and the third
+# a team would: metadata, headers, answers, one adapted question and the third
 # (spare) facility block of "Local TST-01".
 llenar_libro_prueba <- function(entrada, salida) {
   lay <- procesadorHMD:::layout_libro()
@@ -80,9 +80,9 @@ llenar_libro_prueba <- function(entrada, salida) {
   poner("Nacional", paste0(letra("puntaje"), r[1]), "3 - Definido")
   poner("Nacional", paste0(letra("estado"), r[1]), "1 - Incluida")
   poner("Nacional", paste0(letra("recomendaciones"), r[1]), "Actualizar la **ley**; revisar <anexos> & \"actas\".")
-  poner("Nacional", paste0(letra("pregunta"), r[2]), "Existe un marco legal adaptado.")
-  poner("Nacional", paste0(letra("nivel_2"), r[2]), "Marco legal parcial.")
-  poner("Nacional", paste0(letra("motivo"), r[2]), "Terminología del país.")
+  poner("Nacional", paste0(letra("pregunta"), r[1]), "Existe un marco legal adaptado.")
+  poner("Nacional", paste0(letra("nivel_2"), r[1]), "Marco legal parcial.")
+  poner("Nacional", paste0(letra("motivo_adaptacion"), r[1]), "Terminología del país.")
   r <- filas_id("Nacional", "N-0002")
   poner("Nacional", paste0(letra("estado"), r[1]), "2 - Excluida")
   poner("Nacional", paste0(letra("motivo"), r[1]), "No aplica.")

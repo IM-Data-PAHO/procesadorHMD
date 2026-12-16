@@ -4,10 +4,15 @@
 \alias{leer_estado}
 \title{Read the stored state of a Monitoreo}
 \usage{
-leer_estado(archivo)
+leer_estado(archivo, def, adaptacion = NULL)
 }
 \arguments{
 \item{archivo}{Path of the consolidated workbook.}
+
+\item{def}{The approved \code{hmd_definicion}.}
+
+\item{adaptacion}{Optional \code{hmd_adaptacion}. Only its substitutions are used
+when deciding which cells are adaptations.}
 }
 \value{
 The list from \code{\link[=leer_libro_respuestas]{leer_libro_respuestas()}}.

@@ -112,6 +112,50 @@ aplicar_sustituciones <- function(texto, nivel, sustituciones) {
   texto
 }
 
+#' Question text the generator prints when the country did not rewrite it
+#'
+#' Substitutions from `adaptacion` are applied. A question the country rewrote
+#' is not part of this baseline: the reader compares the cell with this text
+#' and treats a difference as the adaptation.
+#'
+#' @param def An `hmd_definicion` object.
+#' @param adaptacion An `hmd_adaptacion`, or `NULL`. Only its substitutions are used.
+#' @param id Question id.
+#' @param nivel `nacional`, `subnacional` or `local`.
+#' @return Named character vector of the question and the five descriptors, or
+#'   `NULL` when `id` is not in the definition.
+#' @keywords internal
+#' @noRd
+textos_base_pregunta <- function(def, adaptacion, id, nivel) {
+  p <- def$preguntas[def$preguntas$id == id, , drop = FALSE]
+  if (!nrow(p)) return(NULL)
+  sust <- if (is.null(adaptacion)) sustituciones_vacias() else adaptacion$sustituciones
+  stats::setNames(vapply(CAMPOS_TEXTO_PREGUNTA, function(campo) {
+    aplicar_sustituciones(p[[campo]][1] %||% "", nivel, sust)
+  }, character(1)), CAMPOS_TEXTO_PREGUNTA)
+}
+
+#' Adaptation fields for one question, empty where the cell matches the baseline
+#'
+#' @param visibles Named character vector of the cells as printed.
+#' @param base Result of [textos_base_pregunta()], or `NULL`.
+#' @return Named character vector. A field that matches the baseline is `""`.
+#'   When `base` is `NULL`, every non-empty cell is kept.
+#' @keywords internal
+#' @noRd
+textos_de_adaptacion <- function(visibles, base) {
+  out <- stats::setNames(rep("", length(visibles)), names(visibles))
+  for (campo in names(visibles)) {
+    visible <- visibles[[campo]] %||% ""
+    if (is.null(base)) {
+      out[[campo]] <- visible
+    } else if (!identical(texto_comparable(visible), texto_comparable(base[[campo]] %||% ""))) {
+      out[[campo]] <- visible
+    }
+  }
+  out
+}
+
 #' Check a territory list
 #'
 #' Codes must be present and unique; levels must be subnational or local;

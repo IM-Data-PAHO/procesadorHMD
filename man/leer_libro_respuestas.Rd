@@ -4,10 +4,16 @@
 \alias{leer_libro_respuestas}
 \title{Read an answer workbook}
 \usage{
-leer_libro_respuestas(archivo, con_bitacora = FALSE)
+leer_libro_respuestas(archivo, def, adaptacion = NULL, con_bitacora = FALSE)
 }
 \arguments{
 \item{archivo}{Path to the workbook.}
+
+\item{def}{The approved \code{hmd_definicion}. Each question cell is compared
+with its text.}
+
+\item{adaptacion}{Optional \code{hmd_adaptacion}. Only its substitutions are
+applied before the comparison. \code{NULL} compares with the definition text.}
 
 \item{con_bitacora}{Include \code{bitacora}, the rows of Registro de cargas.
 \code{\link[=generar_libro_respuestas]{generar_libro_respuestas()}} needs it to pre-fill a workbook from this
@@ -32,8 +38,10 @@ not match the layout. \code{\link[=validar_carga]{validar_carga()}} checks the c
 approved definition, and \code{\link[=consolidar_respuestas]{consolidar_respuestas()}} runs that check before
 merging.
 
-Each question gives one answer row, answered or not, with the content of
-its adaptation row. Wording prepared in the adaptation is already there
-when the workbook is generated; the score is read from the question row.
-On local sheets, blank facility blocks without answers are skipped.
+Each question gives one answer row. The question cell shows either the
+country's wording or the original text. A cell that matches the original,
+after the country's substitutions, is not an adaptation: the corresponding
+field comes back empty. A cell that differs is the adaptation. The score
+is read from the same row. On local sheets, blank facility blocks without
+answers are skipped. The reference sheets are fixed sheets and are not read.
 }

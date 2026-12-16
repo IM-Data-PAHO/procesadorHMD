@@ -76,7 +76,7 @@ validar_adaptacion(a, def)
 
 # Generar los libros
 
-`generar_libro_respuestas()` escribe un libro. Sin adaptación, es la plantilla. Con una adaptación, es el libro de ese país: las hojas de territorio salen de la lista, la redacción `aprobada` y la `propuesta` quedan en la fila de adaptación con su estado en «Estado de adaptación», las preguntas nuevas quedan al comienzo de su hoja con la misma columna, y el glosario muestra las sustituciones. Una entrada `rechazada` detiene la generación y nombra las entradas: los autores y el equipo del país tienen que acordar la redacción, y los autores la dejan en `aprobada` o en `propuesta`, antes de que se pueda generar el libro.
+`generar_libro_respuestas()` escribe un libro. Sin adaptación, es la plantilla. Con una adaptación, es el libro de ese país: las hojas de territorio salen de la lista, la redacción `aprobada` y la `propuesta` quedan en la fila de la pregunta con su estado en «Estado de adaptación», las preguntas nuevas quedan al comienzo de su hoja con la misma columna, y el glosario muestra las sustituciones. Donde no hay adaptación, la fila muestra el texto original, ya con las sustituciones del país. Una entrada `rechazada` detiene la generación y nombra las entradas: los autores y el equipo del país tienen que acordar la redacción, y los autores la dejan en `aprobada` o en `propuesta`, antes de que se pueda generar el libro.
 
 `respuestas` prellena el libro con las respuestas de un libro consolidado. Se le pasa la ruta del archivo, o la lista de `leer_libro_respuestas(archivo, con_bitacora = TRUE)`. Copia el id de Monitoreo, la fecha base, las unidades visitadas y el registro de cargas, y anota el id de consolidación de ese libro en `id_consolidacion_origen`. La redacción y el estado salen de la adaptación, no del libro consolidado. Si ese libro tiene una pregunta o un territorio que el libro nuevo no tiene, la generación se detiene y los nombra. Una lista sin `bitacora` también se detiene.
 
@@ -88,7 +88,7 @@ paises <- lapply(c("CRI", "BOL"), function(pais) leer_adaptacion(file.path("adap
 generar_libros_respuestas(def, "salidas", paises, fecha = as.Date("2026-12-04"))
 ```
 
-En cada hoja de territorio, la columna «Tipo de fila» distingue la adaptación vacía de la que tiene texto. El autofiltro de esa columna deja a la vista solo las adaptaciones. Las filas de las preguntas siguen en el archivo: ahí está el puntaje, y la consolidación las va a leer aunque el filtro las oculte.
+Cada pregunta ocupa una sola fila. La pregunta, los descriptores y «Motivo de la adaptación» están abiertos. «Motivo de exclusión» es el motivo de una pregunta marcada como excluida. Las hojas «Referencia nacional», «Referencia subnacional» y «Referencia local» muestran el texto original, en gris y bloqueadas. Son solo de consulta: el paquete no las lee.
 
 # Importar una adaptación desde la V3
 
@@ -150,7 +150,7 @@ En esta corrida, Costa Rica quedó con 86 preguntas y 4 términos (`T-001`, `T-0
 
 # Del libro consolidado al catálogo
 
-La consolidación deja la redacción propuesta en la fila de adaptación y escribe `Propuesta` en «Estado de adaptación» cuando acepta un cambio de esa redacción, de sus descriptores o de su motivo. Lo mismo hace en «Preguntas nuevas». El glosario del libro está bloqueado: un Monitoreo no propone términos.
+La consolidación deja la redacción propuesta en la fila de la pregunta y escribe `Propuesta` en «Estado de adaptación» cuando acepta un cambio de esa redacción, de sus descriptores o de su motivo. Si la redacción vuelve al original, la celda muestra ese texto y el estado queda vacío. Lo mismo hace en «Preguntas nuevas» con el estado. El glosario del libro está bloqueado: un Monitoreo no propone términos.
 
 `extraer_adaptacion()` lee ese libro y devuelve la adaptación. No la compara con la que ya está en el catálogo. Cada entrada conserva el estado de la celda; si hay texto y la celda está vacía, queda en `propuesta`. La misma pregunta con redacciones distintas en territorios distintos detiene la extracción. El resultado no trae glosario.
 

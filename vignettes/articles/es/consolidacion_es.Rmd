@@ -67,16 +67,16 @@ El nombre de la hoja forma parte de la identidad de la fila. Dos copias del mism
 
 # Cómo se combinan las respuestas
 
-Una fila es una pregunta en un territorio. En el nivel local el territorio es el establecimiento. La comparación usa el texto de las celdas: puntaje, estado, motivo, desafíos, recomendaciones, comentarios, evidencia de respaldo, y la redacción y el motivo de la fila de adaptación. El paquete escribe la fecha actual en `ultima_modificacion` cuando acepta un valor.
+Una fila es una pregunta en un territorio. En el nivel local el territorio es el establecimiento. La comparación usa el texto de las celdas: puntaje, estado, motivo de exclusión, desafíos, recomendaciones, comentarios, evidencia de respaldo, y la redacción y el motivo de la adaptación. Un texto igual al original, después de las sustituciones, no es una adaptación. El paquete escribe la fecha actual en `ultima_modificacion` cuando acepta un valor.
 
-Una columna en la fila de cada pregunta permite indicar una operación para la consolidación de esa respuesta. La operación también afecta la fila de adaptación, que está debajo y es opcional.
+Una columna en la fila de cada pregunta permite indicar una operación para la consolidación de esa respuesta. La operación también afecta la redacción de la adaptación, que está en la misma fila.
 
 - Sin operación, un valor entra cuando la celda de la base está vacía. El mismo valor nuevo, traído por varios libros, se acepta una vez. Un valor distinto de uno que la base ya tiene queda en conflicto y se conserva el de la base.
 - «1 - Sobrescribir» reemplaza la respuesta, incluida la adaptación, solo si la fila guardada no cambió después de la fecha base del libro cargado.
 - «2 - Limpiar fila» vacía la respuesta, incluida la adaptación, tenga o no contenido el libro cargado, con la misma condición de fecha base.
 - Dos libros que no proponen lo mismo dejan el valor de la base en la celda, resaltada y con una nota. Cada valor en conflicto queda en una hoja llamada Conflictos, junto con su territorio, la pregunta, el campo, el valor conservado, el valor intentado, el editor y el momento.
 
-La fecha de aplicación, el equipo y el nivel de riesgo del encabezado siguen la regla de la celda vacía: se aceptan cuando la base está vacía y los libros coinciden. Una redacción de adaptación que ya venía impresa en el libro es un valor existente. Cambiarla pide Sobrescribir. Cuando la consolidación acepta un cambio de esa redacción, de sus descriptores o de su motivo, escribe `Propuesta` en «Estado de adaptación», en la fila de adaptación. Un conflicto deja el texto y el estado como estaban. Lo mismo vale para «Preguntas nuevas».
+La fecha de aplicación, el equipo y el nivel de riesgo del encabezado siguen la regla de la celda vacía: se aceptan cuando la base está vacía y los libros coinciden. Una redacción de adaptación que ya venía impresa en el libro es un valor existente. Cambiarla pide Sobrescribir. Cuando la consolidación acepta un cambio de esa redacción, de sus descriptores o de su motivo, escribe `Propuesta` en «Estado de adaptación». Si la redacción vuelve al original, la celda muestra ese texto y el estado queda vacío. Un conflicto deja el texto y el estado como estaban. Lo mismo vale para «Preguntas nuevas».
 
 Las preguntas nuevas se unen del mismo modo. El mismo id temporal con textos distintos es un conflicto.
 

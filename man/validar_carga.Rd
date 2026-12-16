@@ -35,4 +35,7 @@ level is an error. The national sheet's code has to be the country in
 Metadatos, and there has to be one national sheet. The tool version has to
 be present and equal to the definition. A workbook with no country and no
 adaptation id is the vanilla workbook, and \code{adaptacion} has to be \code{NULL}.
+Question text and descriptors may differ from the original when "Motivo de
+la adaptación" is filled. The component, the subcomponent, the suggested
+evidence and the reference documents still have to match.
 }

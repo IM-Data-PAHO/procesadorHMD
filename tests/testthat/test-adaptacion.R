@@ -32,7 +32,7 @@ test_that("el libro se genera con la adaptación ya escrita y se lee igual", {
   )
   f <- withr::local_tempfile(fileext = ".xlsx")
   generar_libro_respuestas(def, f, adaptacion = a, fecha = as.Date("2026-12-04"))
-  l <- leer_libro_respuestas(f)
+  l <- leer_libro_respuestas(f, def, a)
   n1 <- l$respuestas[l$respuestas$id_pregunta == "N-0001", ]
   expect_equal(n1$pregunta_adaptada, "Marco legal del país.")
   expect_equal(n1$nivel_2_adaptado, "Marco parcial.")

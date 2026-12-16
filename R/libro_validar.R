@@ -15,6 +15,9 @@ NULL
 #' Metadatos, and there has to be one national sheet. The tool version has to
 #' be present and equal to the definition. A workbook with no country and no
 #' adaptation id is the vanilla workbook, and `adaptacion` has to be `NULL`.
+#' Question text and descriptors may differ from the original when "Motivo de
+#' la adaptación" is filled. The component, the subcomponent, the suggested
+#' evidence and the reference documents still have to match.
 #'
 #' @param archivo Path to an answer workbook.
 #' @param def The `hmd_definicion` the workbook claims to use.
@@ -29,7 +32,7 @@ validar_carga <- function(archivo, def, adaptacion = NULL, fallar = TRUE) {
   stopifnot(inherits(def, "hmd_definicion"))
   if (!is.null(adaptacion)) stopifnot(inherits(adaptacion, "hmd_adaptacion"))
   lay <- layout_libro()
-  leido <- leer_libro_respuestas(archivo)
+  leido <- leer_libro_respuestas(archivo, def, adaptacion)
   wb <- openxlsx2::wb_load(archivo)
   errores <- character()
   avisos <- character()
@@ -119,7 +122,6 @@ revisar_preguntas_hoja <- function(info, hoja, lay, def, adaptacion, anotar) {
   cols <- tabla_layout(lay$territorio$columnas)
   col <- function(campo) match(campo, cols$campo)
   m <- info$matriz
-  sust <- if (is.null(adaptacion)) sustituciones_vacias() else adaptacion$sustituciones
   for (b in info$bloques) {
     preg <- b$preguntas
     if (!nrow(preg)) next
@@ -135,17 +137,26 @@ revisar_preguntas_hoja <- function(info, hoja, lay, def, adaptacion, anotar) {
       if (!identical(p$nivel[1], info$nivel)) {
         anotar(ref, ": ", id, " es de nivel ", p$nivel[1], " y la hoja es ", info$nivel, ".")
       }
-      for (campo in c("componente", "subcomponente", "pregunta", CAMPOS_DESCRIPTORES,
-                      "evidencia_sugerida", "documentos_referencia")) {
+      for (campo in c("componente", "subcomponente", "evidencia_sugerida", "documentos_referencia")) {
         esperado <- p[[campo]][1] %||% ""
-        if (campo %in% c("pregunta", CAMPOS_DESCRIPTORES)) {
-          esperado <- aplicar_sustituciones(esperado, info$nivel, sust)
-        }
-        leido <- celda(m, fila, col(campo))
-        if (!identical(texto_comparable(leido), texto_comparable(esperado))) {
+        leido_campo <- celda(m, fila, col(campo))
+        if (!identical(texto_comparable(leido_campo), texto_comparable(esperado))) {
           anotar("En la hoja «", hoja, "», celda ", openxlsx2::int2col(col(campo)), fila,
                  " (", id, ", ", campo, ") no coincide con la definición aprobada.")
         }
+      }
+      base_txt <- textos_base_pregunta(def, adaptacion, id, info$nivel)
+      diferencia <- FALSE
+      if (!is.null(base_txt)) {
+        for (campo in CAMPOS_TEXTO_PREGUNTA) {
+          if (!identical(texto_comparable(celda(m, fila, col(campo))), texto_comparable(base_txt[[campo]]))) {
+            diferencia <- TRUE
+          }
+        }
+      }
+      if (diferencia && !nzchar(celda(m, fila, col("motivo_adaptacion")))) {
+        anotar("En la hoja «", hoja, "», la pregunta ", id,
+               " cambia el texto y no tiene motivo de la adaptación.")
       }
       puntaje <- celda(m, fila, col("puntaje"))
       if (nzchar(puntaje) && !puntaje %in% lay$listas$puntaje) {
@@ -161,16 +172,6 @@ revisar_preguntas_hoja <- function(info, hoja, lay, def, adaptacion, anotar) {
       if (nzchar(operacion) && !operacion %in% lay$listas$operacion) {
         anotar("En la hoja «", hoja, "», celda ", openxlsx2::int2col(col("operacion")), fila,
                ": «", operacion, "» no es una operación de la lista.")
-      }
-      if (!is.na(preg$fila_adaptacion[i])) {
-        ra <- preg$fila_adaptacion[i]
-        textos <- c(celda(m, ra, col("pregunta")), vapply(CAMPOS_DESCRIPTORES, function(campo) {
-          celda(m, ra, col(campo))
-        }, character(1)))
-        if (any(nzchar(textos)) && !nzchar(celda(m, ra, col("motivo")))) {
-          anotar("En la hoja «", hoja, "», celda ", openxlsx2::int2col(col("motivo")), ra,
-                 ": la adaptación de ", id, " tiene texto y no tiene motivo.")
-        }
       }
     }
   }

@@ -89,9 +89,12 @@
 #'
 #' @section `hojas_fijas`:
 #' Keys `instrucciones`, `metadatos`, `preguntas_nuevas`, `glosario`,
-#' `registro_cargas` and `conflictos`, each with a sheet name of at most 31
-#' characters (the Excel limit). Names must be different. Every other sheet of a workbook is
-#' read as a territory sheet.
+#' `registro_cargas`, `conflictos`, `referencia_nacional`,
+#' `referencia_subnacional` and `referencia_local`, each with a sheet name of
+#' at most 31 characters (the Excel limit). Names must be different. The three
+#' reference sheets show the original question texts, locked and in gray. The
+#' package does not read them. Every other sheet of a workbook is read as a
+#' territory sheet.
 #'
 #' @section `listas`:
 #' | Key | Used for | Rule |
@@ -107,11 +110,9 @@
 #' so the texts can be reworded or translated without breaking older uploads.
 #'
 #' @section `tipos_fila`:
-#' Keys `encabezado` (component and subcomponent title rows), `pregunta`,
-#' `adaptacion_vacia`, `adaptacion_con_contenido` and `establecimiento`, each
-#' with the text shown in the "Tipo de fila" column. Texts must be different.
-#' The two adaptation texts come from a formula, so the AutoFilter can hide
-#' empty adaptation rows.
+#' Keys `encabezado` (component and subcomponent title rows), `pregunta` and
+#' `establecimiento`, each with the text shown in the "Tipo de fila" column.
+#' Texts must be different. A question occupies one row.
 #'
 #' @section `metadatos`:
 #' | Key | Type | Meaning |
@@ -178,21 +179,25 @@
 #'   or `autores` (gray and locked, for texts the tool authors maintain in the
 #'   definition, such as the suggested evidence). Locked cells are gray;
 #'   yellow cells are the editable ones.
-#' * `adaptable`: `true` makes the cell editable in adaptation rows. At least
+#' * `adaptable`: `true` makes the cell editable on the question row. Question
+#'   text, the five descriptors and the adaptation reason use it. At least
 #'   one column must be adaptable.
 #' * `lista`: name of a list in `listas`, for a dropdown in question rows.
 #'   `puntaje`, `estado` and `operacion` must use the list of the same name.
 #'
 #' The table must have exactly these columns, in any order: `id_pregunta`,
 #' `tipo_fila`, `no`, `componente`, `subcomponente`, `pregunta`, `nivel_1` to
-#' `nivel_5`, `puntaje`, `estado`, `motivo`, `desafio_pai`, `desafio_ms`,
-#' `desafio_otros_sectores`, `desafio_ops`, `recomendaciones`, `comentarios`,
-#' `evidencia_sugerida`, `documentos_referencia`, `evidencia_respaldo`,
-#' `estado_adaptacion`, `ultima_modificacion`, `editor_fila` and `operacion`.
-#' `estado_adaptacion` is "Estado de adaptación" (`Propuesta`, `Aprobada`,
-#' `Rechazada`). The generator and the consolidation write it on the
-#' adaptation row; the question row leaves it empty. "Preguntas nuevas"
-#' has the same column. The reader returns the label in `estado_adaptacion`.
+#' `nivel_5`, `motivo_adaptacion`, `puntaje`, `estado`, `motivo`,
+#' `desafio_pai`, `desafio_ms`, `desafio_otros_sectores`, `desafio_ops`,
+#' `recomendaciones`, `comentarios`, `evidencia_sugerida`,
+#' `documentos_referencia`, `evidencia_respaldo`, `estado_adaptacion`,
+#' `ultima_modificacion`, `editor_fila` and `operacion`.
+#' `motivo` is "Motivo de exclusión". `motivo_adaptacion` is "Motivo de la
+#' adaptación", unlocked on the question row, empty when the text is the
+#' original. `estado_adaptacion` is "Estado de adaptación" (`Propuesta`,
+#' `Aprobada`, `Rechazada`). The generator and the consolidation write it on
+#' the question row. "Preguntas nuevas" has the same status column. The
+#' reader returns the label in `estado_adaptacion`.
 #'
 #' @section `preguntas_nuevas`, `glosario`, `registro_cargas` and `conflictos`:
 #' Each has `fila_encabezado` (row of the table header) and `columnas` (list
@@ -200,7 +205,7 @@
 #' `filas_libres`, and its header cannot be in row 1, which holds the title.
 #' Its `nivel`, `componente` and `puntaje` columns get dropdowns when present.
 #' It also has `estado_adaptacion`, gray and locked, with the same three
-#' values as the adaptation row.
+#' values as the question row.
 #'
 #' "Glosario" columns can be any of `termino`, `variantes`, `definicion`,
 #' `fuente`, `grupo` and `id`. Its body is gray and locked. "Registro de

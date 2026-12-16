@@ -3,7 +3,8 @@ NULL
 
 #' Build an adaptation from a consolidated answer workbook
 #'
-#' Reads the adaptation rows, the new questions and the territory list. It
+#' Reads the question rows, the new questions and the territory list. A cell
+#' that matches the original text, after substitutions, is not an adaptation. It
 #' does not compare them with the adaptation already on file: the technical
 #' team decides whether the file it writes replaces the country's adaptation.
 #' The glossary is not read. The workbook locks it, and only the authors
@@ -22,13 +23,19 @@ NULL
 #' file, and pass that object.
 #'
 #' @param archivo Path to a consolidated answer workbook.
+#' @param def The approved `hmd_definicion`. Cells that match its text, after
+#'   substitutions, are not adaptations.
+#' @param adaptacion Optional `hmd_adaptacion`. Only its substitutions are
+#'   applied before that comparison.
 #' @return An `hmd_adaptacion`. Its id is the workbook's adaptation id; saving
 #'   it computes a new id from the content.
 #' @export
-extraer_adaptacion <- function(archivo) {
-  l <- leer_libro_respuestas(archivo)
+extraer_adaptacion <- function(archivo, def, adaptacion = NULL) {
+  stopifnot(inherits(def, "hmd_definicion"))
+  if (!is.null(adaptacion)) stopifnot(inherits(adaptacion, "hmd_adaptacion"))
+  l <- leer_libro_respuestas(archivo, def, adaptacion)
   r <- l$respuestas
-  textos <- c("pregunta_adaptada", paste0("nivel_", 1:5, "_adaptado"), "motivo_adaptacion")
+  textos <- c("pregunta_adaptada", paste0("nivel_", 1:5, "_adaptado"))
   problemas <- character()
   filas <- list()
   for (id in unique(r$id_pregunta[nzchar(r$id_pregunta)])) {
@@ -36,7 +43,7 @@ extraer_adaptacion <- function(archivo) {
     con_texto <- rowSums(as.data.frame(sub[textos]) != "") > 0
     sub <- sub[con_texto, , drop = FALSE]
     if (!nrow(sub)) next
-    firma <- apply(as.data.frame(sub[textos]), 1, paste, collapse = "\t")
+    firma <- apply(as.data.frame(sub[c(textos, "motivo_adaptacion")]), 1, paste, collapse = "\t")
     if (length(unique(firma)) > 1) {
       problemas <- c(problemas, paste0("La pregunta ", id, " tiene redacciones distintas en: ",
                                        paste(unique(sub$hoja), collapse = ", "), "."))

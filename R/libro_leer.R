@@ -11,12 +11,18 @@
 #' approved definition, and [consolidar_respuestas()] runs that check before
 #' merging.
 #'
-#' Each question gives one answer row, answered or not, with the content of
-#' its adaptation row. Wording prepared in the adaptation is already there
-#' when the workbook is generated; the score is read from the question row.
-#' On local sheets, blank facility blocks without answers are skipped.
+#' Each question gives one answer row. The question cell shows either the
+#' country's wording or the original text. A cell that matches the original,
+#' after the country's substitutions, is not an adaptation: the corresponding
+#' field comes back empty. A cell that differs is the adaptation. The score
+#' is read from the same row. On local sheets, blank facility blocks without
+#' answers are skipped. The reference sheets are fixed sheets and are not read.
 #'
 #' @param archivo Path to the workbook.
+#' @param def The approved `hmd_definicion`. Each question cell is compared
+#'   with its text.
+#' @param adaptacion Optional `hmd_adaptacion`. Only its substitutions are
+#'   applied before the comparison. `NULL` compares with the definition text.
 #' @param con_bitacora Include `bitacora`, the rows of Registro de cargas.
 #'   [generar_libro_respuestas()] needs it to pre-fill a workbook from this
 #'   list. The default leaves it out.
@@ -25,7 +31,9 @@
 #'   and `preguntas_nuevas` (filled rows only). With `con_bitacora = TRUE`,
 #'   also `bitacora`.
 #' @export
-leer_libro_respuestas <- function(archivo, con_bitacora = FALSE) {
+leer_libro_respuestas <- function(archivo, def, adaptacion = NULL, con_bitacora = FALSE) {
+  stopifnot(inherits(def, "hmd_definicion"))
+  if (!is.null(adaptacion)) stopifnot(inherits(adaptacion, "hmd_adaptacion"))
   if (!file.exists(archivo)) detener("No se encuentra el libro: ", archivo)
   lay <- layout_libro()
   wb <- openxlsx2::wb_load(archivo)
@@ -50,7 +58,7 @@ leer_libro_respuestas <- function(archivo, con_bitacora = FALSE) {
                                        tabla_layout(lp$columnas), hoja_p)
 
   hojas_t <- setdiff(hojas, unlist(lay$hojas_fijas))
-  respuestas <- lapply(hojas_t, function(h) leer_hoja_territorio(wb, h, lay, metadatos))
+  respuestas <- lapply(hojas_t, function(h) leer_hoja_territorio(wb, h, lay, metadatos, def, adaptacion))
   respuestas <- do.call(rbind, c(list(respuestas_vacias(lay)), respuestas))
   rownames(respuestas) <- NULL
   salida <- list(metadatos = metadatos, territorios = territorios,
@@ -148,19 +156,21 @@ prefijo_lista <- function(x) {
 #' Read one territory sheet
 #'
 #' Checks the header labels and the table header, then walks the rows by
-#' their type: facility rows open a new block (local sheets), question rows
-#' open an answer, and the following row with the same ID is read as its
-#' adaptation. The type of adaptation rows is a formula, so rows are matched by
-#' ID instead of by that text.
+#' their type: facility rows open a new block (local sheets) and question
+#' rows open an answer. A second row with the same question id is the old
+#' adaptation row and stops the read. Question text that matches the
+#' baseline is returned as an empty adaptation.
 #'
 #' @param wb Workbook.
 #' @param hoja Sheet name.
 #' @param lay Workbook layout.
 #' @param metadatos Metadata read from the workbook.
+#' @param def Approved definition.
+#' @param adaptacion Adaptation, or `NULL`. Used only for substitutions.
 #' @return Data frame of answers with the layout columns.
 #' @keywords internal
 #' @noRd
-leer_hoja_territorio <- function(wb, hoja, lay, metadatos) {
+leer_hoja_territorio <- function(wb, hoja, lay, metadatos, def, adaptacion) {
   lt <- lay$territorio
   m <- matriz_celdas(leer_celdas(wb, hoja))
   cab <- tabla_layout(lt$encabezado)
@@ -228,15 +238,21 @@ leer_hoja_territorio <- function(wb, hoja, lay, metadatos) {
       v$puntaje <- prefijo_lista(v$puntaje_texto)
       v$estado <- c("incluida", "excluida")[prefijo_lista(v$estado)] %||% NA_character_
       v$operacion <- c("sobrescribir", "borrar")[prefijo_lista(celda(m, r, col("operacion")))] %||% NA_character_
+      visibles <- stats::setNames(c(celda(m, r, col("pregunta")), vapply(CAMPOS_DESCRIPTORES, function(campo) {
+        celda(m, r, col(campo))
+      }, character(1))), CAMPOS_TEXTO_PREGUNTA)
+      adaptado <- textos_de_adaptacion(visibles, textos_base_pregunta(def, adaptacion, id, nivel))
+      v$pregunta_adaptada <- adaptado[["pregunta"]]
+      for (k in 1:5) v[[paste0("nivel_", k, "_adaptado")]] <- adaptado[[paste0("nivel_", k)]]
+      v$motivo_adaptacion <- celda(m, r, col("motivo_adaptacion"))
+      v$estado_adaptacion <- celda(m, r, col("estado_adaptacion"))
       v$fila <- r
       v$bloque <- n_bloque
       salida[[length(salida) + 1]] <- v
       ultima <- length(salida)
-    } else if (nzchar(id) && tipo != tipos$encabezado && ultima > 0 && salida[[ultima]]$id_pregunta == id) {
-      salida[[ultima]]$pregunta_adaptada <- celda(m, r, col("pregunta"))
-      for (k in 1:5) salida[[ultima]][[paste0("nivel_", k, "_adaptado")]] <- celda(m, r, col(paste0("nivel_", k)))
-      salida[[ultima]]$motivo_adaptacion <- celda(m, r, col("motivo"))
-      salida[[ultima]]$estado_adaptacion <- celda(m, r, col("estado_adaptacion"))
+    } else if (nzchar(id) && ultima > 0 && salida[[ultima]]$id_pregunta == id && tipo != tipos$pregunta) {
+      detener("La hoja «", hoja, "» tiene una fila de adaptación bajo la pregunta ", id,
+              ". Este formato usa una sola fila por pregunta.")
     }
   }
   if (!length(salida)) return(respuestas_vacias(lay))

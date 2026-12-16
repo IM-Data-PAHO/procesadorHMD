@@ -31,19 +31,19 @@ test_that("la consolidación marca Propuesta y la extracción arma el archivo", 
   m <- celdas_hoja(wb, "Nacional")
   filas <- which(m[, match("id_pregunta", cols$campo)] == "N-0001")
   letra <- function(campo) openxlsx2::int2col(match(campo, cols$campo))
-  wb$add_data("Nacional", "Marco revisado.", dims = paste0(letra("pregunta"), filas[2]), col_names = FALSE)
+  wb$add_data("Nacional", "Marco revisado.", dims = paste0(letra("pregunta"), filas[1]), col_names = FALSE)
   wb$add_data("Nacional", "1 - Sobrescribir", dims = paste0(letra("operacion"), filas[1]), col_names = FALSE)
   wb$save(carga)
 
   out <- withr::local_tempfile(fileext = ".xlsx")
   consolidar_respuestas(base, carga, out, fecha = as.POSIXct("2026-12-06 15:00:00"), def = def)
-  leido <- leer_libro_respuestas(out, con_bitacora = TRUE)
+  leido <- leer_libro_respuestas(out, def, a, con_bitacora = TRUE)
   n1 <- leido$respuestas[leido$respuestas$hoja == "Nacional" & leido$respuestas$id_pregunta == "N-0001", ]
   expect_equal(n1$pregunta_adaptada, "Marco revisado.")
   expect_equal(n1$estado_adaptacion, "Propuesta")
   expect_equal(nrow(leido$bitacora), 1)
 
-  extraida <- extraer_adaptacion(out)
+  extraida <- extraer_adaptacion(out, def, a)
   expect_true(isTRUE(attr(extraida, "sin_glosario")))
   expect_equal(extraida$preguntas$estado, "propuesta")
   expect_equal(extraida$preguntas$pregunta, "Marco revisado.")
@@ -92,7 +92,7 @@ test_that("prellenar copia las respuestas y conserva la redacción de la adaptac
   a$preguntas$estado <- "propuesta"
   nuevo <- withr::local_tempfile(fileext = ".xlsx")
   generar_libro_respuestas(def, nuevo, adaptacion = a, respuestas = origen, fecha = as.Date("2026-12-07"))
-  l <- leer_libro_respuestas(nuevo, con_bitacora = TRUE)
+  l <- leer_libro_respuestas(nuevo, def, a, con_bitacora = TRUE)
   n1 <- l$respuestas[l$respuestas$hoja == "Nacional" & l$respuestas$id_pregunta == "N-0001", ]
   expect_equal(n1$puntaje_texto, "3 - Definido")
   expect_equal(n1$pregunta_adaptada, "Marco nuevo.")
@@ -102,6 +102,34 @@ test_that("prellenar copia las respuestas y conserva la redacción de la adaptac
   expect_equal(l$metadatos$id_consolidacion, "")
   expect_equal(l$bitacora$editor, "Ana Pérez")
 
-  sin_bitacora <- leer_libro_respuestas(origen)
+  sin_bitacora <- leer_libro_respuestas(origen, def, a)
   expect_error(generar_libro_respuestas(def, nuevo, adaptacion = a, respuestas = sin_bitacora), "bitácora")
+})
+
+test_that("limpiar una adaptación devuelve el texto original y quita el motivo", {
+  def <- def_ejemplo()
+  a <- adaptacion_con_pregunta()
+  base <- withr::local_tempfile(fileext = ".xlsx")
+  generar_libro_respuestas(def, base, adaptacion = a, fecha = as.Date("2026-12-03"))
+  carga <- withr::local_tempfile(fileext = ".xlsx")
+  file.copy(base, carga, overwrite = TRUE)
+  lay <- procesadorHMD:::layout_libro()
+  cols <- procesadorHMD:::tabla_layout(lay$territorio$columnas)
+  wb <- openxlsx2::wb_load(carga)
+  wb$add_data("Metadatos", "Ana Pérez", dims = "B13", col_names = FALSE)
+  m <- celdas_hoja(wb, "Nacional")
+  fila <- which(m[, match("id_pregunta", cols$campo)] == "N-0001")
+  wb$add_data("Nacional", "2 - Limpiar fila",
+              dims = paste0(openxlsx2::int2col(match("operacion", cols$campo)), fila), col_names = FALSE)
+  wb$save(carga)
+  out <- withr::local_tempfile(fileext = ".xlsx")
+  consolidar_respuestas(base, carga, out, fecha = as.POSIXct("2026-12-06 15:00:00"), def = def, adaptacion = a)
+  l <- leer_libro_respuestas(out, def, a)
+  n1 <- l$respuestas[l$respuestas$hoja == "Nacional" & l$respuestas$id_pregunta == "N-0001", ]
+  expect_equal(n1$pregunta_adaptada, "")
+  expect_equal(n1$motivo_adaptacion, "")
+  expect_equal(n1$estado_adaptacion, "")
+  celda_p <- celdas_hoja(openxlsx2::wb_load(out), "Nacional")
+  texto <- celda_p[which(celda_p[, match("id_pregunta", cols$campo)] == "N-0001"), match("pregunta", cols$campo)]
+  expect_match(procesadorHMD::quitar_marcas(texto), "marco legal", ignore.case = TRUE)
 })

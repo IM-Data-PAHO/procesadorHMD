@@ -112,9 +112,12 @@ an error, not a silently ignored setting.
 \section{\code{hojas_fijas}}{
 
 Keys \code{instrucciones}, \code{metadatos}, \code{preguntas_nuevas}, \code{glosario},
-\code{registro_cargas} and \code{conflictos}, each with a sheet name of at most 31
-characters (the Excel limit). Names must be different. Every other sheet of a workbook is
-read as a territory sheet.
+\code{registro_cargas}, \code{conflictos}, \code{referencia_nacional},
+\code{referencia_subnacional} and \code{referencia_local}, each with a sheet name of
+at most 31 characters (the Excel limit). Names must be different. The three
+reference sheets show the original question texts, locked and in gray. The
+package does not read them. Every other sheet of a workbook is read as a
+territory sheet.
 }
 
 \section{\code{listas}}{
@@ -135,11 +138,9 @@ so the texts can be reworded or translated without breaking older uploads.
 
 \section{\code{tipos_fila}}{
 
-Keys \code{encabezado} (component and subcomponent title rows), \code{pregunta},
-\code{adaptacion_vacia}, \code{adaptacion_con_contenido} and \code{establecimiento}, each
-with the text shown in the "Tipo de fila" column. Texts must be different.
-The two adaptation texts come from a formula, so the AutoFilter can hide
-empty adaptation rows.
+Keys \code{encabezado} (component and subcomponent title rows), \code{pregunta} and
+\code{establecimiento}, each with the text shown in the "Tipo de fila" column.
+Texts must be different. A question occupies one row.
 }
 
 \section{\code{metadatos}}{
@@ -214,7 +215,8 @@ written by the package), \code{equipo} (yellow and editable in question rows)
 or \code{autores} (gray and locked, for texts the tool authors maintain in the
 definition, such as the suggested evidence). Locked cells are gray;
 yellow cells are the editable ones.
-\item \code{adaptable}: \code{true} makes the cell editable in adaptation rows. At least
+\item \code{adaptable}: \code{true} makes the cell editable on the question row. Question
+text, the five descriptors and the adaptation reason use it. At least
 one column must be adaptable.
 \item \code{lista}: name of a list in \code{listas}, for a dropdown in question rows.
 \code{puntaje}, \code{estado} and \code{operacion} must use the list of the same name.
@@ -222,14 +224,17 @@ one column must be adaptable.
 
 The table must have exactly these columns, in any order: \code{id_pregunta},
 \code{tipo_fila}, \code{no}, \code{componente}, \code{subcomponente}, \code{pregunta}, \code{nivel_1} to
-\code{nivel_5}, \code{puntaje}, \code{estado}, \code{motivo}, \code{desafio_pai}, \code{desafio_ms},
-\code{desafio_otros_sectores}, \code{desafio_ops}, \code{recomendaciones}, \code{comentarios},
-\code{evidencia_sugerida}, \code{documentos_referencia}, \code{evidencia_respaldo},
-\code{estado_adaptacion}, \code{ultima_modificacion}, \code{editor_fila} and \code{operacion}.
-\code{estado_adaptacion} is "Estado de adaptación" (\code{Propuesta}, \code{Aprobada},
-\code{Rechazada}). The generator and the consolidation write it on the
-adaptation row; the question row leaves it empty. "Preguntas nuevas"
-has the same column. The reader returns the label in \code{estado_adaptacion}.
+\code{nivel_5}, \code{motivo_adaptacion}, \code{puntaje}, \code{estado}, \code{motivo},
+\code{desafio_pai}, \code{desafio_ms}, \code{desafio_otros_sectores}, \code{desafio_ops},
+\code{recomendaciones}, \code{comentarios}, \code{evidencia_sugerida},
+\code{documentos_referencia}, \code{evidencia_respaldo}, \code{estado_adaptacion},
+\code{ultima_modificacion}, \code{editor_fila} and \code{operacion}.
+\code{motivo} is "Motivo de exclusión". \code{motivo_adaptacion} is "Motivo de la
+adaptación", unlocked on the question row, empty when the text is the
+original. \code{estado_adaptacion} is "Estado de adaptación" (\code{Propuesta},
+\code{Aprobada}, \code{Rechazada}). The generator and the consolidation write it on
+the question row. "Preguntas nuevas" has the same status column. The
+reader returns the label in \code{estado_adaptacion}.
 }
 
 \section{\code{preguntas_nuevas}, \code{glosario}, \code{registro_cargas} and \code{conflictos}}{
@@ -239,7 +244,7 @@ with \code{campo}, \code{etiqueta} and \code{ancho}). "Preguntas nuevas" also ha
 \code{filas_libres}, and its header cannot be in row 1, which holds the title.
 Its \code{nivel}, \code{componente} and \code{puntaje} columns get dropdowns when present.
 It also has \code{estado_adaptacion}, gray and locked, with the same three
-values as the adaptation row.
+values as the question row.
 
 "Glosario" columns can be any of \code{termino}, \code{variantes}, \code{definicion},
 \code{fuente}, \code{grupo} and \code{id}. Its body is gray and locked. "Registro de

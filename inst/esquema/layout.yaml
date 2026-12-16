@@ -11,6 +11,9 @@ hojas_fijas:
   glosario: Glosario
   registro_cargas: Registro de cargas
   conflictos: Conflictos
+  referencia_nacional: Referencia nacional
+  referencia_subnacional: Referencia subnacional
+  referencia_local: Referencia local
 
 listas:
   puntaje: ["0 - No aplicable", "1 - Inicial", "2 - Gestionado", "3 - Definido",
@@ -24,8 +27,6 @@ listas:
 tipos_fila:
   encabezado: Encabezado
   pregunta: Pregunta
-  adaptacion_vacia: Adaptación vacía
-  adaptacion_con_contenido: Adaptación con contenido
   establecimiento: Establecimiento
 
 metadatos:
@@ -185,6 +186,11 @@ territorio:
       ancho: 32
       llena: generador
       adaptable: true
+    - campo: motivo_adaptacion
+      etiqueta: Motivo de la adaptación
+      ancho: 28
+      llena: generador
+      adaptable: true
     - campo: puntaje
       etiqueta: Puntaje
       ancho: 22
@@ -196,10 +202,9 @@ territorio:
       llena: equipo
       lista: estado
     - campo: motivo
-      etiqueta: Motivo
+      etiqueta: Motivo de exclusión
       ancho: 28
       llena: equipo
-      adaptable: true
     - campo: desafio_pai
       etiqueta: "Desafíos: PAI"
       ancho: 28

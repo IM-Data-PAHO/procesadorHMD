@@ -7,10 +7,13 @@ NULL
 #' seam a future storage service will replace. Today it reads that workbook.
 #'
 #' @param archivo Path of the consolidated workbook.
+#' @param def The approved `hmd_definicion`.
+#' @param adaptacion Optional `hmd_adaptacion`. Only its substitutions are used
+#'   when deciding which cells are adaptations.
 #' @return The list from [leer_libro_respuestas()].
 #' @export
-leer_estado <- function(archivo) {
-  leer_libro_respuestas(archivo)
+leer_estado <- function(archivo, def, adaptacion = NULL) {
+  leer_libro_respuestas(archivo, def, adaptacion)
 }
 
 #' Store the state of a Monitoreo

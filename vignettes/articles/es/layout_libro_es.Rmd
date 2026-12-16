@@ -133,7 +133,7 @@ El archivo tiene diez claves principales, todas obligatorias. Una clave desconoc
 <details class="params">
 <summary>Claves de hojas_fijas</summary>
 
-- `instrucciones`, `metadatos`, `preguntas_nuevas`, `glosario`, `registro_cargas`, `conflictos`: nombre de cada hoja fija, de hasta 31 caracteres (el límite de Excel). Los nombres deben ser distintos.
+- `instrucciones`, `metadatos`, `preguntas_nuevas`, `glosario`, `registro_cargas`, `conflictos`, `referencia_nacional`, `referencia_subnacional` y `referencia_local`: nombre de cada hoja fija, de hasta 31 caracteres (el límite de Excel). Los nombres deben ser distintos. Las tres hojas de referencia muestran el texto original de las preguntas, en gris y bloqueadas. El paquete no las lee. Cualquier otra hoja se lee como hoja de territorio.
 
 Toda hoja que no sea una de estas se lee como hoja de territorio.
 
@@ -160,8 +160,7 @@ Los valores no pueden contener comas, porque Excel las usa para separar los elem
 <summary>Claves de tipos_fila</summary>
 
 - `encabezado`: filas de título de componente y subcomponente.
-- `pregunta`: filas de pregunta.
-- `adaptacion_vacia` y `adaptacion_con_contenido`: filas de adaptación. Una fórmula elige el texto según la fila tenga contenido o no, de modo que el Autofiltro puede ocultar las filas de adaptación vacías.
+- `pregunta`: filas de pregunta. Cada pregunta ocupa una sola fila.
 - `establecimiento`: filas de los bloques de establecimiento en las hojas locales.
 
 Los textos deben ser distintos.
@@ -207,10 +206,10 @@ Se aplica a todas las hojas de territorio.
 - `columnas` (lista): columnas de la tabla, cada una con:
   - `campo`, `etiqueta` y `ancho` (obligatorios).
   - `llena` (obligatoria): quién llena la columna. `generador` (gris y bloqueada, la escribe el paquete), `equipo` (amarilla y editable en las filas de pregunta) o `autores` (gris y bloqueada, para textos que los autores mantienen en la definición, como la evidencia sugerida). Las celdas bloqueadas van en gris; las amarillas son las editables.
-  - `adaptable`: `true` permite editar la celda en las filas de adaptación. Al menos una columna debe ser adaptable.
+  - `adaptable`: `true` permite editar la celda en la fila de la pregunta. La pregunta, los cinco descriptores y el motivo de la adaptación lo usan. Al menos una columna debe ser adaptable.
   - `lista`: nombre de una lista de `listas`, para mostrar una lista desplegable en las filas de pregunta. `puntaje`, `estado` y `operacion` deben usar la lista del mismo nombre.
 
-La tabla debe tener exactamente estas columnas, en cualquier orden: `id_pregunta`, `tipo_fila`, `no`, `componente`, `subcomponente`, `pregunta`, `nivel_1` a `nivel_5`, `puntaje`, `estado`, `motivo`, `desafio_pai`, `desafio_ms`, `desafio_otros_sectores`, `desafio_ops`, `recomendaciones`, `comentarios`, `evidencia_sugerida`, `documentos_referencia`, `evidencia_respaldo`, `estado_adaptacion`, `ultima_modificacion`, `editor_fila` y `operacion`. `estado_adaptacion` es «Estado de adaptación» (Propuesta, Aprobada, Rechazada). El generador y la consolidación la escriben en la fila de adaptación; la fila de la pregunta la deja vacía. «Preguntas nuevas» tiene la misma columna.
+La tabla debe tener exactamente estas columnas, en cualquier orden: `id_pregunta`, `tipo_fila`, `no`, `componente`, `subcomponente`, `pregunta`, `nivel_1` a `nivel_5`, `motivo_adaptacion`, `puntaje`, `estado`, `motivo`, `desafio_pai`, `desafio_ms`, `desafio_otros_sectores`, `desafio_ops`, `recomendaciones`, `comentarios`, `evidencia_sugerida`, `documentos_referencia`, `evidencia_respaldo`, `estado_adaptacion`, `ultima_modificacion`, `editor_fila` y `operacion`. `motivo` es «Motivo de exclusión». `motivo_adaptacion` es «Motivo de la adaptación» y va vacío cuando el texto es el original. `estado_adaptacion` es «Estado de adaptación» (Propuesta, Aprobada, Rechazada). El generador y la consolidación la escriben en la fila de la pregunta. «Preguntas nuevas» tiene la misma columna.
 
 </details>
 

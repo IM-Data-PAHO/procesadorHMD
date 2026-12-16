@@ -47,18 +47,23 @@ sheet and the local template gets \code{bloques_plantilla} blank blocks.
 \code{adaptacion = NULL} is the only way to write that vanilla workbook. An
 adaptation object has to name \code{version_base}.
 
-Each question row has an adaptation row below it. Questions and
-descriptors keep their bold; the question cell carries a note with the
-definitions of the glossary terms found in the question or its descriptors.
+Each question is one row. The cell shows the country's wording where that
+field has an adaptation, and the original wording after substitutions
+where it does not. Question text, the five descriptors and "Motivo de la
+adaptación" are unlocked. "Motivo de exclusión" is the reason for leaving
+a question out. Questions and descriptors keep their bold; the question
+cell carries a note with the definitions of the glossary terms found in
+the question or its descriptors. Three reference sheets repeat the
+original texts, locked and in gray. The package does not read them.
 Sheets are protected without a password; yellow cells are editable and
 AutoFilter stays available.
 
-Changed questions are written on the adaptation row under the question,
-with their status in "Estado de adaptación". \code{aprobada} and \code{propuesta}
-wording is printed. One \code{rechazada} entry stops the workbook: the authors
-and the country team resolve it, and the authors leave every entry
-\code{aprobada} or \code{propuesta}, before a workbook can be generated. The score
-stays on the question row. New questions are written at the top of the
+\code{aprobada} and \code{propuesta} wording is printed on the question row, with
+its status in "Estado de adaptación". One \code{rechazada} entry stops the
+workbook: the authors and the country team resolve it, and the authors
+leave every entry \code{aprobada} or \code{propuesta}, before a workbook can be
+generated. The score stays on the question row. New questions are written
+at the top of the
 "Preguntas nuevas" sheet, and glossary substitutions replace the term in
 the "Glosario" sheet. The base definition is not modified.
 

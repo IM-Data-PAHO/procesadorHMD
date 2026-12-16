@@ -76,7 +76,7 @@ validar_adaptacion(a, def)
 
 # Generating the workbooks
 
-`generar_libro_respuestas()` writes one workbook. Without an adaptation, it is the template. With an adaptation, it is that country's workbook: territory sheets come from the list, `aprobada` and `propuesta` wording is on the adaptation row with its status in "Estado de adaptación", new questions are at the top of their sheet with the same column, and the glossary shows the substitutions. One `rechazada` entry stops generation and names the entries: the authors and the country team agree on the wording, and the authors leave it `aprobada` or `propuesta`, before a workbook can be generated.
+`generar_libro_respuestas()` writes one workbook. Without an adaptation, it is the template. With an adaptation, it is that country's workbook: territory sheets come from the list, `aprobada` and `propuesta` wording is on the question row with its status in "Estado de adaptación", new questions are at the top of their sheet with the same column, and the glossary shows the substitutions. Where there is no adaptation, the row shows the original text, after the country's substitutions. One `rechazada` entry stops generation and names the entries: the authors and the country team agree on the wording, and the authors leave it `aprobada` or `propuesta`, before a workbook can be generated.
 
 `respuestas` pre-fills the workbook with the answers of a consolidated workbook. Pass the file path, or the list from `leer_libro_respuestas(archivo, con_bitacora = TRUE)`. It copies the Monitoreo id, the base date, the number of visited units and the upload log, and records that workbook's consolidation id in `id_consolidacion_origen`. The wording and the status come from the adaptation, not from the consolidated workbook. A question or a territory that the consolidated workbook has and the new workbook does not stops generation and names each one. A list without `bitacora` stops as well.
 
@@ -88,7 +88,7 @@ countries <- lapply(c("CRI", "BOL"), function(pais) leer_adaptacion(file.path("a
 generar_libros_respuestas(def, "salidas", countries, fecha = as.Date("2026-12-04"))
 ```
 
-On each territory sheet, the "Tipo de fila" column tells an empty adaptation row from one that has text. Filtering that column shows only the adaptations. The question rows stay in the file: the score is there, and consolidation will read them even when the filter hides them.
+Each question occupies one row. The question, the descriptors and "Motivo de la adaptación" are unlocked. "Motivo de exclusión" is the reason for a question marked excluded. The sheets "Referencia nacional", "Referencia subnacional" and "Referencia local" show the original text, locked and in gray. They are for consultation only: the package does not read them.
 
 # Importing an adaptation from V3
 
@@ -150,7 +150,7 @@ This run left Costa Rica with 86 questions and 4 terms (`T-001`, `T-002`, `T-003
 
 # From the consolidated workbook to the catalog
 
-Consolidation keeps the proposed wording on the adaptation row and writes `Propuesta` in "Estado de adaptación" when it accepts a change to that wording, its descriptors or its reason. It does the same on Preguntas nuevas. The workbook's glossary is locked: a Monitoreo does not propose terms.
+Consolidation keeps the proposed wording on the question row and writes `Propuesta` in "Estado de adaptación" when it accepts a change to that wording, its descriptors or its reason. If the wording returns to the original, the cell shows that text and the status is cleared. It sets the same status on Preguntas nuevas. The workbook's glossary is locked: a Monitoreo does not propose terms.
 
 `extraer_adaptacion()` reads that workbook and returns the adaptation. It does not compare it with the adaptation already in the catalog. Each entry keeps the status in the cell; wording with an empty cell becomes `propuesta`. The same question with different wording on different territories stops the extraction. The result has no glossary.
 

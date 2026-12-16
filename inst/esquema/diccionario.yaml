@@ -200,9 +200,9 @@ campos:
     descripcion: ID de la pregunta respondida. Gris y bloqueado en el libro.
   - campo: tipo_fila
     tipo: lista
-    valores: [Encabezado, Pregunta, Adaptación vacía, Adaptación con contenido, Establecimiento]
+    valores: [Encabezado, Pregunta, Establecimiento]
     artefactos: libro
-    descripcion: Identifica la función de cada fila del libro. Base del Autofiltro.
+    descripcion: Identifica la función de cada fila del libro. Distingue encabezados, preguntas y establecimientos.
   - campo: "no"
     tipo: entero
     artefactos: libro
@@ -219,7 +219,7 @@ campos:
   - campo: motivo
     tipo: texto
     artefactos: [libro, catalogo, yaml]
-    descripcion: En una fila de pregunta, motivo de exclusión; en una fila de adaptación, motivo de la adaptación; en las notas de versión y preguntas nuevas, motivo del cambio.
+    descripcion: Motivo de exclusión cuando la pregunta está excluida. En las notas de versión y en preguntas nuevas, motivo del cambio.
   - campo: desafio_pai
     tipo: texto
     artefactos: [libro, respuestas]
@@ -275,31 +275,31 @@ campos:
   - campo: pregunta_adaptada
     tipo: texto
     artefactos: respuestas
-    descripcion: Texto de la pregunta en la fila de adaptación.
+    descripcion: Texto de la pregunta cuando difiere del original. Vacío cuando la celda muestra el original.
   - campo: nivel_1_adaptado
     tipo: texto
     artefactos: respuestas
-    descripcion: Descriptor 1 en la fila de adaptación.
+    descripcion: Descriptor 1 cuando difiere del original. Vacío cuando la celda muestra el original.
   - campo: nivel_2_adaptado
     tipo: texto
     artefactos: respuestas
-    descripcion: Descriptor 2 en la fila de adaptación.
+    descripcion: Descriptor 2 cuando difiere del original. Vacío cuando la celda muestra el original.
   - campo: nivel_3_adaptado
     tipo: texto
     artefactos: respuestas
-    descripcion: Descriptor 3 en la fila de adaptación.
+    descripcion: Descriptor 3 cuando difiere del original. Vacío cuando la celda muestra el original.
   - campo: nivel_4_adaptado
     tipo: texto
     artefactos: respuestas
-    descripcion: Descriptor 4 en la fila de adaptación.
+    descripcion: Descriptor 4 cuando difiere del original. Vacío cuando la celda muestra el original.
   - campo: nivel_5_adaptado
     tipo: texto
     artefactos: respuestas
-    descripcion: Descriptor 5 en la fila de adaptación.
+    descripcion: Descriptor 5 cuando difiere del original. Vacío cuando la celda muestra el original.
   - campo: motivo_adaptacion
     tipo: texto
-    artefactos: respuestas
-    descripcion: Motivo escrito en la fila de adaptación.
+    artefactos: [libro, respuestas]
+    descripcion: Motivo de un cambio en la pregunta o en sus descriptores. Vacío cuando el texto es el original.
 
   # Workbook: other sheets
   - campo: id_temporal

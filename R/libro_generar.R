@@ -3,6 +3,10 @@ COLORES_LIBRO <- c(
   componente = "FFB4C6E7", subcomponente = "FFD9D2E9", establecimiento = "FFC9DFE3",
   alerta = "FFFFC7CE"
 )
+COLORES_REFERENCIA <- c(
+  titulo = "FFD9D9D9", aviso = "FFE6E6E6", encabezado_tabla = "FFBFBFBF",
+  componente = "FFB0B0B0", subcomponente = "FFC8C8C8", pregunta = "FFF2F2F2"
+)
 
 #' Generate an answer workbook
 #'
@@ -18,18 +22,23 @@ COLORES_LIBRO <- c(
 #' `adaptacion = NULL` is the only way to write that vanilla workbook. An
 #' adaptation object has to name `version_base`.
 #'
-#' Each question row has an adaptation row below it. Questions and
-#' descriptors keep their bold; the question cell carries a note with the
-#' definitions of the glossary terms found in the question or its descriptors.
+#' Each question is one row. The cell shows the country's wording where that
+#' field has an adaptation, and the original wording after substitutions
+#' where it does not. Question text, the five descriptors and "Motivo de la
+#' adaptación" are unlocked. "Motivo de exclusión" is the reason for leaving
+#' a question out. Questions and descriptors keep their bold; the question
+#' cell carries a note with the definitions of the glossary terms found in
+#' the question or its descriptors. Three reference sheets repeat the
+#' original texts, locked and in gray. The package does not read them.
 #' Sheets are protected without a password; yellow cells are editable and
 #' AutoFilter stays available.
 #'
-#' Changed questions are written on the adaptation row under the question,
-#' with their status in "Estado de adaptación". `aprobada` and `propuesta`
-#' wording is printed. One `rechazada` entry stops the workbook: the authors
-#' and the country team resolve it, and the authors leave every entry
-#' `aprobada` or `propuesta`, before a workbook can be generated. The score
-#' stays on the question row. New questions are written at the top of the
+#' `aprobada` and `propuesta` wording is printed on the question row, with
+#' its status in "Estado de adaptación". One `rechazada` entry stops the
+#' workbook: the authors and the country team resolve it, and the authors
+#' leave every entry `aprobada` or `propuesta`, before a workbook can be
+#' generated. The score stays on the question row. New questions are written
+#' at the top of the
 #' "Preguntas nuevas" sheet, and glossary substitutions replace the term in
 #' the "Glosario" sheet. The base definition is not modified.
 #'
@@ -108,13 +117,14 @@ generar_libro_respuestas <- function(def, archivo, adaptacion = NULL, respuestas
                             establecimientos = est, bloques_libres = bloques_libres)
     }
   }
+  libro_hojas_referencia(wb, lay, def)
 
   visibles <- function(df) df[df$estado %in% c("aprobada", "propuesta"), , drop = FALSE]
   libro_preguntas_nuevas(wb, lay, def, visibles(adaptacion$preguntas_nuevas))
   libro_glosario(wb, lay, def, adaptacion$glosario)
   libro_registro_cargas(wb, lay)
   libro_conflictos(wb, lay)
-  if (!is.null(respuestas)) rellenar_libro(wb, lay, def, adaptacion, preparar_respuestas_base(respuestas))
+  if (!is.null(respuestas)) rellenar_libro(wb, lay, def, adaptacion, preparar_respuestas_base(respuestas, def, adaptacion))
 
   dir.create(dirname(archivo), recursive = TRUE, showWarnings = FALSE)
   wb$save(archivo)
@@ -152,16 +162,16 @@ generar_libros_respuestas <- function(def, directorio, adaptaciones = list(), fe
 #' Rows of one level's question table
 #'
 #' Walks the level's questions in order and inserts a title row whenever the
-#' component or the subcomponent changes, and an adaptation row after each
-#' question. Values are plain fields of the layout's table columns.
+#' component or the subcomponent changes. Each question is one row. Values are
+#' plain fields of the layout's table columns.
 #'
 #' @param def An `hmd_definicion` object.
 #' @param nivel Level.
 #' @param lay Workbook layout.
-#' @param adaptadas Changed-question table of the adaptation. Matching rows
-#'   are written on the adaptation row; other adaptation rows stay empty.
+#' @param adaptadas Changed-question table of the adaptation. A field the
+#'   country rewrote replaces the original on that question's single row.
 #' @return Data frame with one column per layout column plus `clase`
-#'   (`"componente"`, `"subcomponente"`, `"pregunta"` or `"adaptacion"`).
+#'   (`"componente"`, `"subcomponente"` or `"pregunta"`).
 #' @keywords internal
 #' @noRd
 filas_tabla_nivel <- function(def, nivel, lay, adaptadas, sustituciones = sustituciones_vacias()) {
@@ -197,23 +207,21 @@ filas_tabla_nivel <- function(def, nivel, lay, adaptadas, sustituciones = sustit
              pregunta = if (nzchar(nombre)) nombre else sc)
       }
     }
+    k <- match(p$id[i], adaptadas$id_pregunta)
+    ad <- if (is.na(k)) NULL else as.list(adaptadas[k, CAMPOS_TEXTO_PREGUNTA])
+    visible <- function(campo) {
+      propio <- if (is.null(ad)) "" else ad[[campo]] %||% ""
+      if (nzchar(propio)) propio else aplicar_sustituciones(p[[campo]][i], nivel, sustituciones)
+    }
+    estado <- if (is.na(k)) "" else etiqueta_estado_adaptacion(adaptadas$estado[k])
     fila("pregunta", id_pregunta = p$id[i], tipo_fila = tipos$pregunta, no = as.character(p$no[i]),
          componente = p$componente[i], subcomponente = p$subcomponente[i],
-         pregunta = aplicar_sustituciones(p$pregunta[i], nivel, sustituciones),
-         nivel_1 = aplicar_sustituciones(p$nivel_1[i], nivel, sustituciones),
-         nivel_2 = aplicar_sustituciones(p$nivel_2[i], nivel, sustituciones),
-         nivel_3 = aplicar_sustituciones(p$nivel_3[i], nivel, sustituciones),
-         nivel_4 = aplicar_sustituciones(p$nivel_4[i], nivel, sustituciones),
-         nivel_5 = aplicar_sustituciones(p$nivel_5[i], nivel, sustituciones),
+         pregunta = visible("pregunta"),
+         nivel_1 = visible("nivel_1"), nivel_2 = visible("nivel_2"), nivel_3 = visible("nivel_3"),
+         nivel_4 = visible("nivel_4"), nivel_5 = visible("nivel_5"),
          evidencia_sugerida = p$evidencia_sugerida[i],
-         documentos_referencia = p$documentos_referencia[i])
-    k <- match(p$id[i], adaptadas$id_pregunta)
-    ad <- if (is.na(k)) list() else as.list(adaptadas[k, CAMPOS_TEXTO_PREGUNTA])
-    estado <- if (is.na(k)) "" else etiqueta_estado_adaptacion(adaptadas$estado[k])
-    fila("adaptacion", id_pregunta = p$id[i], tipo_fila = tipos$adaptacion_vacia,
-         pregunta = ad$pregunta %||% "", nivel_1 = ad$nivel_1 %||% "", nivel_2 = ad$nivel_2 %||% "",
-         nivel_3 = ad$nivel_3 %||% "", nivel_4 = ad$nivel_4 %||% "", nivel_5 = ad$nivel_5 %||% "",
-         motivo = if (is.na(k)) "" else adaptadas$motivo[k],
+         documentos_referencia = p$documentos_referencia[i],
+         motivo_adaptacion = if (is.na(k)) "" else adaptadas$motivo[k] %||% "",
          estado_adaptacion = if (is.na(estado)) "" else estado)
   }
   if (!length(filas)) {
@@ -410,14 +418,12 @@ libro_hoja_territorio <- function(wb, lay, def, nivel, hoja, notas, adaptacion, 
     if (editable) wb$add_cell_style(hoja, dims = d, locked = FALSE)
   }
   es_p <- clase == "pregunta"
-  es_a <- clase == "adaptacion"
   pintar(clase == "componente", seq_len(n_cols), "componente")
   pintar(clase == "subcomponente", seq_len(n_cols), "subcomponente")
   pintar(clase == "establecimiento", seq_len(n_cols), "establecimiento")
   pintar(clase == "establecimiento", lt$col_valor, "editable", editable = TRUE)
-  pintar(es_p | es_a, seq_len(n_cols), "calculada")
-  pintar(es_p, which(cols$llena == "equipo"), "editable", editable = TRUE)
-  pintar(es_a, which(cols$adaptable), "editable", editable = TRUE)
+  pintar(es_p, seq_len(n_cols), "calculada")
+  pintar(es_p, which(cols$llena == "equipo" | cols$adaptable), "editable", editable = TRUE)
   if (any(clase %in% c("componente", "establecimiento"))) {
     wb$add_font(hoja, dims = openxlsx2::wb_dims(rows = filas[clase %in% c("componente", "establecimiento")],
                                                 cols = seq_len(n_cols)),
@@ -430,8 +436,8 @@ libro_hoja_territorio <- function(wb, lay, def, nivel, hoja, notas, adaptacion, 
       agregar_lista(wb, hoja, filas[es_p], col(campo), lista)
     }
   }
-  if (any(es_a) && "estado_adaptacion" %in% cols$campo) {
-    agregar_lista(wb, hoja, filas[es_a], col("estado_adaptacion"), lay$listas$estado_adaptacion)
+  if (any(es_p) && "estado_adaptacion" %in% cols$campo) {
+    agregar_lista(wb, hoja, filas[es_p], col("estado_adaptacion"), lay$listas$estado_adaptacion)
   }
   if (any(clase == "establecimiento")) {
     filas_riesgo <- filas[clase == "establecimiento" & tabla$campo_establecimiento == "riesgo"]
@@ -439,13 +445,6 @@ libro_hoja_territorio <- function(wb, lay, def, nivel, hoja, notas, adaptacion, 
   }
 
   letra <- function(campo) openxlsx2::int2col(col(campo))
-  adaptables <- cols$campo[cols$adaptable]
-  for (r in filas[es_a]) {
-    rangos <- paste0(letra(adaptables), r, collapse = ",")
-    formula <- sprintf('IF(COUNTA(%s)>0,"%s","%s")', rangos, tipos$adaptacion_con_contenido, tipos$adaptacion_vacia)
-    wb$add_formula(hoja, x = formula, dims = paste0(letra("tipo_fila"), r))
-  }
-
   con_nota <- es_p & tabla$id_pregunta %in% names(notas)
   for (j in which(con_nota)) {
     wb$add_comment(hoja, dims = paste0(letra("pregunta"), filas[j]),
@@ -454,6 +453,95 @@ libro_hoja_territorio <- function(wb, lay, def, nivel, hoja, notas, adaptacion, 
   }
 
   wb$set_row_heights(hoja, rows = filas, heights = altos_fila(plano, cols$ancho))
+  wb$freeze_pane(hoja, first_active_row = fila0 + 1L)
+  wb$add_filter(hoja, rows = fila0, cols = seq_len(n_cols))
+  proteger_hoja(wb, hoja)
+  invisible(wb)
+}
+
+#' Write the three original-text sheets
+#'
+#' One sheet per level, with the same table as a working sheet and the
+#' definition text before substitutions or country wording. Every cell is
+#' locked and gray. Consolidation skips these sheets because they are fixed.
+#'
+#' @param wb Workbook being built.
+#' @param lay Workbook layout.
+#' @param def An `hmd_definicion` object.
+#' @keywords internal
+#' @noRd
+libro_hojas_referencia <- function(wb, lay, def) {
+  for (nivel in c("nacional", "subnacional", "local")) {
+    libro_hoja_referencia(wb, lay, def, nivel, lay$hojas_fijas[[paste0("referencia_", nivel)]])
+  }
+  invisible(wb)
+}
+
+#' Write one original-text sheet
+#'
+#' @param wb Workbook being built.
+#' @param lay Workbook layout.
+#' @param def An `hmd_definicion` object.
+#' @param nivel Level.
+#' @param hoja Sheet name.
+#' @keywords internal
+#' @noRd
+libro_hoja_referencia <- function(wb, lay, def, nivel, hoja) {
+  lt <- lay$territorio
+  cols <- tabla_layout(lt$columnas)
+  campos <- cols$campo
+  n_cols <- length(campos)
+  tabla <- filas_tabla_nivel(def, nivel, lay, nueva_adaptacion()$preguntas, sustituciones_vacias())
+  fila0 <- lt$fila_encabezado_tabla
+  filas <- fila0 + seq_len(nrow(tabla))
+  clase <- tabla$clase
+  datos <- tabla[campos]
+  plano <- lapply(datos, quitar_marcas)
+  for (campo in c("pregunta", CAMPOS_DESCRIPTORES)) datos[[campo]] <- marcado_a_texto_rico(datos[[campo]])
+  names(datos) <- cols$etiqueta
+  gris <- function(rows, columnas, color) {
+    if (!length(rows) || !length(columnas)) return(invisible())
+    wb$add_fill(hoja, dims = openxlsx2::wb_dims(rows = rows, cols = columnas),
+                color = openxlsx2::wb_color(COLORES_REFERENCIA[[color]]))
+  }
+
+  wb$add_worksheet(hoja)
+  titulo <- paste0("HMD-PAI V4 — Textos originales, nivel ", nivel)
+  wb$add_data(hoja, titulo, dims = openxlsx2::wb_dims(lt$fila_titulo, 1), col_names = FALSE)
+  wb$add_font(hoja, dims = openxlsx2::wb_dims(lt$fila_titulo, 1), bold = TRUE, size = 14, name = FUENTE_BASE)
+  gris(lt$fila_titulo, 1, "titulo")
+  cab <- tabla_layout(lt$encabezado)
+  cab <- cab[vapply(cab$niveles, function(n) !length(n) || nivel %in% n, logical(1)), ]
+  for (i in seq_len(nrow(cab))) {
+    wb$add_data(hoja, cab$etiqueta[i], dims = openxlsx2::wb_dims(cab$fila[i], lt$col_etiqueta), col_names = FALSE)
+    valor <- if (cab$campo[i] == "nivel") nivel else ""
+    wb$add_data(hoja, valor, dims = openxlsx2::wb_dims(cab$fila[i], lt$col_valor), col_names = FALSE)
+  }
+  wb$add_font(hoja, dims = openxlsx2::wb_dims(rows = cab$fila, cols = lt$col_etiqueta), bold = TRUE,
+              size = TAMANO_BASE, name = FUENTE_BASE)
+  gris(cab$fila, c(lt$col_etiqueta, lt$col_valor), "titulo")
+  aviso <- paste("Solo consulta. Esta hoja muestra el texto original de las preguntas.",
+                 "Está bloqueada, no se completa y no entra en la consolidación.")
+  wb$add_data(hoja, aviso, dims = openxlsx2::wb_dims(lt$fila_aviso, 1), col_names = FALSE)
+  wb$add_font(hoja, dims = openxlsx2::wb_dims(lt$fila_aviso, 1), italic = TRUE, size = TAMANO_BASE, name = FUENTE_BASE)
+  gris(lt$fila_aviso, 1, "aviso")
+
+  if (!nrow(datos)) datos[1, ] <- ""
+  wb$add_data(hoja, datos, start_row = fila0, na.strings = "")
+  wb$set_col_widths(hoja, cols = seq_len(n_cols), widths = cols$ancho)
+  todo <- openxlsx2::wb_dims(rows = c(fila0, filas), cols = seq_len(n_cols))
+  wb$add_cell_style(hoja, dims = todo, wrap_text = TRUE, vertical = "top")
+  gris(fila0, seq_len(n_cols), "encabezado_tabla")
+  wb$add_font(hoja, dims = openxlsx2::wb_dims(rows = fila0, cols = seq_len(n_cols)), bold = TRUE,
+              size = TAMANO_BASE, name = FUENTE_BASE)
+  gris(filas[clase == "componente"], seq_len(n_cols), "componente")
+  gris(filas[clase == "subcomponente"], seq_len(n_cols), "subcomponente")
+  gris(filas[clase == "pregunta"], seq_len(n_cols), "pregunta")
+  if (any(clase == "componente")) {
+    wb$add_font(hoja, dims = openxlsx2::wb_dims(rows = filas[clase == "componente"], cols = seq_len(n_cols)),
+                bold = TRUE, size = TAMANO_BASE, name = FUENTE_BASE)
+  }
+  if (length(filas)) wb$set_row_heights(hoja, rows = filas, heights = altos_fila(plano, cols$ancho))
   wb$freeze_pane(hoja, first_active_row = fila0 + 1L)
   wb$add_filter(hoja, rows = fila0, cols = seq_len(n_cols))
   proteger_hoja(wb, hoja)
@@ -523,9 +611,9 @@ libro_instrucciones <- function(wb, lay) {
     "Hojas de territorio (Nacional, Subnacional, Local): cada hoja describe su territorio en el encabezado. Complete el código, el nombre, la fecha de aplicación y el equipo.",
     "Para agregar un territorio subnacional, copie una hoja subnacional y edite su encabezado. En las hojas locales, use un bloque de establecimiento libre y complete su código, nombre y tipo.",
     "Las celdas amarillas son editables; las grises las llena el sistema. No inserte, agrupe ni elimine filas o columnas.",
-    "Puntaje: elija un valor de la lista. 0 = No aplicable; dejar vacío = sin respuesta. Si marca la pregunta como «2 - Excluida», escriba el motivo.",
-    "Fila de adaptación (debajo de cada pregunta): escriba ahí la pregunta o los descriptores adaptados y el motivo. El texto original no se modifica. Las adaptaciones quedan pendientes de aprobación.",
-    "Use el Autofiltro de la columna «Tipo de fila» para ocultar las filas de adaptación vacías.",
+    "Puntaje: elija un valor de la lista. 0 = No aplicable; dejar vacío = sin respuesta. Si marca la pregunta como «2 - Excluida», escriba el motivo de exclusión.",
+    "Cada pregunta ocupa una sola fila. La pregunta y los descriptores muestran la redacción del país cuando hay una adaptación, y el texto original en los demás casos. Esas celdas y «Motivo de la adaptación» están abiertas. Si cambia la redacción, escriba ahí el motivo. «Estado de adaptación» lo escribe el sistema.",
+    "Las hojas «Referencia nacional», «Referencia subnacional» y «Referencia local» muestran el texto original, en gris y bloqueadas. Son solo de consulta: no se completan y no entran en la consolidación.",
     "Operación de carga: déjela vacía para cargar normalmente. «1 - Sobrescribir» reemplaza la respuesta guardada; «2 - Limpiar fila» la vacía, tenga o no contenido. Las dos valen solo si la fila guardada no cambió después de la fecha base de este libro.",
     paste0("«", h$preguntas_nuevas, "»: proponga preguntas nuevas o que reemplacen a otras. Quedan pendientes de aprobación."),
     paste0("«", h$glosario, "»: definiciones de términos. Las preguntas con términos del glosario tienen una nota con sus definiciones."),
@@ -789,17 +877,17 @@ exigir_sin_rechazadas <- function(adaptacion) {
 #' @return The reader list, including `bitacora`.
 #' @keywords internal
 #' @noRd
-preparar_respuestas_base <- function(respuestas) {
+preparar_respuestas_base <- function(respuestas, def, adaptacion = NULL) {
   if (is.character(respuestas) && length(respuestas) == 1) {
     if (!file.exists(respuestas)) detener("No se encuentra el libro de respuestas: ", respuestas)
-    return(leer_libro_respuestas(respuestas, con_bitacora = TRUE))
+    return(leer_libro_respuestas(respuestas, def, adaptacion, con_bitacora = TRUE))
   }
   if (!is.list(respuestas) || is.null(respuestas$metadatos) || is.null(respuestas$respuestas) ||
       is.null(respuestas$preguntas_nuevas)) {
     detener("respuestas tiene que ser la ruta de un libro o la lista que devuelve leer_libro_respuestas().")
   }
   if (is.null(respuestas$bitacora)) {
-    detener("Para prellenar un libro hace falta la bitácora. Lea el libro con leer_libro_respuestas(archivo, con_bitacora = TRUE).")
+    detener("Para prellenar un libro hace falta la bitácora. Lea el libro con leer_libro_respuestas(archivo, def, con_bitacora = TRUE).")
   }
   respuestas
 }

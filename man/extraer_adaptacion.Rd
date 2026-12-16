@@ -4,17 +4,24 @@
 \alias{extraer_adaptacion}
 \title{Build an adaptation from a consolidated answer workbook}
 \usage{
-extraer_adaptacion(archivo)
+extraer_adaptacion(archivo, def, adaptacion = NULL)
 }
 \arguments{
 \item{archivo}{Path to a consolidated answer workbook.}
+
+\item{def}{The approved \code{hmd_definicion}. Cells that match its text, after
+substitutions, are not adaptations.}
+
+\item{adaptacion}{Optional \code{hmd_adaptacion}. Only its substitutions are
+applied before that comparison.}
 }
 \value{
 An \code{hmd_adaptacion}. Its id is the workbook's adaptation id; saving
 it computes a new id from the content.
 }
 \description{
-Reads the adaptation rows, the new questions and the territory list. It
+Reads the question rows, the new questions and the territory list. A cell
+that matches the original text, after substitutions, is not an adaptation. It
 does not compare them with the adaptation already on file: the technical
 team decides whether the file it writes replaces the country's adaptation.
 The glossary is not read. The workbook locks it, and only the authors

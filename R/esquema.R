@@ -7,9 +7,10 @@ ARCHIVO_DICCIONARIO <- c("esquema", "diccionario.yaml")
 CLAVES_LAYOUT <- list(
   raiz = c("version", "hojas_fijas", "listas", "tipos_fila", "metadatos", "territorio", "preguntas_nuevas",
            "glosario", "registro_cargas", "conflictos", "respuestas"),
-  hojas_fijas = c("instrucciones", "metadatos", "preguntas_nuevas", "glosario", "registro_cargas", "conflictos"),
+  hojas_fijas = c("instrucciones", "metadatos", "preguntas_nuevas", "glosario", "registro_cargas", "conflictos",
+                  "referencia_nacional", "referencia_subnacional", "referencia_local"),
   listas = c("puntaje", "estado", "operacion", "estado_adaptacion", "riesgo", "nivel_territorio"),
-  tipos_fila = c("encabezado", "pregunta", "adaptacion_vacia", "adaptacion_con_contenido", "establecimiento"),
+  tipos_fila = c("encabezado", "pregunta", "establecimiento"),
   metadatos = c("col_etiqueta", "col_valor", "fila_titulo", "campos", "territorios"),
   metadatos_campo = c("campo", "etiqueta", "fila", "editable", "obligatorio"),
   metadatos_territorios = c("fila_titulo", "fila_encabezado", "filas_libres", "columnas"),
@@ -30,7 +31,8 @@ CAMPOS_FIJOS_LAYOUT <- list(
   encabezado = c("nivel", "codigo_territorio", "nombre_territorio", "fecha_aplicacion", "equipo", "riesgo"),
   establecimiento = c("codigo_territorio", "nombre_territorio", "tipo_territorio", "riesgo"),
   columnas = c("id_pregunta", "tipo_fila", "no", "componente", "subcomponente", "pregunta", CAMPOS_DESCRIPTORES,
-               "puntaje", "estado", "motivo", "desafio_pai", "desafio_ms", "desafio_otros_sectores", "desafio_ops",
+               "motivo_adaptacion", "puntaje", "estado", "motivo", "desafio_pai", "desafio_ms",
+               "desafio_otros_sectores", "desafio_ops",
                "recomendaciones", "comentarios", "evidencia_sugerida", "documentos_referencia",
                "evidencia_respaldo", "estado_adaptacion", "ultima_modificacion", "editor_fila", "operacion"),
   respuestas = c("id_monitoreo", "pais", "version", "id_adaptacion", "hoja", "nivel", "codigo_territorio",
@@ -303,7 +305,7 @@ problemas_layout <- function(lay, dic) {
           anotar("territorio > columnas", "la columna «", cp, "» debe usar la lista «", cp, "».")
         }
       }
-      if (!any(cols$adaptable)) anotar("territorio > columnas", "ninguna columna es adaptable; las filas de adaptación quedarían bloqueadas.")
+      if (!any(cols$adaptable)) anotar("territorio > columnas", "ninguna columna de texto está abierta en la fila de la pregunta.")
       n <- nrow(cols)
       for (k in c("col_etiqueta", "col_valor")) {
         v <- lt[[k]]

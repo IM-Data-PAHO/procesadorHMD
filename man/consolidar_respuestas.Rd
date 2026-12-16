@@ -42,8 +42,8 @@ answer rows, visit fields and new questions that were not accepted.
 }
 \description{
 Reads \code{base} and every workbook in \code{cargas} with \code{\link[=leer_libro_respuestas]{leer_libro_respuestas()}}
-and writes one workbook. Hidden rows are read with the rest: a filter that
-hides empty adaptation rows does not remove them.
+and writes one workbook. Hidden rows are read with the rest: a filter does
+not remove them. The reference sheets are not read.
 }
 \details{
 Every file in the batch has to share \code{id_monitoreo}, \code{version} and
@@ -58,15 +58,17 @@ the facility. An empty operation fills cells that are empty in the base. The
 same new value from several uploads is kept once. A value that differs from
 one the base already has is a conflict, and the base value stays, unless the
 upload asked to overwrite or to delete. Sobrescribir replaces the answer,
-including the adaptation row. Limpiar fila clears it whether or not the
-uploaded row still has content. Two uploads that do not
+including the adaptation wording. Limpiar fila clears it whether or not the
+uploaded row still has content, and the question cell is written back to
+the original wording. Two uploads that do not
 agree leave the base value and each attempt goes on the Conflictos sheet.
 Sobrescribir and Limpiar fila apply only when the stored row has not
 changed since the upload's base date. A later change is a conflict, the
 stored value stays, and the cell is highlighted with a note.
 When a change to the adaptation wording, its descriptors or its reason is
-accepted, the adaptation row's "Estado de adaptación" becomes Propuesta.
-The same happens on Preguntas nuevas. A conflict leaves the status as it was.
+accepted, "Estado de adaptación" on that question becomes Propuesta.
+Clearing the wording clears the status. The same Propuesta rule applies on
+Preguntas nuevas. A conflict leaves the status as it was.
 
 A facility typed into a blank local block, and a territory sheet that the
 base does not have, are added when the uploads agree. The sheet name is part
