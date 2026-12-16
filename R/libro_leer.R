@@ -72,15 +72,16 @@ leer_libro_respuestas <- function(archivo, def, adaptacion = NULL, con_bitacora 
   salida
 }
 
-#' Read version, adaptation id and EDITOR from a workbook
+#' Read the labeled fields of the Metadatos sheet
 #'
 #' Reads only the Metadatos sheet. [leer_libro_respuestas()] still reads the
-#' whole workbook. Positions and labels come from the layout: tool version,
-#' adaptation id and EDITOR. A workbook that has those three cells can be
-#' read here even when its other sheets are missing or unreadable.
+#' whole workbook. Every labeled field in the layout is returned, from the
+#' country code through the number of visited units. The territory list on
+#' the same sheet is not read, and neither are the other sheets. A moved
+#' label stops the read.
 #'
 #' @param archivo Path to the workbook.
-#' @return Named list with `version`, `id_adaptacion` and `editor`. An empty
+#' @return Named list, one entry per labeled field, in layout order. An empty
 #'   cell is `""`.
 #' @export
 leer_libro_respuestas_metadata <- function(archivo) {
@@ -94,14 +95,8 @@ leer_libro_respuestas_metadata <- function(archivo) {
   mm <- matriz_celdas(leer_celdas(wb, hoja))
   lm <- lay$metadatos
   campos <- tabla_layout(lm$campos)
-  pedidas <- c("version", "id_adaptacion", "editor")
-  campos <- campos[match(pedidas, campos$campo), ]
   valores <- lapply(seq_len(nrow(campos)), function(i) {
-    encontrada <- celda(mm, campos$fila[i], lm$col_etiqueta)
-    if (!identical(encontrada, campos$etiqueta[i])) {
-      detener("La hoja ", hoja, " no tiene la etiqueta «", campos$etiqueta[i],
-              "» en la fila ", campos$fila[i], ".")
-    }
+    comprobar_etiqueta(mm, campos$fila[i], lm$col_etiqueta, campos$etiqueta[i], hoja)
     celda(mm, campos$fila[i], lm$col_valor)
   })
   names(valores) <- campos$campo

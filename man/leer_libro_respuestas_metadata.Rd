@@ -2,7 +2,7 @@
 % Please edit documentation in R/libro_leer.R
 \name{leer_libro_respuestas_metadata}
 \alias{leer_libro_respuestas_metadata}
-\title{Read version, adaptation id and EDITOR from a workbook}
+\title{Read the labeled fields of the Metadatos sheet}
 \usage{
 leer_libro_respuestas_metadata(archivo)
 }
@@ -10,12 +10,13 @@ leer_libro_respuestas_metadata(archivo)
 \item{archivo}{Path to the workbook.}
 }
 \value{
-Named list with \code{version}, \code{id_adaptacion} and \code{editor}. An empty
+Named list, one entry per labeled field, in layout order. An empty
 cell is \code{""}.
 }
 \description{
 Reads only the Metadatos sheet. \code{\link[=leer_libro_respuestas]{leer_libro_respuestas()}} still reads the
-whole workbook. Positions and labels come from the layout: tool version,
-adaptation id and EDITOR. A workbook that has those three cells can be
-read here even when its other sheets are missing or unreadable.
+whole workbook. Every labeled field in the layout is returned, from the
+country code through the number of visited units. The territory list on
+the same sheet is not read, and neither are the other sheets. A moved
+label stops the read.
 }

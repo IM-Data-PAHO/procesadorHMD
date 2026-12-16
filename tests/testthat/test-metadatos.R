@@ -1,23 +1,28 @@
 libro_solo_metadatos <- function(version = "HMD-PAI-prueba", id = "TST-v4-prueba",
                                  editor = "Ana Pérez", etiqueta_version = NULL,
-                                 sin_metadatos = FALSE, basura = FALSE) {
+                                 sin_metadatos = FALSE, basura = FALSE, territorio = FALSE) {
   lay <- procesadorHMD:::layout_libro()
   hoja <- lay$hojas_fijas$metadatos
   campos <- procesadorHMD:::tabla_layout(lay$metadatos$campos)
   wb <- openxlsx2::wb_workbook()
   if (!sin_metadatos) {
     wb$add_worksheet(hoja)
-    poner <- function(campo, valor, etiqueta = NULL) {
-      fila <- campos$fila[campos$campo == campo]
-      et <- if (is.null(etiqueta)) campos$etiqueta[campos$campo == campo] else etiqueta
-      wb$add_data(hoja, et, dims = openxlsx2::wb_dims(fila, lay$metadatos$col_etiqueta), col_names = FALSE)
-      if (nzchar(valor)) {
-        wb$add_data(hoja, valor, dims = openxlsx2::wb_dims(fila, lay$metadatos$col_valor), col_names = FALSE)
+    valores <- list(version = version, id_adaptacion = id, editor = editor)
+    for (i in seq_len(nrow(campos))) {
+      etiqueta <- campos$etiqueta[i]
+      if (campos$campo[i] == "version" && !is.null(etiqueta_version)) etiqueta <- etiqueta_version
+      wb$add_data(hoja, etiqueta, dims = openxlsx2::wb_dims(campos$fila[i], lay$metadatos$col_etiqueta),
+                  col_names = FALSE)
+      valor <- valores[[campos$campo[i]]]
+      if (!is.null(valor) && nzchar(valor)) {
+        wb$add_data(hoja, valor, dims = openxlsx2::wb_dims(campos$fila[i], lay$metadatos$col_valor),
+                    col_names = FALSE)
       }
     }
-    poner("version", version, etiqueta_version)
-    poner("id_adaptacion", id)
-    poner("editor", editor)
+    if (territorio) {
+      fila <- lay$metadatos$territorios$fila_encabezado + 1L
+      wb$add_data(hoja, "TERRITORIO-SECRETO", dims = openxlsx2::wb_dims(fila, 2), col_names = FALSE)
+    }
   }
   if (basura || sin_metadatos) {
     wb$add_worksheet("Nacional")
@@ -40,12 +45,17 @@ test_that("motivo_exclusion es la exclusión y motivo sigue en las preguntas nue
   expect_true("motivo_exclusion" %in% unlist(lay$respuestas$columnas))
 })
 
-test_that("leer_libro_respuestas_metadata lee versión, adaptación y EDITOR sin las otras hojas", {
-  meta <- leer_libro_respuestas_metadata(libro_solo_metadatos())
-  expect_equal(names(meta), c("version", "id_adaptacion", "editor"))
+test_that("leer_libro_respuestas_metadata lee cada campo etiquetado y omite la lista de territorios", {
+  lay <- procesadorHMD:::layout_libro()
+  campos <- procesadorHMD:::tabla_layout(lay$metadatos$campos)
+  meta <- leer_libro_respuestas_metadata(libro_solo_metadatos(territorio = TRUE))
+  expect_equal(names(meta), campos$campo)
+  expect_false(any(c("nivel", "codigo", "nombre", "tipo", "codigo_superior") %in% names(meta)))
   expect_equal(meta$version, "HMD-PAI-prueba")
   expect_equal(meta$id_adaptacion, "TST-v4-prueba")
   expect_equal(meta$editor, "Ana Pérez")
+  expect_equal(meta$pais, "")
+  expect_false(grepl("TERRITORIO-SECRETO", paste(unlist(meta), collapse = " "), fixed = TRUE))
 
   vacio <- leer_libro_respuestas_metadata(libro_solo_metadatos(editor = ""))
   expect_equal(vacio$editor, "")
@@ -78,8 +88,6 @@ test_that("la lectura completa sigue devolviendo las respuestas y los mismos met
   wb$save(f)
   meta <- leer_libro_respuestas_metadata(f)
   completo <- leer_libro_respuestas(f, def_ejemplo())
-  expect_equal(meta$version, completo$metadatos$version)
-  expect_equal(meta$id_adaptacion, completo$metadatos$id_adaptacion)
-  expect_equal(meta$editor, completo$metadatos$editor)
+  expect_equal(meta, completo$metadatos)
   expect_gt(nrow(completo$respuestas), 0)
 })
